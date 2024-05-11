@@ -3,7 +3,7 @@
 import { CustomLink } from '@/components/custom-link';
 import { IHeader } from './interface';
 import Image from 'next/image';
-import Logo from '@/public/brand/logo.png';
+import LogoColor from '@/public/brand/logo-color.png';
 import Link from 'next/link';
 import { IconStore } from '@/components/icon-store';
 import { CustomSheet } from '@/components/custom-sheet';
@@ -23,16 +23,16 @@ export function Header({ menuLinks }: IHeader) {
               <Link href={'/'} className="block">
                 <Image
                   className="w-48 md:w-auto"
-                  width={Logo.width}
-                  height={Logo.height}
-                  src={Logo.src}
+                  width={LogoColor.width}
+                  height={LogoColor.height}
+                  src={LogoColor.src}
                   alt="Logo"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   placeholder="blur"
-                  blurDataURL={Logo.blurDataURL}
+                  blurDataURL={LogoColor.blurDataURL}
                 />
               </Link>
-              <span className="sr-only">Lemon Hive Next.js Starter</span>
+              <span className="sr-only">Digital Solution Group Logo</span>
             </h1>
             <CustomSheet
               sheetOpen={sheetOpen}
