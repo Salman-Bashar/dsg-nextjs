@@ -19,7 +19,7 @@ export function Footer({ menuLinks }: IFooter) {
               ))}
             </ul>
           )}
-          <p>&copy;{new Date().getFullYear()} LemonHive</p>
+          <p>&copy;{new Date().getFullYear()} Digital Solution Group</p>
         </div>
       </div>
     </footer>
