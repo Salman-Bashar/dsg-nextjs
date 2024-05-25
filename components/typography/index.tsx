@@ -28,47 +28,35 @@ export function Typography(props: ITypography) {
 // Define the CSS classes and HTML tag mappings within the ITypography interface.
 const TYPOGRAPHY_DEFINITIONS: TypographyDefinitions = {
   hero: {
-    tag: 'h2',
-    classNames: cn('text-3xl font-normal tracking-tight lg:text-5xl'),
+    tag: 'h1',
+    classNames: cn('text-4xl font-bold tracking-normal lg:text-5xl'),
   },
   h1: {
     tag: 'h2',
-    classNames: cn('text-xl font-normal tracking-tight lg:text-4xl'),
+    classNames: cn('text-4xl font-bold tracking-normal lg:text-5xl'),
   },
   h2: {
     tag: 'h2',
-    classNames: cn('text-lg font-normal tracking-tight lg:text-2xl'),
+    classNames: cn('text-3xl font-bold tracking-normal lg:text-4xl'),
   },
   h3: {
     tag: 'h3',
-    classNames: cn('text-md font-normal tracking-tight lg:text-lg'),
+    classNames: cn('text-xl font-bold tracking-normal lg:text-3xl'),
   },
   s1: {
     tag: 'h4',
-    classNames: cn('font-bold text-base'),
-  },
-  s2: {
-    tag: 'h4',
-    classNames: cn('font-bold text-sm'),
+    classNames: cn('font-bold text-base lg:text-lg'),
   },
   o1: {
     tag: 'span',
-    classNames: cn('block text-sm font-bold tracking-wide'),
-  },
-  c1: {
-    tag: 'span',
-    classNames: cn('block text-xs'),
-  },
-  q1: {
-    tag: 'p',
-    classNames: cn('text-md italic tracking-tight lg:text-lg'),
+    classNames: cn('block text-sm lg:text-base font-bold tracking-wide'),
   },
   p1: {
     tag: 'p',
-    classNames: cn('text-base'),
+    classNames: cn('text-sm lg:text-base'),
   },
   p2: {
     tag: 'p',
-    classNames: cn('text-sm'),
+    classNames: cn('text-xs'),
   },
 };

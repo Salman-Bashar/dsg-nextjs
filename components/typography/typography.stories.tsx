@@ -70,12 +70,6 @@ function ShowCase() {
       </div>
       <div className="space-y-2">
         <Typography size="o1" className={'text-primary-light'}>
-          Subheading 2
-        </Typography>
-        <Typography size="s2">Heading</Typography>
-      </div>
-      <div className="space-y-2">
-        <Typography size="o1" className={'text-primary-light'}>
           Paragraph 1
         </Typography>
         <Typography size="p1">Paragraph</Typography>
@@ -91,18 +85,6 @@ function ShowCase() {
           Overline 1
         </Typography>
         <Typography size="o1">Overline</Typography>
-      </div>
-      <div className="space-y-2">
-        <Typography size="o1" className={'text-primary-light'}>
-          Caption 1
-        </Typography>
-        <Typography size="c1">Caption</Typography>
-      </div>
-      <div className="space-y-2">
-        <Typography size="o1" className={'text-primary-light'}>
-          Quote 1
-        </Typography>
-        <Typography size="q1">Quote</Typography>
       </div>
     </div>
   );
