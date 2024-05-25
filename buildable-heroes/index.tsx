@@ -19,7 +19,7 @@ export function HeroBuilder({ hero }: Props) {
         return (
           <div className="container" key={'default'}>
             <div className="flex min-h-screen items-center justify-center">
-              <div className="bg-primary  mx-auto max-w-[1200px] rounded-10 px-6 py-10 text-black">
+              <div className="bg-primary  rounded-10 mx-auto max-w-[1200px] px-6 py-10 text-black">
                 <h2 className="text-center text-5xl font-bold 2xl:text-6xl ">
                   Hero builder not implemented
                 </h2>
@@ -47,7 +47,7 @@ function FallbackSection({ title, description }: FallbackHeroProps) {
   return (
     <div className="container">
       <div className="flex min-h-screen items-center justify-center">
-        <div className="bg-primary  mx-auto max-w-[1200px] rounded-10 px-6 py-10 text-black">
+        <div className="bg-primary  rounded-10 mx-auto max-w-[1200px] px-6 py-10 text-black">
           <Typography size="h2">{title}</Typography>s{' '}
           <Typography size="p1">{description}</Typography>
         </div>

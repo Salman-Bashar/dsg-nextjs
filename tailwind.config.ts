@@ -124,9 +124,10 @@ const config = {
         'gradient-1': `linear-gradient(259.57deg, #3C7E94 -21.18%, #42B1D5 103.87%)`,
       },
       borderRadius: {
-        5: '0.5rem',
-        10: '1rem',
-        15: '1.25rem',
+        8: '0.5rem',
+        16: '1rem',
+        20: '1.25rem',
+        100: '6.25rem',
       },
       // Here we need to add this accordion animation config
       // for play the accordion animation correctly

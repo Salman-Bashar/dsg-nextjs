@@ -21,7 +21,7 @@ export function SectionBuilder({ sections }: Props) {
               return (
                 <section key={'default' + index}>
                   <div className="flex min-h-screen items-center justify-center">
-                    <div className="bg-col-6  text-col-1 mx-auto max-w-[1200px] rounded-10 px-6 py-10">
+                    <div className="bg-col-6  text-col-1 rounded-10 mx-auto max-w-[1200px] px-6 py-10">
                       <h2 className="text-center text-2xl font-bold xl:text-4xl ">
                         Section builder not implemented for: {section._type}
                       </h2>
