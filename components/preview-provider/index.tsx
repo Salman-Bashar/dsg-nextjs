@@ -34,7 +34,7 @@ export default function PreviewProvider({ children, token }: Props) {
         disabled={false}
         href={`/api/disable-draft?path=${path}`}
         colorScheme="primary"
-        className="fixed bottom-1 left-1/2 -translate-x-1/2"
+        className="fixed bottom-1 left-1/2 z-50 -translate-x-1/2"
       >
         Exit Preview
       </CustomButton>

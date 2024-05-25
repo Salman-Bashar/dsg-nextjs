@@ -62,7 +62,7 @@ export const Primary: Story = {
             }
             content={
               <div className="flex flex-col items-center gap-5 rounded px-4 py-5">
-                <h3 className="text-center text-xl font-semibold">
+                <h3 className="font-semibold text-center text-xl">
                   Modal Title
                 </h3>
                 <h3 className="text-md text-gray-700">
@@ -124,7 +124,7 @@ export const AsyncAwait: Story = {
             }
             content={
               <div className="flex flex-col items-center gap-5 rounded px-4 py-5">
-                <h3 className="text-center text-xl font-semibold">
+                <h3 className="font-semibold text-center text-xl">
                   Modal Title
                 </h3>
                 <h3 className="text-md text-gray-700">

@@ -24,6 +24,12 @@ const meta: Meta<typeof CustomButton> = {
         disable: true,
       },
     },
+    colorScheme: {
+      options: ['primary', 'secondary'],
+      control: {
+        type: 'radio',
+      },
+    },
   },
   decorators: [
     (Story) => (
