@@ -1,8 +1,13 @@
 import dynamic from 'next/dynamic';
 import { Typography } from '@/components/typography';
 import { ISanityHero } from './interface';
+
 const PrimaryHeroBuilder = dynamic(() =>
   import('./primary/builder').then((mod) => mod.PrimaryHeroBuilder)
+);
+
+const SecondaryHeroBuilder = dynamic(() =>
+  import('./secondary/builder').then((mod) => mod.SecondaryHeroBuilder)
 );
 
 interface Props {
@@ -14,6 +19,10 @@ export function HeroBuilder({ hero }: Props) {
     switch (hero._type) {
       case 'primaryHeroSection': {
         return <PrimaryHeroBuilder {...hero} />;
+      }
+
+      case 'secondaryHeroSection': {
+        return <SecondaryHeroBuilder {...hero} />;
       }
       default:
         return (
