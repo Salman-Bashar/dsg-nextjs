@@ -2,8 +2,7 @@
 
 import { CustomLink } from '@/components/custom-link';
 import { IHeader } from './interface';
-import Image from 'next/image';
-import LogoColor from '@/public/brand/logo-color.png';
+import { BrnadLogoColor } from '@/public/brand/logo-color';
 import Link from 'next/link';
 import { IconStore } from '@/components/icon-store';
 import { CustomSheet } from '@/components/custom-sheet';
@@ -15,22 +14,13 @@ export function Header({ menuLinks }: IHeader) {
   const [sheetOpen, setSheetOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-black py-6 text-white shadow-sm backdrop-blur-sm">
+    <header className="sticky top-0 z-50 bg-white py-6 text-black shadow-sm backdrop-blur-sm">
       <div className="container">
         <div className="grid gap-1">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
             <h1>
               <Link href={'/'} className="block">
-                <Image
-                  className="w-48 md:w-auto"
-                  width={LogoColor.width}
-                  height={LogoColor.height}
-                  src={LogoColor.src}
-                  alt="Logo"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  placeholder="blur"
-                  blurDataURL={LogoColor.blurDataURL}
-                />
+                <BrnadLogoColor />
               </Link>
               <span className="sr-only">Digital Solution Group Logo</span>
             </h1>

@@ -1,37 +1,41 @@
 import Image from 'next/image';
-import { IPrimaryHero } from './interface';
+import { IPrimaryHero, PRIMARY_HERO_IMAGE_DIMENSIONS } from './interface';
 import { cn } from '@/lib/shadcn/utils';
-import { Typography } from '@/components/typography';
+import { PortableTextComponent } from '@/components/portable-text';
+import { CustomButton } from '@/components/button';
 
 /** This section is expected to be used at the top of a given page */
-export function PrimaryHero({ title, description, image }: IPrimaryHero) {
+export function PrimaryHero({ textContent, ctaLink, image }: IPrimaryHero) {
   return (
-    <section
-      className={cn(
-        'section-padding-primary relative flex items-center bg-white dark:bg-black'
-      )}
-    >
-      {image && (
-        <Image
-          priority
-          src={image.src}
-          alt="hero-desktop-image"
-          fill
-          placeholder="blur"
-          blurDataURL={image.lqip}
-          className="object-cover"
-        />
-      )}
-      <span className="absolute inset-0 bg-black/40"></span>
-      <div className="container">
-        <div className="relative z-10 max-w-[720px] text-white">
-          <div className="space-y-6">
-            <Typography size="h1" className="text-white">
-              {title}
-            </Typography>
-            <Typography size="p1">{description}</Typography>
+    <section className={cn('section-padding-secondary')}>
+      <div className="container flex flex-col gap-[1.875rem] lg:flex-row lg:gap-[2.25rem]">
+        <div className="flex flex-col gap-[1.875rem] lg:gap-[3.125rem]">
+          <div className="max-w-[40.25rem] text-center text-black lg:text-start">
+            <PortableTextComponent content={textContent} />
           </div>
+
+          {ctaLink && (
+            <CustomButton
+              {...ctaLink}
+              className="max-w-fit self-center lg:self-start"
+            >
+              {ctaLink.children}
+            </CustomButton>
+          )}
         </div>
+
+        {image && (
+          <Image
+            priority
+            src={image.src}
+            alt={image.alt ? image.alt : 'hero-desktop-image'}
+            height={PRIMARY_HERO_IMAGE_DIMENSIONS.height}
+            width={PRIMARY_HERO_IMAGE_DIMENSIONS.width}
+            placeholder="blur"
+            blurDataURL={image.lqip}
+            className="object-contain"
+          />
+        )}
       </div>
     </section>
   );

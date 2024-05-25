@@ -92,10 +92,10 @@ export const Default: Story = {
           content={
             <>
               {/* Drawer Header implement with absolute */}
-              <div className="absolute top-0 w-full border-b border-gray-light bg-white px-5 py-4 text-center font-semibold">
+              <div className="font-semibold absolute top-0 w-full border-b border-gray-light bg-white px-5 py-4 text-center">
                 <Typography
                   size="h3"
-                  className="text-center font-semibold text-black"
+                  className="font-semibold text-center text-black"
                 >
                   Drawer Title
                 </Typography>
@@ -112,7 +112,7 @@ export const Default: Story = {
                 <DummyDrawerContent />
               </div>
               {/* Drawer Footer implement with absolute */}
-              <div className="absolute bottom-0 w-full border-t border-gray-light bg-white p-5 text-center font-semibold">
+              <div className="font-semibold absolute bottom-0 w-full border-t border-gray-light bg-white p-5 text-center">
                 <CustomButton
                   type="action"
                   colorScheme="primary"

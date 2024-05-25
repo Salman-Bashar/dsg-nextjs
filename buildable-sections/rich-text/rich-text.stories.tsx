@@ -6,7 +6,7 @@ const meta: Meta<typeof RichTextSection> = {
   title: 'Buildable Sections/Rich Text Section',
   component: RichTextSection,
   tags: ['autodocs'],
-  args: { content: samplePortableText },
+  args: { content: samplePortableText, title: 'Title of the rich text' },
   argTypes: {
     content: {
       table: {

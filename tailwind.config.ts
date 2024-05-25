@@ -1,5 +1,14 @@
 import type { Config } from 'tailwindcss';
 import { fontFamily } from 'tailwindcss/defaultTheme';
+import { ScreensConfig } from 'tailwindcss/types/config';
+
+const screens: ScreensConfig = {
+  sm: '640px',
+  md: '768px',
+  lg: '1024px',
+  xl: '1280px',
+  '2xl': '1400px',
+};
 
 const config = {
   darkMode: ['class'],
@@ -15,88 +24,81 @@ const config = {
     fontFamily: {
       primary: ['var(--font-primary)', ...fontFamily.sans],
     },
+    fontWeight: {
+      normal: '400',
+      bold: '700',
+    },
+    screens: screens,
     extend: {
       container: {
         center: true,
-        padding: '1rem',
+        screens: screens,
+        padding: {
+          DEFAULT: '1.25rem',
+          lg: '7.25rem',
+          xl: '7.25rem',
+          '2xl': '9.25rem',
+        },
       },
       fontSize: {
         xs: [
           '0.75rem', // 12px
           {
-            lineHeight: '1.5',
+            lineHeight: '1.174',
           },
         ],
         sm: [
           '0.875rem', // 14px
           {
-            lineHeight: '1.42',
+            lineHeight: '1.174',
           },
         ],
         base: [
           '1rem', // 16px
           {
-            lineHeight: '1.5',
+            lineHeight: '1.174',
           },
         ],
         md: [
           '1.125rem', // 18px
           {
-            lineHeight: '1.33',
+            lineHeight: '1.174',
           },
         ],
         lg: [
           '1.25rem', // 20px
           {
-            lineHeight: '1.4',
+            lineHeight: '1.174',
           },
         ],
         xl: [
-          '1.375rem', // 22px
+          '1.5rem', // 24px
           {
-            lineHeight: '1.45',
+            lineHeight: '1.174',
           },
         ],
         '2xl': [
-          '1.5rem', // 24px
+          '1.625rem', // 26px
           {
-            lineHeight: '1.41',
+            lineHeight: '1.174',
           },
         ],
         '3xl': [
-          '1.75rem', // 28px
+          '2rem', // 32px
           {
-            lineHeight: '1.35',
+            lineHeight: '1.174',
           },
         ],
         '4xl': [
-          '2rem', // 32px
+          '2.625rem', // 42px
           {
-            lineHeight: '1.31',
+            lineHeight: '1.174',
           },
         ],
         '5xl': [
-          '2.25rem', // 36px
-          {
-            lineHeight: '1.27',
-          },
-        ],
-        '6xl': [
-          '2.375rem', // 38px
-          {
-            lineHeight: '1.26',
-          },
-        ],
-        '7xl': [
-          '3rem', // 48px
-          {
-            lineHeight: '1.20',
-          },
-        ],
-        '8xl': [
           '3.75rem', // 60px
           {
-            lineHeight: '1.16',
+            lineHeight: '1.174',
           },
         ],
       },
@@ -104,14 +106,12 @@ const config = {
         transparent: 'transparent',
         current: 'currentColor',
         primary: {
-          light: '#568cdc',
-          DEFAULT: '#0d6efd',
-          dark: '#0067ff',
+          light: '#42B1D5',
+          dark: '#080D33',
         },
         gray: {
-          light: '#dee2e6',
-          DEFAULT: '#adb5bd',
-          dark: '#6c757d',
+          light: '#848494',
+          dark: '#333333',
         },
         black: '#000000',
         white: '#ffffff',
@@ -119,6 +119,15 @@ const config = {
         success: '#198754',
         warning: '#ffc107',
         danger: '#dc3545',
+      },
+      backgroundImage: {
+        'gradient-1': `linear-gradient(259.57deg, #3C7E94 -21.18%, #42B1D5 103.87%)`,
+      },
+      borderRadius: {
+        8: '0.5rem',
+        16: '1rem',
+        20: '1.25rem',
+        100: '6.25rem',
       },
       // Here we need to add this accordion animation config
       // for play the accordion animation correctly
