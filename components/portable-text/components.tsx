@@ -54,27 +54,23 @@ export const portableTextComponents: PortableTextComponents = {
       }
       return <Typography size="h3">{children}</Typography>;
     },
-    normal: ({ children }) => {
+    sub: ({ children }) => {
+      if (isEmptyBlock(children)) {
+        return <br />;
+      }
+      return <Typography size="s1">{children}</Typography>;
+    },
+    p1: ({ children }) => {
       if (isEmptyBlock(children)) {
         return <br />;
       }
       return <Typography size="p1">{children}</Typography>;
     },
-    blockquote: ({ children }) => {
+    p2: ({ children }) => {
       if (isEmptyBlock(children)) {
         return <br />;
       }
-
-      return (
-        <Typography
-          className={
-            'overflow-hidden rounded-md bg-slate-300 p-6 md:p-8 lg:p-10 xl:p-12'
-          }
-          size="p1"
-        >
-          {children}
-        </Typography>
-      );
+      return <Typography size="p2">{children}</Typography>;
     },
   },
   /**
@@ -87,7 +83,7 @@ export const portableTextComponents: PortableTextComponents = {
       if (link && children) {
         return (
           <CustomLink
-            className={'text-blue-600 underline'}
+            className={'text-xs text-blue-600 underline lg:text-sm'}
             {...link}
             label={children.toString()}
           />
@@ -95,18 +91,6 @@ export const portableTextComponents: PortableTextComponents = {
       } else {
         return <></>;
       }
-    },
-    'text-color-1': ({ children }) => {
-      return <span className={'text-yellow-600'}>{children}</span>;
-    },
-    'text-color-2': ({ children }) => {
-      return <span className={'text-yellow-400'}>{children}</span>;
-    },
-    'text-color-3': ({ children }) => {
-      return <span className={'text-yellow-200'}>{children}</span>;
-    },
-    'highlight-1': ({ children }) => {
-      return <span className="text-yellow-100">{children}</span>;
     },
   },
   list: {
