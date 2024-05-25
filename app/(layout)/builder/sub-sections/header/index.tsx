@@ -15,7 +15,7 @@ export function Header({ menuLinks }: IHeader) {
   const [sheetOpen, setSheetOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-black py-6 text-white shadow-sm backdrop-blur-sm">
+    <header className="sticky top-0 z-50 bg-white py-6 text-black shadow-sm backdrop-blur-sm">
       <div className="container">
         <div className="grid gap-1">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
