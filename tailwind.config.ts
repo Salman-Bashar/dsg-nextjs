@@ -44,61 +44,61 @@ const config = {
         xs: [
           '0.75rem', // 12px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         sm: [
           '0.875rem', // 14px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         base: [
           '1rem', // 16px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         md: [
           '1.125rem', // 18px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         lg: [
           '1.25rem', // 20px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         xl: [
           '1.5rem', // 24px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         '2xl': [
           '1.625rem', // 26px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         '3xl': [
           '2rem', // 32px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         '4xl': [
           '2.625rem', // 42px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
         '5xl': [
           '3.75rem', // 60px
           {
-            lineHeight: 'auto',
+            lineHeight: '1.174',
           },
         ],
       },
