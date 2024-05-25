@@ -3,5 +3,9 @@
 @tailwind utilities;
 
 .section-padding-primary {
-  @apply py-[3.75rem] md:py-[6.25rem] xl:py-[7.5rem];
+  @apply py-[3.125rem] md:py-[5rem] xl:py-[6.25rem];
+}
+
+.section-padding-secondary {
+  @apply py-[1.875rem] md:py-[2.75rem] xl:py-[3.125rem];
 }

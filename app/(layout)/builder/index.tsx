@@ -2,7 +2,10 @@ import { SchemaMarkupScript } from '@/components/schema-markup-script';
 import { ISanityLayoutData } from './interface';
 import { Header } from './sub-sections/header';
 import { Footer } from './sub-sections/footer';
-import { extractSanityLinks } from '@/lib/extract-sanity-link';
+// import { extractSanityLinks } from '@/lib/extract-sanity-link';
+import { IHeader } from './sub-sections/header/interface';
+import { IFooter } from './sub-sections/footer/interface';
+import { getRelativeURL } from '@/lib/routes';
 
 export interface ILayoutBuilderProps {
   data: ISanityLayoutData;
@@ -10,17 +13,39 @@ export interface ILayoutBuilderProps {
 }
 
 export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
-  const headerMenuLinks = extractSanityLinks(data.header.menuLinks);
-  const footerMenuLinks = extractSanityLinks(data.footer.menuLinks);
+  /* const headerMenuLinks = extractSanityLinks(data.header.menuLinks);
+  const footerMenuLinks = extractSanityLinks(data.footer.menuLinks); */
+
+  const headerMenuLinks: IHeader = {
+    menuLinks: [
+      { label: 'Home', href: getRelativeURL('homePage'), disabled: false },
+      {
+        label: 'About',
+        href: getRelativeURL('generalPage', 'about-us'),
+        disabled: false,
+      },
+    ],
+  };
+
+  const footerMenuLinks: IFooter = {
+    menuLinks: [
+      { label: 'Home', href: getRelativeURL('homePage'), disabled: false },
+      {
+        label: 'About',
+        href: getRelativeURL('generalPage', 'about-us'),
+        disabled: false,
+      },
+    ],
+  };
 
   return (
     <>
       {data.schemaMarkupDefinitions && (
         <SchemaMarkupScript schemaMarkups={data.schemaMarkupDefinitions} />
       )}
-      <Header menuLinks={headerMenuLinks} />
+      <Header menuLinks={headerMenuLinks.menuLinks} />
       {children}
-      <Footer menuLinks={footerMenuLinks} />
+      <Footer menuLinks={footerMenuLinks.menuLinks} />
     </>
   );
 }
