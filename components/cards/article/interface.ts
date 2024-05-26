@@ -9,5 +9,5 @@ export interface IArticleCard {
 
 export const ARTICLE_CARD_IMAGE_DIMENSIONS = {
   height: 227,
-  width: 265,
+  width: 385,
 };

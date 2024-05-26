@@ -1,4 +1,4 @@
-import { type IArticleCard } from './interface';
+import { IArticleCard, ARTICLE_CARD_IMAGE_DIMENSIONS } from './interface';
 import Image from 'next/image';
 import { Typography } from '../../typography';
 import Link from 'next/link';
@@ -18,7 +18,8 @@ export const ArticleCard = ({ image, title, link }: IArticleCard) => {
         <Image
           src={image ? image.src : FALLBACK_IMAGE.src}
           alt={image && image.alt ? image.alt : title}
-          fill
+          height={ARTICLE_CARD_IMAGE_DIMENSIONS.height}
+          width={ARTICLE_CARD_IMAGE_DIMENSIONS.width}
           sizes={`(min-width: 768px) 50vw, (min-width: 1024px) 33vw, (min-width: 1400px) 25vw, 100vw`}
           loading="lazy"
           className="object-cover"

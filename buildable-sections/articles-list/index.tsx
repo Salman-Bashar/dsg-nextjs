@@ -21,13 +21,9 @@ export const ArticlesListSection = ({
         )}
 
         {articles && articles.length > 0 && (
-          <div className="flex flex-col gap-[1.6875rem] md:flex-row">
+          <div className="grid grid-cols-1 gap-[1.6875rem] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {articles.map((article, index) => {
-              return (
-                <div className="w-full lg:w-[16.5625rem]" key={index}>
-                  <ArticleCard {...article} />
-                </div>
-              );
+              return <ArticleCard {...article} key={index} />;
             })}
           </div>
         )}
