@@ -10,6 +10,12 @@ const ArticlesListSectionBuilder = dynamic(() =>
   )
 );
 
+const CustomCardListSectionBuilder = dynamic(() =>
+  import('./custom-card-list/builder').then(
+    (mod) => mod.CustomCardListSectionBuilder
+  )
+);
+
 interface Props {
   sections?: ISanitySections;
 }
@@ -25,6 +31,9 @@ export function SectionBuilder({ sections }: Props) {
             }
             case 'articlesListSection': {
               return <ArticlesListSectionBuilder {...section} key={index} />;
+            }
+            case 'customListSection': {
+              return <CustomCardListSectionBuilder {...section} key={index} />;
             }
             default:
               return (
