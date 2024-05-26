@@ -1,4 +1,5 @@
 import { ISanityArticlesListSection } from './articles-list/builder/interface';
+import { ISanityCustomListSection } from './custom-card-list/builder/interface';
 import { ISanityRichTextSection } from './rich-text/builder/interface';
 
 /**
@@ -8,4 +9,5 @@ import { ISanityRichTextSection } from './rich-text/builder/interface';
 export type ISanitySections = (
   | ISanityRichTextSection
   | ISanityArticlesListSection
+  | ISanityCustomListSection
 )[];
