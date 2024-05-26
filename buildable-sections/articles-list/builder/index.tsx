@@ -1,0 +1,52 @@
+import { extractSanityLink } from '@/lib/extract-sanity-link';
+import { ArticlesListSection } from '..';
+import { IArticlesListSection } from '../interface';
+import { ISanityArticlesListSection } from './interface';
+import { generateImageUrl } from '@/backend/sanity/image-builder';
+import { IImage } from '@/lib/types';
+import { ARTICLE_CARD_IMAGE_DIMENSIONS } from '@/components/cards/article/interface';
+import { getRelativeURL } from '@/lib/routes';
+
+export function ArticlesListSectionBuilder({
+  textContent,
+  ctaLink,
+  articles,
+}: ISanityArticlesListSection) {
+  const extractedCtaLink = extractSanityLink(ctaLink);
+  const sectionProps: IArticlesListSection = {
+    textContent,
+    ctaLink: extractedCtaLink && {
+      type: 'link',
+      colorScheme: 'primary',
+      children: extractedCtaLink.label,
+      target: '_self',
+      disabled: extractedCtaLink.disabled,
+      href: extractedCtaLink.href,
+    },
+    articles:
+      articles && articles.length > 0
+        ? articles.map(({ image, title }) => {
+            let generatedImage: IImage | undefined = undefined;
+            if (image) {
+              generatedImage = generateImageUrl({
+                source: image,
+                useCdn: false,
+                height: ARTICLE_CARD_IMAGE_DIMENSIONS.height,
+                width: ARTICLE_CARD_IMAGE_DIMENSIONS.width,
+              });
+            }
+
+            return {
+              title,
+              link: {
+                href: getRelativeURL('homePage'),
+                disabled: false,
+              },
+              image: generatedImage,
+            };
+          })
+        : [],
+  };
+
+  return <ArticlesListSection {...sectionProps} />;
+}

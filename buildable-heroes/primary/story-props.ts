@@ -46,7 +46,7 @@ export const heroPropsWithImage: IPrimaryHero = {
   },
   image: {
     src: 'https://cdn.sanity.io/images/3697m8ez/development/163e1b146956b95582dcfb001047630ef3c8384f-500x424.png?fit=max&w=424&h=424',
-    alt: 'ome Hero Image',
+    alt: 'Home Hero Image',
     lqip: STORYBOOK_IMAGE_BLUR_DATA_URL,
   },
 };
