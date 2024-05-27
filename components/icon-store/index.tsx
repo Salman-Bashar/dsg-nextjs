@@ -1,4 +1,6 @@
 import { IIconStore } from './interface';
+import { ArrowLeft } from './sub-components/arrow-left';
+import { ArrowRight } from './sub-components/arrow-right';
 import { ChevronDown } from './sub-components/chevron-down';
 import { Hide } from './sub-components/hide';
 import { Menu } from './sub-components/menu';
@@ -35,6 +37,12 @@ function Icon({ iconName }: IIcon): JSX.Element {
     }
     case 'menu': {
       return <Menu />;
+    }
+    case 'arrow-left': {
+      return <ArrowLeft />;
+    }
+    case 'arrow-right': {
+      return <ArrowRight />;
     }
     default:
       /**
