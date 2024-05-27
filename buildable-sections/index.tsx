@@ -16,6 +16,12 @@ const CustomCardListSectionBuilder = dynamic(() =>
   )
 );
 
+const SolutionsListSectionBuilder = dynamic(() =>
+  import('./solutions-list/builder').then(
+    (mod) => mod.SolutionsListSectionBuilder
+  )
+);
+
 interface Props {
   sections?: ISanitySections;
 }
@@ -34,6 +40,9 @@ export function SectionBuilder({ sections }: Props) {
             }
             case 'customListSection': {
               return <CustomCardListSectionBuilder {...section} key={index} />;
+            }
+            case 'solutionsListSection': {
+              return <SolutionsListSectionBuilder {...section} key={index} />;
             }
             default:
               return (
