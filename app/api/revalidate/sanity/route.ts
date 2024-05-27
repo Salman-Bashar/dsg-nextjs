@@ -126,6 +126,66 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
 
       return false;
     }
+    case 'articlesListSection': {
+      const referencedDocuments = await getReferenceDocuments(payload._id);
+
+      if (referencedDocuments !== null) {
+        for (const doc of referencedDocuments) {
+          await handleRevalidate(doc);
+        }
+
+        console.log(
+          `Content Revalidation: Articles List Section. Section: ${payload._type}`
+        );
+        return true;
+      }
+
+      console.error(
+        'Content Revalidation: Articles List Section. References not found'
+      );
+
+      return false;
+    }
+    case 'customListSection': {
+      const referencedDocuments = await getReferenceDocuments(payload._id);
+
+      if (referencedDocuments !== null) {
+        for (const doc of referencedDocuments) {
+          await handleRevalidate(doc);
+        }
+
+        console.log(
+          `Content Revalidation: Custom List Section. Section: ${payload._type}`
+        );
+        return true;
+      }
+
+      console.error(
+        'Content Revalidation: Custom List Section. References not found'
+      );
+
+      return false;
+    }
+    case 'solutionsListSection': {
+      const referencedDocuments = await getReferenceDocuments(payload._id);
+
+      if (referencedDocuments !== null) {
+        for (const doc of referencedDocuments) {
+          await handleRevalidate(doc);
+        }
+
+        console.log(
+          `Content Revalidation: Solutions List Section. Section: ${payload._type}`
+        );
+        return true;
+      }
+
+      console.error(
+        'Content Revalidation: Solutions List Section. References not found'
+      );
+
+      return false;
+    }
     case 'primaryHeroSection': {
       const referencedDocuments = await getReferenceDocuments(payload._id);
 
@@ -135,12 +195,34 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
         }
 
         console.log(
-          `Content Revalidation: Hero Section. Section: ${payload._type}`
+          `Content Revalidation: Primary Hero Section. Section: ${payload._type}`
         );
         return true;
       }
 
-      console.error('Content Revalidation: Hero Section. References not found');
+      console.error(
+        'Content Revalidation: Primary Hero Section. References not found'
+      );
+
+      return false;
+    }
+    case 'secondaryHeroSection': {
+      const referencedDocuments = await getReferenceDocuments(payload._id);
+
+      if (referencedDocuments !== null) {
+        for (const doc of referencedDocuments) {
+          await handleRevalidate(doc);
+        }
+
+        console.log(
+          `Content Revalidation: Secondary Hero Section. Section: ${payload._type}`
+        );
+        return true;
+      }
+
+      console.error(
+        'Content Revalidation: Secondary Hero Section. References not found'
+      );
 
       return false;
     }

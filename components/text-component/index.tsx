@@ -47,7 +47,7 @@ export function TextComponent({
       {description && (
         <Typography
           size={descriptionSize ? descriptionSize : 'p1'}
-          className="para mt-3"
+          className="mt-4"
         >
           {description}
         </Typography>

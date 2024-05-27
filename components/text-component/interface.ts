@@ -1,4 +1,4 @@
-import { HeadingSize, ParagraphSize } from '../typography/interface';
+import { HeadingSize, OtherSize, ParagraphSize } from '../typography/interface';
 import { ICustomLink } from '../custom-link/interface';
 import { VariantProps } from 'class-variance-authority';
 import { textComponentVariants } from './variants-style';
@@ -32,7 +32,7 @@ export interface ITextComponent extends TextComponentVariantProps {
   /** Description text*/
   description?: string;
   /** Size of the description text */
-  descriptionSize?: ParagraphSize;
+  descriptionSize?: ParagraphSize | OtherSize;
   /** Array of objects used to render each link button */
   buttons?: ICustomLink[];
   /**

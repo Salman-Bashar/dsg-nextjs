@@ -6,7 +6,7 @@ const otherSizes = ['s1', 'o1'] as const;
 // Create type aliases for each size category.
 export type HeadingSize = (typeof headingSizes)[number];
 export type ParagraphSize = (typeof paragraphSizes)[number];
-type OtherSize = (typeof otherSizes)[number];
+export type OtherSize = (typeof otherSizes)[number];
 
 // Create a union type for all possible sizes.
 type Size = HeadingSize | ParagraphSize | OtherSize;
