@@ -2,7 +2,7 @@ import { SANITY_IMAGE_QUERY_FRAGMENT } from '@/backend/sanity/fragments/root/med
 import { SANITY_PORTABLE_TEXT_QUERY_FRAGMENT } from '@/backend/sanity/fragments/root/portable-text';
 import { groq } from 'next-sanity';
 
-const CUSTOM_CARD_QUERY_FRAGMENT = groq`
+export const CUSTOM_CARD_QUERY_FRAGMENT = groq`
     "title": textComponent.title,
     "description": textComponent.description,
     image {
