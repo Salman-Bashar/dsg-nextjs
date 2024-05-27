@@ -13,7 +13,7 @@ export const SolutionCard = ({
   return (
     <article
       className={cn(
-        'relative min-h-[27rem] overflow-hidden rounded-20 transition-all md:scale-75',
+        'relative min-h-[27rem] overflow-hidden rounded-20 transition-all duration-300 ease-linear md:scale-75',
         isActive && 'md:scale-100',
         activeIndex + 2 <= cardIndex && 'md:origin-left md:transform'
       )}
@@ -46,7 +46,7 @@ export const SolutionCard = ({
           titleSize="h2"
           description={solution.textComponent.description}
           descriptionSize="s1"
-          className="text-white"
+          className="line-clamp-6 text-white"
         />
 
         {solution.link && (
