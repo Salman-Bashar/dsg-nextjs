@@ -14,3 +14,8 @@ export interface ISolutionCard {
   solution: ISolution;
   isActive: boolean;
 }
+
+export const SOLUTION_CARD_IMAGE_DIMENSIONS = {
+  height: 458,
+  width: 687,
+};
