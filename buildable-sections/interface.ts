@@ -1,6 +1,7 @@
 import { ISanityArticlesListSection } from './articles-list/builder/interface';
 import { ISanityCustomListSection } from './custom-card-list/builder/interface';
 import { ISanityRichTextSection } from './rich-text/builder/interface';
+import { ISanitySecondarySliderSection } from './secondary-slider/builder/interface';
 import { ISanitySolutionsListSection } from './solutions-list/builder/interface';
 
 /**
@@ -12,4 +13,5 @@ export type ISanitySections = (
   | ISanityArticlesListSection
   | ISanityCustomListSection
   | ISanitySolutionsListSection
+  | ISanitySecondarySliderSection
 )[];
