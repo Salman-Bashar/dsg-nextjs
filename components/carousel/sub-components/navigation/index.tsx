@@ -12,7 +12,7 @@ export function CarouselNavigation({
   return (
     <span
       className={cn(
-        'inline-flex cursor-pointer items-center justify-center rounded-full text-2xl text-white transition-colors hover:bg-primary-dark',
+        'inline-flex cursor-pointer items-center justify-center rounded-full text-2xl',
         // direction === 'prev' && 'bottom-2 right-16',
         // direction === 'next' && 'bottom-2 right-2',
         isDisabled && 'cursor-not-allowed  opacity-90'
@@ -20,10 +20,16 @@ export function CarouselNavigation({
       onClick={onClick}
     >
       {direction === 'prev' && (
-        <IconStore iconName="chevron-down" className={disabledClasses} />
+        <IconStore
+          iconName="arrow-left"
+          className={disabledClasses + ' text-xl lg:text-4xl'}
+        />
       )}
       {direction === 'next' && (
-        <IconStore iconName="chevron-down" className={disabledClasses} />
+        <IconStore
+          iconName="arrow-right"
+          className={disabledClasses + ' text-xl lg:text-4xl'}
+        />
       )}
     </span>
   );

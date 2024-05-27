@@ -16,6 +16,7 @@ interface ISanityRevalidatePayloadWithoutSlug {
     | 'articlesListSection'
     | 'customListSection'
     | 'solutionsListSection'
+    | 'secondarySliderSection'
     | 'richTextSection';
 }
 
