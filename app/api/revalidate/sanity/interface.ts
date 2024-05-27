@@ -12,6 +12,10 @@ interface ISanityRevalidatePayloadWithoutSlug {
     | 'homePage'
     // Page Sections
     | 'primaryHeroSection'
+    | 'secondaryHeroSection'
+    | 'articlesListSection'
+    | 'customListSection'
+    | 'solutionsListSection'
     | 'richTextSection';
 }
 
