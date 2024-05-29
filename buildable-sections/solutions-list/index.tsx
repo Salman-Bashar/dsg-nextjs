@@ -13,7 +13,7 @@ export const SolutionsListSection = ({
     <section className={'section-padding-primary'}>
       <div className={'container flex flex-col justify-center gap-[1.875rem]'}>
         {textContent && (
-          <div className="mx-auto text-center lg:max-w-[51.25rem]">
+          <div className="text-center">
             <PortableTextComponent content={textContent} />
           </div>
         )}

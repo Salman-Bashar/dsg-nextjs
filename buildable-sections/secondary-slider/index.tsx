@@ -17,7 +17,7 @@ export const SecondarySliderSection = ({
     <section className="section-padding-primary">
       <div className="container">
         {textContent && (
-          <div className="mx-auto text-center lg:max-w-[36.875rem]">
+          <div className="text-center">
             <PortableTextComponent content={textContent} />
           </div>
         )}
