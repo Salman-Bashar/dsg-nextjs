@@ -4,7 +4,6 @@ import { Header } from './sub-sections/header';
 import { Footer } from './sub-sections/footer';
 // import { extractSanityLinks } from '@/lib/extract-sanity-link';
 import { IHeader } from './sub-sections/header/interface';
-import { IFooter } from './sub-sections/footer/interface';
 import { getRelativeURL } from '@/lib/routes';
 
 export interface ILayoutBuilderProps {
@@ -24,15 +23,19 @@ export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
         href: getRelativeURL('generalPage', 'about-us'),
         disabled: false,
       },
-    ],
-  };
-
-  const footerMenuLinks: IFooter = {
-    menuLinks: [
-      { label: 'Home', href: getRelativeURL('homePage'), disabled: false },
       {
-        label: 'About',
-        href: getRelativeURL('generalPage', 'about-us'),
+        label: 'Retail',
+        href: getRelativeURL('generalPage', 'retail'),
+        disabled: false,
+      },
+      {
+        label: 'Consumer Products',
+        href: getRelativeURL('generalPage', 'consumer-products'),
+        disabled: false,
+      },
+      {
+        label: 'Consumer Goods',
+        href: getRelativeURL('generalPage', 'consumer-goods'),
         disabled: false,
       },
     ],
@@ -45,7 +48,7 @@ export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
       )}
       <Header menuLinks={headerMenuLinks.menuLinks} />
       {children}
-      <Footer menuLinks={footerMenuLinks.menuLinks} />
+      <Footer menuLinks={headerMenuLinks.menuLinks} />
     </>
   );
 }
