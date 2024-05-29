@@ -17,7 +17,8 @@ interface ISanityRevalidatePayloadWithoutSlug {
     | 'customListSection'
     | 'solutionsListSection'
     | 'secondarySliderSection'
-    | 'richTextSection';
+    | 'richTextSection'
+    | 'primarySliderSection';
 }
 
 /**

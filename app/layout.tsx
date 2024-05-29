@@ -13,6 +13,10 @@ const PreviewProvider = dynamic(() => import('@/components/preview-provider'));
 export default async function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en">
+      <head>
+        {/* https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect */}
+        <link rel="preconnect" href="https://cdn.sanity.io" />
+      </head>
       <body className={clsx(primary.variable, 'font-primary')}>
         {draftMode().isEnabled ? (
           <PreviewProvider token={token}>

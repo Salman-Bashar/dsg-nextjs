@@ -14,7 +14,7 @@ export const SecondarySliderSection = ({
   textContent,
 }: ISecondarySliderSection) => {
   return (
-    <section className="section-padding-secondary">
+    <section className="section-padding-secondary overflow-hidden">
       <div className="container">
         {textContent && (
           <div className="text-center">
@@ -27,13 +27,13 @@ export const SecondarySliderSection = ({
           <Carousel
             itemsPerSlide={{
               initial: 1.1,
-              sm: 1.1,
+              sm: 1.2,
               md: 1.3,
               lg: 1.4,
               xl: 1.7,
               '2xl': 1.7,
             }}
-            itemGap={{ initial: 50, sm: 50, md: 1, lg: 1, xl: 1, '2xl': 1 }}
+            itemGap={{ initial: 16, sm: 16, md: 24, lg: 36, xl: 36, '2xl': 36 }}
             totalItem={solutions.length}
             loop={true}
             haveOffset
