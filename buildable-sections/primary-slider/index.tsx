@@ -18,7 +18,7 @@ export const PrimarySliderSection = ({
     `absolute bottom-[1.25rem] lg:bottom-[1.875rem] max-w-fit flex items-center justify-between gap-5 right-[1.25rem] md:left-[1.875rem] md:w-1/2 md:justify-start bg-white rounded-full`
   );
   return (
-    <section className="section-padding-secondary">
+    <section className="section-padding-secondary overflow-hidden">
       <div className="container">
         {textContent && (
           <div className="text-center">
