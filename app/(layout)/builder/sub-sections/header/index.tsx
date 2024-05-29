@@ -80,7 +80,7 @@ export function Header({ menuLinks }: IHeader) {
             />
 
             {menuLinks && menuLinks.length > 0 && (
-              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 max-md:hidden">
+              <ul className="max-md:hidden flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
                 {menuLinks.map((menuLink, index) => (
                   <li key={index}>
                     <CustomLink {...menuLink}>{menuLink.label}</CustomLink>

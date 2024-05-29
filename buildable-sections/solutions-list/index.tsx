@@ -10,7 +10,7 @@ export const SolutionsListSection = ({
   textContent,
 }: ISolutionsListSection) => {
   return (
-    <section className={'section-padding-primary'}>
+    <section className={'section-padding-secondary'}>
       <div className={'container flex flex-col justify-center gap-[1.875rem]'}>
         {textContent && (
           <div className="text-center">

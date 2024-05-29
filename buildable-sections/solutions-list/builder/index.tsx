@@ -3,12 +3,12 @@ import { SolutionsListSection } from '..';
 import { ISolutionsListSection } from '../interface';
 import { ISanitySolutionsListSection } from './interface';
 import { generateImageUrl } from '@/backend/sanity/image-builder';
-import { ARTICLE_CARD_IMAGE_DIMENSIONS } from '@/components/cards/article/interface';
 import {
   CUSTOM_CARD_IMAGE_DIMENSIONS,
   ICustomCard,
 } from '@/components/cards/custom/interface';
 import { fallbackImage } from '@/lib/fallback-image';
+import { SOLUTION_ITEM_IMAGE_DIMENSION } from '../sub-components/solution/interface';
 
 export function SolutionsListSectionBuilder({
   textContent,
@@ -22,8 +22,8 @@ export function SolutionsListSectionBuilder({
             const generatedImage = generateImageUrl({
               source: image,
               useCdn: false,
-              height: ARTICLE_CARD_IMAGE_DIMENSIONS.height,
-              width: ARTICLE_CARD_IMAGE_DIMENSIONS.width,
+              height: SOLUTION_ITEM_IMAGE_DIMENSION.height,
+              width: SOLUTION_ITEM_IMAGE_DIMENSION.width,
             });
             const extractedCtaLink = extractSanityLink(ctaLink);
 

@@ -19,6 +19,7 @@ export const SolutionItem = ({
           blurDataURL={image.lqip}
           height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
           width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
+          className="object-contain"
         />
 
         {ctaLink && (

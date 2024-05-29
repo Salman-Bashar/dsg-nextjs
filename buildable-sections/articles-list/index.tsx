@@ -12,7 +12,7 @@ export const ArticlesListSection = ({
   ctaLink,
 }: IArticlesListSection) => {
   return (
-    <section className={'section-padding-primary'}>
+    <section className={'section-padding-secondary'}>
       <div className={'container flex flex-col justify-center gap-[1.875rem]'}>
         {textContent && (
           <div className="text-center">
@@ -21,9 +21,16 @@ export const ArticlesListSection = ({
         )}
 
         {articles && articles.length > 0 && (
-          <div className="grid grid-cols-1 gap-[1.6875rem] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="flex flex-row flex-wrap justify-center gap-[1.875rem] pt-5 lg:pt-[1.875rem]">
             {articles.map((article, index) => {
-              return <ArticleCard {...article} key={index} />;
+              return (
+                <div
+                  key={index}
+                  className="max-w-[22.0625rem] lg:max-w-[16.5625rem]"
+                >
+                  <ArticleCard {...article} />
+                </div>
+              );
             })}
           </div>
         )}

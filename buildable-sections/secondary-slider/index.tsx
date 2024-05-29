@@ -14,7 +14,7 @@ export const SecondarySliderSection = ({
   textContent,
 }: ISecondarySliderSection) => {
   return (
-    <section className="section-padding-primary">
+    <section className="section-padding-secondary">
       <div className="container">
         {textContent && (
           <div className="text-center">
