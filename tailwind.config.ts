@@ -28,18 +28,12 @@ const config = {
       normal: '400',
       bold: '700',
     },
+    container: {
+      center: true,
+      padding: '1rem',
+    },
     screens: screens,
     extend: {
-      container: {
-        center: true,
-        screens: screens,
-        padding: {
-          DEFAULT: '1.25rem',
-          lg: '7.25rem',
-          xl: '7.25rem',
-          '2xl': '9.25rem',
-        },
-      },
       fontSize: {
         xs: [
           '0.75rem', // 12px
