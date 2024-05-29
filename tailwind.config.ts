@@ -3,11 +3,11 @@ import { fontFamily } from 'tailwindcss/defaultTheme';
 import { ScreensConfig } from 'tailwindcss/types/config';
 
 const screens: ScreensConfig = {
-  sm: '640px',
-  md: '768px',
-  lg: '1024px',
-  xl: '1280px',
-  '2xl': '1400px',
+  sm: '639px',
+  md: '767px',
+  lg: '1023px',
+  xl: '1279px',
+  '2xl': '1399',
 };
 
 const config = {
