@@ -7,7 +7,7 @@ import { Typography } from '@/components/typography';
  */
 export const RichTextSection = ({ title, content }: IRichTextSection) => {
   return (
-    <section className={'section-padding-primary'}>
+    <section className={'section-padding-secondary'}>
       <div
         className={'container flex flex-col gap-[1.875rem] lg:gap-[3.125rem]'}
       >

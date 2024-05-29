@@ -13,13 +13,13 @@ export const CustomCardListSection = ({
     <section className={'section-padding-secondary'}>
       <div className={'container'}>
         {textContent && (
-          <div className="mx-auto text-center lg:max-w-[36.875rem]">
+          <div className="text-center">
             <PortableTextComponent content={textContent} />
           </div>
         )}
 
         {items && items.length > 0 && (
-          <div className="flex flex-row flex-wrap justify-center gap-[1.875rem] pt-5">
+          <div className="flex flex-row flex-wrap justify-center gap-[1.875rem] pt-5 lg:pt-[1.875rem]">
             {items.map((item, index) => {
               return (
                 <div key={index} className="max-w-[22.25rem]">

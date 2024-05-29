@@ -11,6 +11,6 @@ export interface ISolutionItem {
 }
 
 export const SOLUTION_ITEM_IMAGE_DIMENSION = {
-  height: 1920,
-  width: 720,
+  height: 613,
+  width: 1144,
 };

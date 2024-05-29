@@ -3,11 +3,11 @@ import { fontFamily } from 'tailwindcss/defaultTheme';
 import { ScreensConfig } from 'tailwindcss/types/config';
 
 const screens: ScreensConfig = {
-  sm: '640px',
-  md: '768px',
-  lg: '1024px',
-  xl: '1280px',
-  '2xl': '1400px',
+  sm: '639px',
+  md: '767px',
+  lg: '1023px',
+  xl: '1279px',
+  '2xl': '1399',
 };
 
 const config = {
@@ -28,18 +28,12 @@ const config = {
       normal: '400',
       bold: '700',
     },
+    container: {
+      center: true,
+      padding: '1rem',
+    },
     screens: screens,
     extend: {
-      container: {
-        center: true,
-        screens: screens,
-        padding: {
-          DEFAULT: '1.25rem',
-          lg: '7.25rem',
-          xl: '7.25rem',
-          '2xl': '9.25rem',
-        },
-      },
       fontSize: {
         xs: [
           '0.75rem', // 12px

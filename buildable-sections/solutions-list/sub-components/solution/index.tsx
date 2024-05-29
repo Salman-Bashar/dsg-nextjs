@@ -19,6 +19,7 @@ export const SolutionItem = ({
           blurDataURL={image.lqip}
           height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
           width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
+          className="object-contain"
         />
 
         {ctaLink && (
@@ -35,9 +36,13 @@ export const SolutionItem = ({
       </div>
 
       {cardItems && cardItems.length > 0 && (
-        <div className="grid grid-cols-1 items-center md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="lex flex-row flex-wrap justify-center gap-[1.875rem] pt-5 lg:pt-[1.875rem]">
           {cardItems.map((cardItem, index) => {
-            return <CustomCard {...cardItem} key={index} />;
+            return (
+              <div key={index} className="max-w-[22.25rem]">
+                <CustomCard {...cardItem} />
+              </div>
+            );
           })}
         </div>
       )}

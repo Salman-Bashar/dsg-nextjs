@@ -2,12 +2,13 @@
 
 import { CustomLink } from '@/components/custom-link';
 import { IHeader } from './interface';
-import { BrnadLogoColor } from '@/public/brand/logo-color';
+import LogoColor from '@/public/brand/logo-color.png';
 import Link from 'next/link';
 import { IconStore } from '@/components/icon-store';
 import { CustomSheet } from '@/components/custom-sheet';
 import { useState } from 'react';
 import { CustomButton } from '@/components/button';
+import Image from 'next/image';
 
 /** This is the header section. This should render at the top of every page. */
 export function Header({ menuLinks }: IHeader) {
@@ -20,9 +21,18 @@ export function Header({ menuLinks }: IHeader) {
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
             <h1>
               <Link href={'/'} className="block">
-                <BrnadLogoColor />
+                <Image
+                  className="w-[7.5rem] md:w-auto"
+                  width={LogoColor.width}
+                  height={LogoColor.height}
+                  src={LogoColor.src}
+                  alt="Logo"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  placeholder="blur"
+                  blurDataURL={LogoColor.blurDataURL}
+                />
               </Link>
-              <span className="sr-only">Digital Solution Group Logo</span>
+              <span className="sr-only">Digital Solution Group</span>
             </h1>
             <CustomSheet
               sheetOpen={sheetOpen}
@@ -70,7 +80,7 @@ export function Header({ menuLinks }: IHeader) {
             />
 
             {menuLinks && menuLinks.length > 0 && (
-              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 max-md:hidden">
+              <ul className="max-md:hidden flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
                 {menuLinks.map((menuLink, index) => (
                   <li key={index}>
                     <CustomLink {...menuLink}>{menuLink.label}</CustomLink>

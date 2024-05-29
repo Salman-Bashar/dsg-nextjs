@@ -28,6 +28,12 @@ const SecondarySliderSectionBuilder = dynamic(() =>
   )
 );
 
+const PrimarySliderSectionBuilder = dynamic(() =>
+  import('./primary-slider/builder').then(
+    (mod) => mod.PrimarySliderSectionBuilder
+  )
+);
+
 interface Props {
   sections?: ISanitySections;
 }
@@ -52,6 +58,9 @@ export function SectionBuilder({ sections }: Props) {
             }
             case 'secondarySliderSection': {
               return <SecondarySliderSectionBuilder {...section} key={index} />;
+            }
+            case 'primarySliderSection': {
+              return <PrimarySliderSectionBuilder {...section} key={index} />;
             }
             default:
               return (
