@@ -34,6 +34,10 @@ const PrimarySliderSectionBuilder = dynamic(() =>
   )
 );
 
+const CtaSectionBuilder = dynamic(() =>
+  import('./cta/builder').then((mod) => mod.CtaSectionBuilder)
+);
+
 interface Props {
   sections?: ISanitySections;
 }
@@ -61,6 +65,9 @@ export function SectionBuilder({ sections }: Props) {
             }
             case 'primarySliderSection': {
               return <PrimarySliderSectionBuilder {...section} key={index} />;
+            }
+            case 'ctaSection': {
+              return <CtaSectionBuilder {...section} key={index} />;
             }
             default:
               return (
