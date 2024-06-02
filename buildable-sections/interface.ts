@@ -1,4 +1,5 @@
 import { ISanityArticlesListSection } from './articles-list/builder/interface';
+import { ISanityBulletListSection } from './bullet-list/builder/interface';
 import { ISanityCtaSection } from './cta/builder/interface';
 import { ISanityCustomListSection } from './custom-card-list/builder/interface';
 import { ISanityNewsletterSection } from './newsletter/builder/interface';
@@ -20,4 +21,5 @@ export type ISanitySections = (
   | ISanityPrimarySliderSection
   | ISanityCtaSection
   | ISanityNewsletterSection
+  | ISanityBulletListSection
 )[];

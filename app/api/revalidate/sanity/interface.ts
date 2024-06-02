@@ -20,7 +20,8 @@ interface ISanityRevalidatePayloadWithoutSlug {
     | 'richTextSection'
     | 'primarySliderSection'
     | 'ctaSection'
-    | 'newsletterSection';
+    | 'newsletterSection'
+    | 'bulletListSection';
 }
 
 /**
