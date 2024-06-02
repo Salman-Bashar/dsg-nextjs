@@ -120,7 +120,7 @@ export const portableTextComponents: PortableTextComponents = {
   },
   listItem: {
     bullet: ({ children }) => (
-      <li className="list-item-style py-[0.625rem] pl-[0.375rem] group-[.custom-list-style]:relative group-[.custom-list-style]:before:absolute group-[.custom-list-style]:before:-left-[1rem] group-[.custom-list-style]:before:-top-[-0.875rem] group-[.custom-list-style]:before:h-[1rem] group-[.custom-list-style]:before:w-[1rem] group-[.custom-list-style]:before:rounded-full group-[.gradient-background]:before:bg-white group-[.custom-list-style]:before:bg-gradient-1 lg:pl-[1.5625rem] lg:group-[.custom-list-style]:before:-left-[1.8125rem] lg:group-[.custom-list-style]:before:h-[1.625rem] lg:group-[.custom-list-style]:before:w-[1.625rem]">
+      <li className="list-item-style py-[0.625rem] pl-[0.375rem] group-[.custom-list-style]:relative group-[.custom-list-style]:before:absolute group-[.custom-list-style]:before:-left-[1rem] group-[.custom-list-style]:before:-top-[-0.875rem] group-[.custom-list-style]:before:h-[1rem] group-[.custom-list-style]:before:w-[1rem] group-[.custom-list-style]:before:rounded-full group-[.gradient-background]:before:bg-white group-[.custom-list-style]:before:bg-gradient-1 lg:pl-[1.5625rem] lg:group-[.custom-list-style]:before:-left-[1.8125rem] lg:group-[.custom-list-style]:before:-top-[-0.625rem] lg:group-[.custom-list-style]:before:h-[1.625rem] lg:group-[.custom-list-style]:before:w-[1.625rem]">
         {children}
       </li>
     ),
