@@ -34,6 +34,18 @@ const PrimarySliderSectionBuilder = dynamic(() =>
   )
 );
 
+const CtaSectionBuilder = dynamic(() =>
+  import('./cta/builder').then((mod) => mod.CtaSectionBuilder)
+);
+
+const NewsletterSectionBuilder = dynamic(() =>
+  import('./newsletter/builder').then((mod) => mod.NewsletterSectionBuilder)
+);
+
+const BulletListSectionBuilder = dynamic(() =>
+  import('./bullet-list/builder').then((mod) => mod.BulletListSectionBuilder)
+);
+
 interface Props {
   sections?: ISanitySections;
 }
@@ -61,6 +73,15 @@ export function SectionBuilder({ sections }: Props) {
             }
             case 'primarySliderSection': {
               return <PrimarySliderSectionBuilder {...section} key={index} />;
+            }
+            case 'ctaSection': {
+              return <CtaSectionBuilder {...section} key={index} />;
+            }
+            case 'newsletterSection': {
+              return <NewsletterSectionBuilder {...section} key={index} />;
+            }
+            case 'bulletListSection': {
+              return <BulletListSectionBuilder {...section} key={index} />;
             }
             default:
               return (
