@@ -2,4 +2,5 @@ import { ISanityPortableText } from '@/backend/sanity//fragments/root/portable-t
 
 export interface IPortableTextComponent {
   content: ISanityPortableText;
+  isCustomList?: boolean;
 }
