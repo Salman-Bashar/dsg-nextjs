@@ -264,6 +264,26 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
 
       return false;
     }
+    case 'bulletListSection': {
+      const referencedDocuments = await getReferenceDocuments(payload._id);
+
+      if (referencedDocuments !== null) {
+        for (const doc of referencedDocuments) {
+          await handleRevalidate(doc);
+        }
+
+        console.log(
+          `Content Revalidation: Bullet List Section. Section: ${payload._type}`
+        );
+        return true;
+      }
+
+      console.error(
+        'Content Revalidation: Bullet List Section. References not found'
+      );
+
+      return false;
+    }
     case 'primaryHeroSection': {
       const referencedDocuments = await getReferenceDocuments(payload._id);
 
