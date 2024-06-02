@@ -8,8 +8,12 @@ import { Typography } from '@/components/typography';
  */
 export const CtaSection = ({ title, textContent, ctaLink }: ICtaSection) => {
   return (
-    <section className={'section-padding-secondary'}>
-      <div className={'container flex flex-col items-center justify-center'}>
+    <section className={'section-padding-secondary bg-gradient-1'}>
+      <div
+        className={
+          'container flex flex-col items-center justify-center text-center text-white'
+        }
+      >
         {title && <Typography size="h2">{title}</Typography>}
         {textContent && (
           <div className="mx-auto mt-[1.25rem] max-w-[46.5rem]">
