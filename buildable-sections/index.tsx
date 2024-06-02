@@ -42,6 +42,10 @@ const NewsletterSectionBuilder = dynamic(() =>
   import('./newsletter/builder').then((mod) => mod.NewsletterSectionBuilder)
 );
 
+const BulletListSectionBuilder = dynamic(() =>
+  import('./bullet-list/builder').then((mod) => mod.BulletListSectionBuilder)
+);
+
 interface Props {
   sections?: ISanitySections;
 }
@@ -75,6 +79,9 @@ export function SectionBuilder({ sections }: Props) {
             }
             case 'newsletterSection': {
               return <NewsletterSectionBuilder {...section} key={index} />;
+            }
+            case 'bulletListSection': {
+              return <BulletListSectionBuilder {...section} key={index} />;
             }
             default:
               return (
