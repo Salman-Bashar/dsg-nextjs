@@ -121,6 +121,7 @@ const config = {
         8: '0.5rem',
         16: '1rem',
         20: '1.25rem',
+        32: '2rem',
         100: '6.25rem',
       },
       // Here we need to add this accordion animation config
