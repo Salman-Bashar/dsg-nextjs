@@ -226,6 +226,24 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
 
       return false;
     }
+    case 'ctaSection': {
+      const referencedDocuments = await getReferenceDocuments(payload._id);
+
+      if (referencedDocuments !== null) {
+        for (const doc of referencedDocuments) {
+          await handleRevalidate(doc);
+        }
+
+        console.log(
+          `Content Revalidation: CTA Section. Section: ${payload._type}`
+        );
+        return true;
+      }
+
+      console.error('Content Revalidation: CTA Section. References not found');
+
+      return false;
+    }
     case 'primaryHeroSection': {
       const referencedDocuments = await getReferenceDocuments(payload._id);
 
