@@ -1,6 +1,7 @@
 import { ISanityArticlesListSection } from './articles-list/builder/interface';
 import { ISanityCtaSection } from './cta/builder/interface';
 import { ISanityCustomListSection } from './custom-card-list/builder/interface';
+import { ISanityNewsletterSection } from './newsletter/builder/interface';
 import { ISanityPrimarySliderSection } from './primary-slider/builder/interface';
 import { ISanityRichTextSection } from './rich-text/builder/interface';
 import { ISanitySecondarySliderSection } from './secondary-slider/builder/interface';
@@ -18,4 +19,5 @@ export type ISanitySections = (
   | ISanitySecondarySliderSection
   | ISanityPrimarySliderSection
   | ISanityCtaSection
+  | ISanityNewsletterSection
 )[];
