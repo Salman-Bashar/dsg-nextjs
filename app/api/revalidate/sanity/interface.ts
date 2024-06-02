@@ -19,7 +19,8 @@ interface ISanityRevalidatePayloadWithoutSlug {
     | 'secondarySliderSection'
     | 'richTextSection'
     | 'primarySliderSection'
-    | 'ctaSection';
+    | 'ctaSection'
+    | 'newsletterSection';
 }
 
 /**
