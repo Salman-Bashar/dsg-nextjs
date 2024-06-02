@@ -38,6 +38,10 @@ const CtaSectionBuilder = dynamic(() =>
   import('./cta/builder').then((mod) => mod.CtaSectionBuilder)
 );
 
+const NewsletterSectionBuilder = dynamic(() =>
+  import('./newsletter/builder').then((mod) => mod.NewsletterSectionBuilder)
+);
+
 interface Props {
   sections?: ISanitySections;
 }
@@ -68,6 +72,9 @@ export function SectionBuilder({ sections }: Props) {
             }
             case 'ctaSection': {
               return <CtaSectionBuilder {...section} key={index} />;
+            }
+            case 'newsletterSection': {
+              return <NewsletterSectionBuilder {...section} key={index} />;
             }
             default:
               return (
