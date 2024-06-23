@@ -5,9 +5,10 @@ export interface IArticleCard {
   image?: IImage;
   title: string;
   link: ICustomLink;
+  authorInfo: string;
 }
 
 export const ARTICLE_CARD_IMAGE_DIMENSIONS = {
-  height: 300,
-  width: 353,
+  height: 227,
+  width: 367,
 };

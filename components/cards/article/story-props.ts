@@ -12,4 +12,5 @@ export const articleCardProps: IArticleCard = {
     href: 'example.com',
     label: '',
   },
+  authorInfo: 'Brion Carroll, CEO of Digital Solution Group, LLC',
 };

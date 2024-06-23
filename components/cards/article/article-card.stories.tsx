@@ -19,7 +19,7 @@ export const Default: Story = {
     (Story) => (
       <div className="py-16">
         <div className="container">
-          <div className="mx-auto">
+          <div className="mx-auto max-w-[22.9375rem]">
             <Story />
           </div>
         </div>
@@ -34,11 +34,23 @@ export const Grid: Story = {
     (Story) => (
       <div className="py-16">
         <div className="container">
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            <Story />
-            <Story />
-            <Story />
-            <Story />
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            <div className="max-w-[22.9375rem]">
+              <Story />
+            </div>
+
+            <div className="max-w-[22.9375rem]">
+              <Story />
+            </div>
+            <div className="max-w-[22.9375rem]">
+              <Story />
+            </div>
+            <div className="max-w-[22.9375rem]">
+              <Story />
+            </div>
+            <div className="max-w-[22.9375rem]">
+              <Story />
+            </div>
           </div>
         </div>
       </div>
