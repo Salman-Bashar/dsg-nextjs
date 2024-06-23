@@ -25,7 +25,7 @@ export function ArticlesListSectionBuilder({
     },
     articles:
       articles && articles.length > 0
-        ? articles.map(({ image, title }) => {
+        ? articles.map(({ image, title, authorInfo, slug }) => {
             let generatedImage: IImage | undefined = undefined;
             if (image) {
               generatedImage = generateImageUrl({
@@ -38,8 +38,9 @@ export function ArticlesListSectionBuilder({
 
             return {
               title,
+              authorInfo,
               link: {
-                href: getRelativeURL('homePage'),
+                href: getRelativeURL('potpourriArticle', slug),
                 disabled: false,
               },
               image: generatedImage,
