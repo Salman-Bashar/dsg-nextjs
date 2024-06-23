@@ -1,5 +1,5 @@
 import { SANITY_PORTABLE_TEXT_QUERY_FRAGMENT } from '@/backend/sanity/fragments/root/portable-text';
-import { SANITY_SOLUTION_CARD_QUERY_FRAGMENT } from '@/backend/sanity/fragments/solution';
+import { SANITY_POTPOURRI_ARTICLE_CARD_PARTIAL_QUERY_FRAGMENT } from '@/backend/sanity/fragments/potpourri-article';
 import { groq } from 'next-sanity';
 
 export const SANITY_SECONDARY_SLIDER_SECTION_FRAGMENT = groq`
@@ -9,7 +9,7 @@ export const SANITY_SECONDARY_SLIDER_SECTION_FRAGMENT = groq`
             ${SANITY_PORTABLE_TEXT_QUERY_FRAGMENT}
         },
         items[] {
-            ${SANITY_SOLUTION_CARD_QUERY_FRAGMENT}
+            ${SANITY_POTPOURRI_ARTICLE_CARD_PARTIAL_QUERY_FRAGMENT}
         }
     }
 `;

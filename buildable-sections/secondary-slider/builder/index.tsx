@@ -2,9 +2,9 @@ import { generateImageUrl } from '@/backend/sanity/image-builder';
 import { SecondarySliderSection } from '..';
 import { ISecondarySliderSection } from '../interface';
 import { ISanitySecondarySliderSection } from './interface';
-import { SOLUTION_CARD_IMAGE_DIMENSIONS } from '@/components/cards/solution/interface';
-import { extractSanityLink } from '@/lib/extract-sanity-link';
+import { SECONDARY_SLIDER_CARD_IMAGE_DIMENSIONS } from '@/buildable-sections/secondary-slider/secondary-slider-card/interface';
 import { fallbackImage } from '@/lib/fallback-image';
+import { getRelativeURL } from '@/lib/routes';
 
 export function SecondarySliderSectionBuilder({
   items,
@@ -12,30 +12,22 @@ export function SecondarySliderSectionBuilder({
 }: ISanitySecondarySliderSection) {
   const sectionProps: ISecondarySliderSection = {
     textContent,
-    solutions:
+    items:
       items && items.length > 0
-        ? items.map(({ title, description, image, ctaLink }) => {
+        ? items.map(({ title, image, slug }) => {
             const generatedImage = generateImageUrl({
               source: image,
               useCdn: false,
-              height: SOLUTION_CARD_IMAGE_DIMENSIONS.height,
-              width: SOLUTION_CARD_IMAGE_DIMENSIONS.width,
+              height: SECONDARY_SLIDER_CARD_IMAGE_DIMENSIONS.height,
+              width: SECONDARY_SLIDER_CARD_IMAGE_DIMENSIONS.width,
             });
-            const extractedCtaLink = extractSanityLink(ctaLink);
 
             return {
-              textComponent: {
-                title,
-                description,
-              },
+              title,
               image: generatedImage ? generatedImage : fallbackImage,
-              link: extractedCtaLink && {
-                colorScheme: 'secondary',
-                disabled: extractedCtaLink.disabled,
-                href: extractedCtaLink.href,
-                type: 'link',
-                children: extractedCtaLink.label,
-                target: extractedCtaLink.target,
+              link: {
+                disabled: false,
+                href: getRelativeURL('potpourriArticle', slug),
               },
             };
           })
