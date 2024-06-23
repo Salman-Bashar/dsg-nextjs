@@ -44,6 +44,7 @@ export const articlesListProps: IArticlesListSection = {
     children: 'Schedule a Consultation',
     target: '_self',
   },
+
   articles: [
     {
       image: {
@@ -56,6 +57,7 @@ export const articlesListProps: IArticlesListSection = {
         disabled: false,
         href: getRelativeURL('homePage'),
       },
+      authorInfo: 'by The Interline; May/2022',
     },
     {
       image: {
@@ -68,6 +70,7 @@ export const articlesListProps: IArticlesListSection = {
         disabled: false,
         href: getRelativeURL('homePage'),
       },
+      authorInfo: 'by The Interline; May/2022',
     },
     {
       image: {
@@ -80,6 +83,7 @@ export const articlesListProps: IArticlesListSection = {
         disabled: false,
         href: getRelativeURL('homePage'),
       },
+      authorInfo: 'by The Interline; May/2022',
     },
     {
       image: {
@@ -92,6 +96,7 @@ export const articlesListProps: IArticlesListSection = {
         disabled: false,
         href: getRelativeURL('homePage'),
       },
+      authorInfo: 'by The Interline; May/2022',
     },
   ],
 };
