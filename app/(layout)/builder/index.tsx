@@ -24,6 +24,11 @@ export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
         disabled: false,
       },
       {
+        label: 'Potpourri',
+        href: getRelativeURL('potpourriPage'),
+        disabled: false,
+      },
+      {
         label: 'Retail',
         href: getRelativeURL('generalPage', 'retail'),
         disabled: false,
