@@ -1,30 +1,29 @@
-import { IArticleCard, ARTICLE_CARD_IMAGE_DIMENSIONS } from './interface';
 import Image from 'next/image';
-import { Typography } from '../../typography';
 import Link from 'next/link';
-import FALLBACK_IMAGE from '@/public/images/fallback-image.png';
+import { IPrimaryCard, PRIMARY_CARD_IMAGE_DIMENSIONS } from './interface';
+import { Typography } from '../../typography';
 
 /**
- * Article Card component.
+ * Primary Card component.
  *
  * @component
- * @param IArticleCard - Properties for configuring the article card.
- * @returns JSX.Element - Rendered ArticleCard component.
+ * @param IPrimaryCard - Properties for configuring the primary card.
+ * @returns JSX.Element - Rendered PrimaryCard component.
  */
-export const ArticleCard = ({
+export const PrimaryCard = ({
   image,
   title,
   link,
-  authorInfo,
-}: IArticleCard) => {
+  description,
+}: IPrimaryCard) => {
   return (
     <Link {...link} aria-label={link.ariaLabel || title}>
       <article className="group h-full w-fit overflow-hidden rounded-20 border border-gray-light transition-all duration-300 ease-in-out hover:border-primary-light ">
         <Image
-          src={image ? image.src : FALLBACK_IMAGE.src}
-          alt={image && image.alt ? image.alt : title}
-          height={ARTICLE_CARD_IMAGE_DIMENSIONS.height}
-          width={ARTICLE_CARD_IMAGE_DIMENSIONS.width}
+          src={image.src}
+          alt={image.alt ? image.alt : title}
+          height={PRIMARY_CARD_IMAGE_DIMENSIONS.height}
+          width={PRIMARY_CARD_IMAGE_DIMENSIONS.width}
           sizes={`(min-width: 768px) 50vw, (min-width: 1024px) 33vw, (min-width: 1400px) 25vw, 100vw`}
           className="object-contain"
         />
@@ -40,7 +39,7 @@ export const ArticleCard = ({
             size="p1"
             className="mt-[0.625rem] line-clamp-3 text-gray-dark"
           >
-            {authorInfo}
+            {description}
           </Typography>
         </div>
       </article>

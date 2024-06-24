@@ -1,20 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ArticleCard } from '.';
-import { articleCardProps } from './story-props';
+import { PrimaryCard } from '.';
+import { primaryCardProps } from './story-props';
 
 // More on how to set up stories at: https://storybook.js.org/docs/react/writing-stories/introduction
-const meta: Meta<typeof ArticleCard> = {
-  title: 'Components/Cards/Article',
-  component: ArticleCard,
+const meta: Meta<typeof PrimaryCard> = {
+  title: 'Components/Cards/Primary',
+  component: PrimaryCard,
   tags: ['autodocs'],
 };
 
 export default meta;
-type Story = StoryObj<typeof ArticleCard>;
+type Story = StoryObj<typeof PrimaryCard>;
 
 // More on writing stories with args: https://storybook.js.org/docs/react/writing-stories/args
 export const Default: Story = {
-  args: articleCardProps,
+  args: primaryCardProps,
   decorators: [
     (Story) => (
       <div className="py-16">
@@ -29,7 +29,7 @@ export const Default: Story = {
 };
 
 export const Grid: Story = {
-  args: articleCardProps,
+  args: primaryCardProps,
   decorators: [
     (Story) => (
       <div className="py-16">

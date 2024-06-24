@@ -1,14 +1,14 @@
 import { ICustomLink } from '@/components/custom-link/interface';
 import { IImage } from '@/lib/types';
 
-export interface IArticleCard {
-  image?: IImage;
-  title: string;
+export interface IPrimaryCard {
   link: ICustomLink;
-  authorInfo: string;
+  image: IImage;
+  title: string;
+  description: string;
 }
 
-export const ARTICLE_CARD_IMAGE_DIMENSIONS = {
+export const PRIMARY_CARD_IMAGE_DIMENSIONS = {
   height: 227,
   width: 367,
 };

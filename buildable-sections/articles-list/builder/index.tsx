@@ -4,8 +4,12 @@ import { IArticlesListSection } from '../interface';
 import { ISanityArticlesListSection } from './interface';
 import { generateImageUrl } from '@/backend/sanity/image-builder';
 import { IImage } from '@/lib/types';
-import { ARTICLE_CARD_IMAGE_DIMENSIONS } from '@/components/cards/article/interface';
+import {
+  IPrimaryCard,
+  PRIMARY_CARD_IMAGE_DIMENSIONS,
+} from '@/components/cards/primary/interface';
 import { getRelativeURL } from '@/lib/routes';
+import { fallbackImage } from '@/lib/fallback-image';
 
 export function ArticlesListSectionBuilder({
   textContent,
@@ -25,26 +29,26 @@ export function ArticlesListSectionBuilder({
     },
     articles:
       articles && articles.length > 0
-        ? articles.map(({ image, title, authorInfo, slug }) => {
+        ? articles.map(({ image, title, description, slug }) => {
             let generatedImage: IImage | undefined = undefined;
             if (image) {
               generatedImage = generateImageUrl({
                 source: image,
                 useCdn: false,
-                height: ARTICLE_CARD_IMAGE_DIMENSIONS.height,
-                width: ARTICLE_CARD_IMAGE_DIMENSIONS.width,
+                height: PRIMARY_CARD_IMAGE_DIMENSIONS.height,
+                width: PRIMARY_CARD_IMAGE_DIMENSIONS.width,
               });
             }
 
             return {
               title,
-              authorInfo,
+              description,
               link: {
                 href: getRelativeURL('potpourriArticle', slug),
                 disabled: false,
               },
-              image: generatedImage,
-            };
+              image: generatedImage ? generatedImage : fallbackImage,
+            } satisfies IPrimaryCard;
           })
         : [],
   };

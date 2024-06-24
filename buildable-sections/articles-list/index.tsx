@@ -1,7 +1,7 @@
 import { CustomButton } from '@/components/button';
 import { IArticlesListSection } from './interface';
 import { PortableTextComponent } from '@/components/portable-text';
-import { ArticleCard } from '@/components/cards/article';
+import { PrimaryCard } from '@/components/cards/primary';
 
 /**
  * `ArticlesList` is a functional component that represents an articles list section.
@@ -29,7 +29,7 @@ export const ArticlesListSection = ({
             {articles.map((article, index) => {
               return (
                 <div key={index} className="max-w-[22.9375rem]">
-                  <ArticleCard {...article} />
+                  <PrimaryCard {...article} />
                 </div>
               );
             })}
