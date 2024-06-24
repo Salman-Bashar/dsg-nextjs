@@ -1,6 +1,6 @@
-import { ICustomCard } from './interface';
+import { ISecondaryCard } from './interface';
 
-export const customCardProps: ICustomCard = {
+export const secondaryCardProps: ISecondaryCard = {
   title: 'Thought Leadership',
   description:
     'Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur error.',

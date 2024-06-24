@@ -4,9 +4,9 @@ import { ISolutionsListSection } from '../interface';
 import { ISanitySolutionsListSection } from './interface';
 import { generateImageUrl } from '@/backend/sanity/image-builder';
 import {
-  CUSTOM_CARD_IMAGE_DIMENSIONS,
-  ICustomCard,
-} from '@/components/cards/custom/interface';
+  ISecondaryCard,
+  SECONDARY_CARD_IMAGE_DIMENSIONS,
+} from '@/components/cards/secondary/interface';
 import { fallbackImage } from '@/lib/fallback-image';
 import { SOLUTION_ITEM_IMAGE_DIMENSION } from '../sub-components/solution/interface';
 
@@ -43,14 +43,14 @@ export function SolutionsListSectionBuilder({
                       const generatedImage = generateImageUrl({
                         source: customItem.image,
                         useCdn: false,
-                        height: CUSTOM_CARD_IMAGE_DIMENSIONS.height,
-                        width: CUSTOM_CARD_IMAGE_DIMENSIONS.width,
+                        height: SECONDARY_CARD_IMAGE_DIMENSIONS.height,
+                        width: SECONDARY_CARD_IMAGE_DIMENSIONS.width,
                       });
                       return {
                         image: generatedImage ? generatedImage : fallbackImage,
                         title: customItem.title,
                         description: customItem.description,
-                      } satisfies ICustomCard;
+                      } satisfies ISecondaryCard;
                     })
                   : [],
             };

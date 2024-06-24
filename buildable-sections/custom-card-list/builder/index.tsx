@@ -4,7 +4,7 @@ import { ISanityCustomListSection } from './interface';
 import { generateImageUrl } from '@/backend/sanity/image-builder';
 import { IImage } from '@/lib/types';
 import { fallbackImage } from '@/lib/fallback-image';
-import { CUSTOM_CARD_IMAGE_DIMENSIONS } from '@/components/cards/custom/interface';
+import { SECONDARY_CARD_IMAGE_DIMENSIONS } from '@/components/cards/secondary/interface';
 
 export function CustomCardListSectionBuilder({
   textContent,
@@ -20,8 +20,8 @@ export function CustomCardListSectionBuilder({
               generatedImage = generateImageUrl({
                 source: image,
                 useCdn: false,
-                height: CUSTOM_CARD_IMAGE_DIMENSIONS.height,
-                width: CUSTOM_CARD_IMAGE_DIMENSIONS.width,
+                height: SECONDARY_CARD_IMAGE_DIMENSIONS.height,
+                width: SECONDARY_CARD_IMAGE_DIMENSIONS.width,
               });
             }
 
