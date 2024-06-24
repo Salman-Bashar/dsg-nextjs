@@ -104,6 +104,7 @@ const config = {
           dark: '#080D33',
         },
         gray: {
+          lighter: '#DEDEDE',
           light: '#848494',
           dark: '#333333',
         },
