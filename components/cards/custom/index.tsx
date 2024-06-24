@@ -11,7 +11,7 @@ import { Typography } from '@/components/typography';
  */
 export const CustomCard = ({ image, title, description }: ICustomCard) => {
   return (
-    <article className="h-full overflow-hidden rounded-b-16 rounded-t-8 border border-b-4 border-primary-light/15 bg-white transition-all duration-300 ease-in-out will-change-transform hover:translate-y-[-0.5rem]">
+    <article className="h-full overflow-hidden rounded-b-16 rounded-t-8 border border-b-4 border-gray-lighter bg-white transition-all duration-300 ease-in-out will-change-transform hover:translate-y-[-0.5rem]">
       <div
         className={
           'flex h-full flex-col items-center px-[0.5rem] py-[1.625rem]'
