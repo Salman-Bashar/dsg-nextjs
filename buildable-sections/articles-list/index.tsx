@@ -15,7 +15,7 @@ export const ArticlesListSection = ({
     <section className={'section-padding-secondary'}>
       <div
         className={
-          'container flex flex-col items-center justify-center gap-[1.875rem]'
+          'container flex flex-row items-center justify-center gap-[1.25rem] md:gap-[1.875rem]'
         }
       >
         {textContent && (

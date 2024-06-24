@@ -28,29 +28,27 @@ export const Default: Story = {
   ],
 };
 
-export const Grid: Story = {
+export const List: Story = {
   args: primaryCardProps,
   decorators: [
     (Story) => (
-      <div className="py-16">
-        <div className="container">
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-            <div className="max-w-[22.9375rem]">
-              <Story />
-            </div>
+      <div className="section-padding-primary">
+        <div className="container flex flex-row flex-wrap items-center justify-center gap-[1.25rem] md:gap-[1.875rem]">
+          <div className="max-w-[22.9375rem]">
+            <Story />
+          </div>
 
-            <div className="max-w-[22.9375rem]">
-              <Story />
-            </div>
-            <div className="max-w-[22.9375rem]">
-              <Story />
-            </div>
-            <div className="max-w-[22.9375rem]">
-              <Story />
-            </div>
-            <div className="max-w-[22.9375rem]">
-              <Story />
-            </div>
+          <div className="max-w-[22.9375rem]">
+            <Story />
+          </div>
+          <div className="max-w-[22.9375rem]">
+            <Story />
+          </div>
+          <div className="max-w-[22.9375rem]">
+            <Story />
+          </div>
+          <div className="max-w-[22.9375rem]">
+            <Story />
           </div>
         </div>
       </div>
