@@ -7,7 +7,6 @@ export const SANITY_PAGE_ROUTES = {
   generalPage: (slug: string) => `/${slug}`,
   potpourriArticle: (slug: string) => `/potpourri/${slug}`,
   externalArticle: (slug: string) => `/articles/${slug}`,
-  blog: (slug: string) => `/blogs/${slug}`,
 };
 
 /**
