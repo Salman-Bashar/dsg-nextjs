@@ -1,3 +1,4 @@
+import { ChevronRight } from 'lucide-react';
 import { IIconStore } from './interface';
 import { ArrowLeft } from './sub-components/arrow-left';
 import { ArrowRight } from './sub-components/arrow-right';
@@ -43,6 +44,9 @@ function Icon({ iconName }: IIcon): JSX.Element {
     }
     case 'arrow-right': {
       return <ArrowRight />;
+    }
+    case 'chevron-right': {
+      return <ChevronRight />;
     }
     default:
       /**
