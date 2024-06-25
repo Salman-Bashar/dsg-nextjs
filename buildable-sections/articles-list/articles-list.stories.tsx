@@ -1,19 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ArticlesListSection } from '.';
-import { articlesListProps } from './story-props';
+import {
+  potpourriArticlesListProps,
+  externalArticlesListProps,
+} from './story-props';
 
 const meta: Meta<typeof ArticlesListSection> = {
   title: 'Buildable Sections/Articles List Section',
   component: ArticlesListSection,
   tags: ['autodocs'],
-  args: { ...articlesListProps },
-  argTypes: {
-    textContent: {
-      table: {
-        disable: true,
-      },
-    },
-  },
   decorators: [
     (Story) => (
       <div className="section-padding-primary">
@@ -29,4 +24,10 @@ export default meta;
 
 type Story = StoryObj<typeof ArticlesListSection>;
 
-export const Primary: Story = {};
+export const PotpourriArticlesList: Story = {
+  args: potpourriArticlesListProps,
+};
+
+export const ExternalArticlesList: Story = {
+  args: externalArticlesListProps,
+};

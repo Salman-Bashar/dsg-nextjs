@@ -14,7 +14,9 @@ import { fallbackImage } from '@/lib/fallback-image';
 export function ArticlesListSectionBuilder({
   textContent,
   ctaLink,
-  articles,
+  type,
+  potpourriArticles,
+  externalArticles,
 }: ISanityArticlesListSection) {
   const extractedCtaLink = extractSanityLink(ctaLink);
   const sectionProps: IArticlesListSection = {
@@ -27,9 +29,12 @@ export function ArticlesListSectionBuilder({
       disabled: extractedCtaLink.disabled,
       href: extractedCtaLink.href,
     },
-    articles:
-      articles && articles.length > 0
-        ? articles.map(({ image, title, description, slug }) => {
+    type,
+    potpourriArticles:
+      type == 'potpourri-article' &&
+      potpourriArticles &&
+      potpourriArticles.length > 0
+        ? potpourriArticles.map(({ image, title, description, slug }) => {
             let generatedImage: IImage | undefined = undefined;
             if (image) {
               generatedImage = generateImageUrl({
@@ -49,6 +54,21 @@ export function ArticlesListSectionBuilder({
               },
               image: generatedImage ? generatedImage : fallbackImage,
             } satisfies IPrimaryCard;
+          })
+        : [],
+    externalArticles:
+      type == 'external-article' &&
+      externalArticles &&
+      externalArticles.length > 0
+        ? externalArticles.map(({ slug, title, source }) => {
+            return {
+              title,
+              description: source,
+              link: {
+                disabled: false,
+                href: getRelativeURL('externalArticle', slug),
+              },
+            };
           })
         : [],
   };

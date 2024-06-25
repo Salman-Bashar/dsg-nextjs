@@ -34,18 +34,25 @@ const textContent: IPortableTextComponent['content'] = [
   },
 ];
 
-export const articlesListProps: IArticlesListSection = {
+const articlesListCommonProps: Pick<
+  IArticlesListSection,
+  'textContent' | 'ctaLink'
+> = {
   textContent: textContent,
   ctaLink: {
     colorScheme: 'primary',
     disabled: false,
     type: 'link',
     href: getRelativeURL('homePage'),
-    children: 'Schedule a Consultation',
+    children: 'View All',
     target: '_self',
   },
+};
 
-  articles: [
+export const potpourriArticlesListProps: IArticlesListSection = {
+  ...articlesListCommonProps,
+  type: 'potpourri-article',
+  potpourriArticles: [
     {
       image: {
         src: 'https://cdn.sanity.io/images/3697m8ez/development/163e1b146956b95582dcfb001047630ef3c8384f-500x424.png?fit=max&w=424&h=424',
@@ -96,6 +103,18 @@ export const articlesListProps: IArticlesListSection = {
         disabled: false,
         href: getRelativeURL('homePage'),
       },
+      description: 'by The Interline; May/2022',
+    },
+  ],
+};
+
+export const externalArticlesListProps: IArticlesListSection = {
+  ...articlesListCommonProps,
+  type: 'external-article',
+  externalArticles: [
+    {
+      link: { disabled: false, href: '/' },
+      title: 'PTC Pioneers Integration Between FlexPLM and DMIx Platform',
       description: 'by The Interline; May/2022',
     },
   ],

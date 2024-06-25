@@ -2,20 +2,23 @@ import { CustomButton } from '@/components/button';
 import { IArticlesListSection } from './interface';
 import { PortableTextComponent } from '@/components/portable-text';
 import { PrimaryCard } from '@/components/cards/primary';
+import { TertiaryCard } from '@/components/cards/tertiary';
 
 /**
  * `ArticlesList` is a functional component that represents an articles list section.
  */
 export const ArticlesListSection = ({
+  type,
   textContent,
-  articles,
+  potpourriArticles,
+  externalArticles,
   ctaLink,
 }: IArticlesListSection) => {
   return (
     <section className={'section-padding-secondary'}>
       <div
         className={
-          'container flex flex-row items-center justify-center gap-[1.25rem] md:gap-[1.875rem]'
+          'container flex flex-col items-center justify-center gap-[1.25rem] md:gap-[1.875rem]'
         }
       >
         {textContent && (
@@ -24,17 +27,33 @@ export const ArticlesListSection = ({
           </div>
         )}
 
-        {articles && articles.length > 0 && (
-          <div className="grid grid-cols-1 justify-between gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article, index) => {
-              return (
-                <div key={index} className="max-w-[22.9375rem]">
-                  <PrimaryCard {...article} />
-                </div>
-              );
-            })}
-          </div>
-        )}
+        {type == 'potpourri-article' &&
+          potpourriArticles &&
+          potpourriArticles.length > 0 && (
+            <div className="flex flex-row flex-wrap gap-5">
+              {potpourriArticles.map((article, index) => {
+                return (
+                  <div key={index} className="max-w-[22.9375rem]">
+                    <PrimaryCard {...article} />
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+        {type == 'external-article' &&
+          externalArticles &&
+          externalArticles.length > 0 && (
+            <div className="flex flex-row flex-wrap gap-5">
+              {externalArticles.map((article, index) => {
+                return (
+                  <div key={index} className="max-w-[22.9375rem]">
+                    <TertiaryCard {...article} />
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
         {ctaLink && (
           <CustomButton {...ctaLink} className="mx-auto max-w-fit">
