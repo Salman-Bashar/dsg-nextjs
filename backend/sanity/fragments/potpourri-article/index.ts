@@ -11,5 +11,5 @@ export const SANITY_POTPOURRI_ARTICLE_CARD_PARTIAL_QUERY_FRAGMENT = groq`
 
 export const SANITY_POTPOURRI_ARTICLE_CARD_FULL_QUERY_FRAGMENT = groq`
     ${SANITY_POTPOURRI_ARTICLE_CARD_PARTIAL_QUERY_FRAGMENT},
-    "description": pt::text(articleContent),
+    "description": array::join(string::split((pt::text(articleContent)), "")[0..500], ""),
 `;
