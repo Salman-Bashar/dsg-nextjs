@@ -4,12 +4,12 @@ import { IHeader } from './interface';
 export const headerProps: IHeader = {
   menuLinks: [
     {
-      title: 'Home',
+      label: 'Home',
       href: getRelativeURL('homePage'),
       disabled: false,
     },
     {
-      title: 'Potpourri',
+      label: 'Potpourri',
       href: getRelativeURL('potpourriPage'),
       disabled: false,
     },

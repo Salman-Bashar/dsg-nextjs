@@ -10,6 +10,7 @@ import {
   AccordionItem,
 } from '@/components/ui/accordion';
 import { SubMenuItems } from '../sub-menu-items';
+import Link from 'next/link';
 
 export function MenuItems({
   menuLinks,
@@ -34,7 +35,7 @@ export function MenuItems({
                   'lg:font-medium group box-border cursor-pointer text-xl font-normal lg:mt-2 lg:cursor-default lg:text-base',
                   // Color
                   sticky || variants == 'white'
-                    ? 'text-white lg:text-black lg:hover:text-white'
+                    ? 'text-white lg:text-black lg:hover:text-primary-dark'
                     : 'text-white'
                 )}
                 key={i}
@@ -100,16 +101,7 @@ export function MenuItems({
                   </span>
                 ) : (
                   /** Single Menu Item **/
-                  <CustomButton
-                    colorScheme="secondary"
-                    type="action"
-                    onButtonClick={() => clickHandler}
-                    {...link}
-                    // Note: Here using the extra pb-2 for match the design
-                    className="lg:hover:text-primary block transition-all animate-in lg:px-3 lg:pb-6 lg:pt-4"
-                  >
-                    {link.label}
-                  </CustomButton>
+                  <Link {...link}>{link.label}</Link>
                 )}
               </li>
             );
