@@ -84,8 +84,23 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
 
       return true;
     }
+    case 'potpourriPage': {
+      revalidatePath(SANITY_PAGE_ROUTES.potpourriPage);
+
+      console.log('Content Revalidation: Home Page');
+
+      return true;
+    }
+    case 'articlesPage': {
+      revalidatePath(SANITY_PAGE_ROUTES.articlesPage);
+
+      console.log('Content Revalidation: Home Page');
+
+      return true;
+    }
     case 'generalPage':
-    case 'blog': {
+    case 'potpourriArticle':
+    case 'externalArticle': {
       if (payload.slug) {
         const path = getRelativeURL(payload._type, payload.slug);
 
