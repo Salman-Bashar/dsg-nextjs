@@ -1,26 +1,23 @@
+import { getRelativeURL } from '@/lib/routes';
 import { IHeader } from './interface';
 
 export const headerProps: IHeader = {
   menuLinks: [
     {
-      label: 'Home',
-      href: '/',
+      title: 'Home',
+      href: getRelativeURL('homePage'),
       disabled: false,
     },
     {
-      label: 'About',
-      href: '/',
-      disabled: false,
-    },
-    {
-      label: 'Services',
-      href: '/',
-      disabled: false,
-    },
-    {
-      label: 'Blogs',
-      href: '/',
+      title: 'Potpourri',
+      href: getRelativeURL('potpourriPage'),
       disabled: false,
     },
   ],
+  cta: {
+    label: 'Contact Us',
+    href: '/',
+    disabled: false,
+  },
+  variants: 'white',
 };

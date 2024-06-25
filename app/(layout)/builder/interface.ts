@@ -1,5 +1,6 @@
 import { ISanityLink } from '@/backend/sanity/fragments/root/link/interface';
 import { ISanitySchemaMarkup } from '@/backend/sanity/fragments/root/schema-markup/interface';
+import { HeaderVariants } from './sub-sections/header/interface';
 
 export interface ISanityLayoutData {
   schemaMarkupDefinitions?: ISanitySchemaMarkup;
@@ -9,6 +10,7 @@ export interface ISanityLayoutData {
 
 interface ISanityHeaderData {
   menuLinks: ISanityLink[];
+  variant: HeaderVariants;
 }
 
 interface ISanityFooterData {

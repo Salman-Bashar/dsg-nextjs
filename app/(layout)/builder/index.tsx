@@ -5,6 +5,7 @@ import { Footer } from './sub-sections/footer';
 // import { extractSanityLinks } from '@/lib/extract-sanity-link';
 import { IHeader } from './sub-sections/header/interface';
 import { getRelativeURL } from '@/lib/routes';
+import { footerProps } from './sub-sections/footer/story-props';
 
 export interface ILayoutBuilderProps {
   data: ISanityLayoutData;
@@ -51,9 +52,12 @@ export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
       {data.schemaMarkupDefinitions && (
         <SchemaMarkupScript schemaMarkups={data.schemaMarkupDefinitions} />
       )}
-      <Header menuLinks={headerMenuLinks.menuLinks} />
+      <Header
+        menuLinks={headerMenuLinks.menuLinks}
+        variants={data.header.variant}
+      />
       {children}
-      <Footer menuLinks={headerMenuLinks.menuLinks} />
+      <Footer menuLinks={footerProps.menuLinks} />
     </>
   );
 }

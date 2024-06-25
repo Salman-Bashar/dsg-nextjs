@@ -18,6 +18,11 @@ export async function Layout({ children }: Props) {
     tags: [REVALIDATE_TAGS.GLOBAL_SETTINGS, REVALIDATE_TAGS.LAYOUT],
   });
 
+  const headerData: ISanityLayoutData['header'] = {
+    menuLinks: sanityData.header.menuLinks,
+    variant: 'transparent',
+  };
+
   return (
     <LiveQuery
       enabled={draftMode().isEnabled}
@@ -25,7 +30,9 @@ export async function Layout({ children }: Props) {
       initialData={sanityData}
       as={Preview}
     >
-      <LayoutBuilder data={sanityData}>{children}</LayoutBuilder>
+      <LayoutBuilder data={{ ...sanityData, header: headerData }}>
+        {children}
+      </LayoutBuilder>
     </LiveQuery>
   );
 }
