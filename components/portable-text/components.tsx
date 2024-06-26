@@ -147,6 +147,7 @@ export const portableTextComponents: PortableTextComponents = {
             placeholder="blur"
             blurDataURL={image.lqip}
             alt={image.alt || 'Image'}
+            className="mx-auto"
           />
         );
       } else {
