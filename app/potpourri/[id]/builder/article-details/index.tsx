@@ -6,8 +6,8 @@ import Image from 'next/image';
 import { RichTextSection } from '@/buildable-sections/rich-text';
 
 const ARTICLE_DETAILS_SECTION_IMAGE_DIMENSIONS = {
-  width: 1144,
-  height: 400,
+  width: 1440,
+  height: 600,
 };
 
 export function ArticleDetailsSectionBuilder({
