@@ -1,11 +1,7 @@
-import dynamic from 'next/dynamic';
 import { PortableTextComponent } from '@/components/portable-text';
 import { ISecondarySliderSection } from './interface';
 import { CustomButton } from '@/components/button';
-
-const SliderComponent = dynamic(() =>
-  import('./slider').then((mod) => mod.SliderComponent)
-);
+import { SliderComponent } from './slider';
 
 /**
  * This carousel section renders an array of case study items.
