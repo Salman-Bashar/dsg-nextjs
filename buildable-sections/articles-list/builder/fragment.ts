@@ -19,7 +19,7 @@ export const SANITY_ARTICLES_LIST_SECTION_FRAGMENT = groq`
             potpourriArticles[] -> {
                 ${SANITY_POTPOURRI_ARTICLE_CARD_FULL_QUERY_FRAGMENT}
             }
-        }
+        },
 
         type == 'external-article' => {
             externalArticles[] -> {

@@ -6,10 +6,10 @@ export const SANITY_POTPOURRI_ARTICLE_CARD_PARTIAL_QUERY_FRAGMENT = groq`
     title,
     image {
         ${SANITY_IMAGE_QUERY_FRAGMENT}
-    },
+    }
 `;
 
 export const SANITY_POTPOURRI_ARTICLE_CARD_FULL_QUERY_FRAGMENT = groq`
     ${SANITY_POTPOURRI_ARTICLE_CARD_PARTIAL_QUERY_FRAGMENT},
-    "description": array::join(string::split((pt::text(articleContent)), "")[0..500], ""),
+    "description": array::join(string::split((pt::text(articleContent)), "")[0..500], "")
 `;
