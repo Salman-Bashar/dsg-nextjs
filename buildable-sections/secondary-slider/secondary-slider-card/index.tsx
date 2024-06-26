@@ -14,6 +14,7 @@ export const SecondarySliderCard = ({
     <Link
       {...cardContent.link}
       aria-label={cardContent.link.ariaLabel || cardContent.title}
+      target="_blank"
     >
       <article
         className={cn(
