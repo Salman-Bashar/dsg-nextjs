@@ -45,6 +45,11 @@ export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
         disabled: false,
       },
     ],
+    cta: {
+      disabled: false,
+      href: getRelativeURL('homePage'),
+      label: 'Contact Us',
+    },
   };
 
   return (
@@ -52,12 +57,9 @@ export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
       {data.schemaMarkupDefinitions && (
         <SchemaMarkupScript schemaMarkups={data.schemaMarkupDefinitions} />
       )}
-      <Header
-        menuLinks={headerMenuLinks.menuLinks}
-        variants={data.header.variant}
-      />
+      <Header {...headerMenuLinks} />
       {children}
-      <Footer menuLinks={footerProps.menuLinks} />
+      <Footer {...footerProps} />
     </>
   );
 }

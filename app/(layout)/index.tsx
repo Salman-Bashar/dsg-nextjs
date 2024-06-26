@@ -20,7 +20,7 @@ export async function Layout({ children }: Props) {
 
   const headerData: ISanityLayoutData['header'] = {
     menuLinks: sanityData.header.menuLinks,
-    variant: 'transparent',
+    variant: 'white',
   };
 
   return (
