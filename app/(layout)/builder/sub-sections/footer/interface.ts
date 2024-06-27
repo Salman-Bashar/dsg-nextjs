@@ -1,12 +1,12 @@
 import { ICustomLink } from '@/components/custom-link/interface';
 
 export enum SocialPlatformsEnum {
-  Facebook = 'Facebook',
-  LinkedIn = 'LinkedIn',
-  Twitter = 'Twitter',
+  Facebook = 'facebook',
+  LinkedIn = 'linkedin',
+  Twitter = 'twitter',
 }
 
-interface ISocialLink {
+export interface ISocialLink {
   platform: SocialPlatformsEnum;
   href: string;
 }

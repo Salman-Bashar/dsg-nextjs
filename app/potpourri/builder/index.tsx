@@ -19,7 +19,7 @@ export default function PotpourriPageBuilder({ data }: Props) {
       <HeroBuilder hero={hero} />
       {articles && articles.length > 0 && (
         <ArticlesListSectionBuilder
-          type="potpourri-article"
+          type="potpourri"
           potpourriArticles={articles}
           _type={'articlesListSection'}
         />

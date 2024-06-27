@@ -15,13 +15,13 @@ export const SANITY_ARTICLES_LIST_SECTION_FRAGMENT = groq`
         },
         type,
         
-        type == 'potpourri-article' => {
+        type == 'potpourri' => {
             potpourriArticles[] -> {
                 ${SANITY_POTPOURRI_ARTICLE_CARD_FULL_QUERY_FRAGMENT}
             }
         },
 
-        type == 'external-article' => {
+        type == 'external' => {
             externalArticles[] -> {
                 ${SANITY_EXTERNAL_ARTICLE_CARD_QUERY_FRAGMENT}
             }

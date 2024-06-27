@@ -10,6 +10,7 @@ import {
 } from '@/components/cards/primary/interface';
 import { getRelativeURL } from '@/lib/routes';
 import { fallbackImage } from '@/lib/fallback-image';
+import { ITertiaryCard } from '@/components/cards/tertiary/interface';
 
 export function ArticlesListSectionBuilder({
   textContent,
@@ -25,15 +26,13 @@ export function ArticlesListSectionBuilder({
       type: 'link',
       colorScheme: 'primary',
       children: extractedCtaLink.label,
-      target: '_self',
+      target: '_blank',
       disabled: extractedCtaLink.disabled,
       href: extractedCtaLink.href,
     },
     type,
     potpourriArticles:
-      type == 'potpourri-article' &&
-      potpourriArticles &&
-      potpourriArticles.length > 0
+      type == 'potpourri' && potpourriArticles && potpourriArticles.length > 0
         ? potpourriArticles.map(({ image, title, description, slug }) => {
             let generatedImage: IImage | undefined = undefined;
             if (image) {
@@ -57,18 +56,17 @@ export function ArticlesListSectionBuilder({
           })
         : [],
     externalArticles:
-      type == 'external-article' &&
-      externalArticles &&
-      externalArticles.length > 0
-        ? externalArticles.map(({ slug, title, source }) => {
+      type == 'external' && externalArticles && externalArticles.length > 0
+        ? externalArticles.map(({ title, authorInfo, sourceLink }) => {
+            const extractedLink = extractSanityLink(sourceLink);
             return {
               title,
-              description: source,
+              description: authorInfo,
               link: {
-                disabled: false,
-                href: getRelativeURL('externalArticle', slug),
+                disabled: extractedLink?.disabled || true,
+                href: extractedLink?.href || '/',
               },
-            };
+            } satisfies ITertiaryCard;
           })
         : [],
   };

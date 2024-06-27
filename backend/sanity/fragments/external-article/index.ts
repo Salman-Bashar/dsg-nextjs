@@ -1,7 +1,10 @@
 import { groq } from 'next-sanity';
+import { SANITY_LINK_QUERY_FRAGMENT } from '../root/link';
 
 export const SANITY_EXTERNAL_ARTICLE_CARD_QUERY_FRAGMENT = groq`
-    "slug": seo.slug.current,
     title,
-    source
+    authorInfo,
+    sourceLink {
+        ${SANITY_LINK_QUERY_FRAGMENT}
+    }
 `;

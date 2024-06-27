@@ -27,7 +27,7 @@ export const ArticlesListSection = ({
           </div>
         )}
 
-        {type == 'potpourri-article' &&
+        {type == 'potpourri' &&
           potpourriArticles &&
           potpourriArticles.length > 0 && (
             <div className="flex flex-row flex-wrap gap-5">
@@ -41,7 +41,7 @@ export const ArticlesListSection = ({
             </div>
           )}
 
-        {type == 'external-article' &&
+        {type == 'external' &&
           externalArticles &&
           externalArticles.length > 0 && (
             <div className="flex flex-row flex-wrap gap-5">

@@ -51,7 +51,7 @@ const articlesListCommonProps: Pick<
 
 export const potpourriArticlesListProps: IArticlesListSection = {
   ...articlesListCommonProps,
-  type: 'potpourri-article',
+  type: 'potpourri',
   potpourriArticles: [
     {
       image: {
@@ -110,7 +110,7 @@ export const potpourriArticlesListProps: IArticlesListSection = {
 
 export const externalArticlesListProps: IArticlesListSection = {
   ...articlesListCommonProps,
-  type: 'external-article',
+  type: 'external',
   externalArticles: [
     {
       link: { disabled: false, href: '/' },

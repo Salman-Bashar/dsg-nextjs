@@ -5,16 +5,27 @@ import { ISanitySecondarySliderSection } from './interface';
 import { SECONDARY_SLIDER_CARD_IMAGE_DIMENSIONS } from '@/buildable-sections/secondary-slider/secondary-slider-card/interface';
 import { fallbackImage } from '@/lib/fallback-image';
 import { getRelativeURL } from '@/lib/routes';
+import { extractSanityLink } from '@/lib/extract-sanity-link';
 
 export function SecondarySliderSectionBuilder({
-  items,
+  potpourriArticles,
   textContent,
+  ctaLink,
 }: ISanitySecondarySliderSection) {
+  const extractedCtaLink = extractSanityLink(ctaLink);
   const sectionProps: ISecondarySliderSection = {
     textContent,
+    ctaLink: extractedCtaLink && {
+      type: 'link',
+      colorScheme: 'primary',
+      children: extractedCtaLink.label,
+      target: '_blank',
+      disabled: extractedCtaLink.disabled,
+      href: extractedCtaLink.href,
+    },
     items:
-      items && items.length > 0
-        ? items.map(({ title, image, slug }) => {
+      potpourriArticles && potpourriArticles.length > 0
+        ? potpourriArticles.map(({ title, image, slug }) => {
             const generatedImage = generateImageUrl({
               source: image,
               useCdn: false,

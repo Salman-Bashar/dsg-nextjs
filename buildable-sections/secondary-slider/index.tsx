@@ -23,14 +23,8 @@ export const SecondarySliderSection = ({
         {items && items.length > 0 && <SliderComponent items={items} />}
 
         {ctaLink && (
-          <CustomButton
-            {...ctaLink}
-            type="link"
-            colorScheme="primary"
-            disabled={false}
-            className="max-w-fit self-center px-[3rem]"
-          >
-            {ctaLink.label}
+          <CustomButton {...ctaLink} className="mx-auto max-w-fit">
+            {ctaLink.children}
           </CustomButton>
         )}
       </div>

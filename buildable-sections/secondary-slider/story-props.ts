@@ -88,6 +88,7 @@ export const sectionProps: ISecondarySliderSection = {
   ctaLink: {
     disabled: false,
     href: '/',
-    label: 'View all',
+    colorScheme: 'primary',
+    type: 'link',
   },
 };

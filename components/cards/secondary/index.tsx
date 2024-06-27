@@ -32,7 +32,7 @@ export const SecondaryCard = ({
 
         <Typography
           size="s1"
-          className="max-w-[12rem] break-words pt-[1.25rem] text-center"
+          className="min-h-[2.375rem] max-w-[10rem] items-center break-words pt-[1.25rem] text-center md:min-h-[4rem] md:max-w-[12rem]"
         >
           {title}
         </Typography>

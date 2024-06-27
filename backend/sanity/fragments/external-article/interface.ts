@@ -1,5 +1,7 @@
+import { ISanityLink } from '../root/link/interface';
+
 export interface ISanityExternalArticleCard {
-  slug: string;
   title: string;
-  source: string;
+  authorInfo: string;
+  sourceLink: ISanityLink;
 }

@@ -19,7 +19,7 @@ export default function ArticlesPageBuilder({ data }: Props) {
       <HeroBuilder hero={hero} />
       {externalArticles && externalArticles.length > 0 && (
         <ArticlesListSectionBuilder
-          type="external-article"
+          type="external"
           externalArticles={externalArticles}
           _type={'articlesListSection'}
         />

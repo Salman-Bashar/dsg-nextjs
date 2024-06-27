@@ -3,11 +3,7 @@ import { ICustomButton } from '@/components/button/interface';
 import { IPrimaryCard } from '@/components/cards/primary/interface';
 import { ITertiaryCard } from '@/components/cards/tertiary/interface';
 
-const articleListSectionTypes = [
-  'potpourri-article',
-  'external-article',
-] as const;
-
+const articleListSectionTypes = ['potpourri', 'external'] as const;
 export type ArticleListSectionType = (typeof articleListSectionTypes)[number];
 
 export interface IArticlesListSection {
