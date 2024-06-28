@@ -108,10 +108,10 @@ export const potpourriArticlesListProps: IArticlesListSection = {
   ],
 };
 
-export const externalArticlesListProps: IArticlesListSection = {
+export const featuredArticleListProps: IArticlesListSection = {
   ...articlesListCommonProps,
-  type: 'external',
-  externalArticles: [
+  type: 'featured',
+  featuredArticles: [
     {
       link: { disabled: false, href: '/' },
       title: 'PTC Pioneers Integration Between FlexPLM and DMIx Platform',

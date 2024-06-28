@@ -11,7 +11,7 @@ export const ArticlesListSection = ({
   type,
   textContent,
   potpourriArticles,
-  externalArticles,
+  featuredArticles,
   ctaLink,
 }: IArticlesListSection) => {
   return (
@@ -41,11 +41,11 @@ export const ArticlesListSection = ({
             </div>
           )}
 
-        {type == 'external' &&
-          externalArticles &&
-          externalArticles.length > 0 && (
+        {type == 'featured' &&
+          featuredArticles &&
+          featuredArticles.length > 0 && (
             <div className="flex flex-row flex-wrap gap-5">
-              {externalArticles.map((article, index) => {
+              {featuredArticles.map((article, index) => {
                 return (
                   <div key={index} className="max-w-[22.9375rem]">
                     <TertiaryCard {...article} />

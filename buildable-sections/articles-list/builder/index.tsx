@@ -17,7 +17,7 @@ export function ArticlesListSectionBuilder({
   ctaLink,
   type,
   potpourriArticles,
-  externalArticles,
+  featuredArticles,
 }: ISanityArticlesListSection) {
   const extractedCtaLink = extractSanityLink(ctaLink);
   const sectionProps: IArticlesListSection = {
@@ -55,9 +55,9 @@ export function ArticlesListSectionBuilder({
             } satisfies IPrimaryCard;
           })
         : [],
-    externalArticles:
-      type == 'external' && externalArticles && externalArticles.length > 0
-        ? externalArticles.map(({ title, authorInfo, sourceLink }) => {
+    featuredArticles:
+      type == 'featured' && featuredArticles && featuredArticles.length > 0
+        ? featuredArticles.map(({ title, authorInfo, sourceLink }) => {
             const extractedLink = extractSanityLink(sourceLink);
             return {
               title,

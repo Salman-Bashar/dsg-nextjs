@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { ArticlesListSection } from '.';
 import {
   potpourriArticlesListProps,
-  externalArticlesListProps,
+  featuredArticleListProps,
 } from './story-props';
 
 const meta: Meta<typeof ArticlesListSection> = {
@@ -28,6 +28,6 @@ export const PotpourriArticlesList: Story = {
   args: potpourriArticlesListProps,
 };
 
-export const ExternalArticlesList: Story = {
-  args: externalArticlesListProps,
+export const FeaturedArticlesList: Story = {
+  args: featuredArticleListProps,
 };

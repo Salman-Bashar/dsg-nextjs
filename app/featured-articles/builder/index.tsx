@@ -1,15 +1,15 @@
 import { SchemaMarkupScript } from '@/components/schema-markup-script';
 import { HeroBuilder } from '@/buildable-heroes';
 import { SectionBuilder } from '@/buildable-sections';
-import { ISanityArticlesListPageQueryResponse } from './interface';
+import { ISanityFeaturedArticlesListPageQueryResponse } from './interface';
 import { ArticlesListSectionBuilder } from '@/buildable-sections/articles-list/builder';
 
 interface Props {
-  data: ISanityArticlesListPageQueryResponse;
+  data: ISanityFeaturedArticlesListPageQueryResponse;
 }
 
 export default function ArticlesPageBuilder({ data }: Props) {
-  const { hero, schemaMarkupDefinitions, sections, externalArticles } = data;
+  const { hero, schemaMarkupDefinitions, sections, featuredArticles } = data;
 
   return (
     <>
@@ -17,10 +17,10 @@ export default function ArticlesPageBuilder({ data }: Props) {
         <SchemaMarkupScript schemaMarkups={schemaMarkupDefinitions} />
       )}
       <HeroBuilder hero={hero} />
-      {externalArticles && externalArticles.length > 0 && (
+      {featuredArticles && featuredArticles.length > 0 && (
         <ArticlesListSectionBuilder
-          type="external"
-          externalArticles={externalArticles}
+          type="featured"
+          featuredArticles={featuredArticles}
           _type={'articlesListSection'}
         />
       )}
