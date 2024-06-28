@@ -8,7 +8,10 @@ import {
   ISecondaryCard,
   SECONDARY_CARD_IMAGE_DIMENSIONS,
 } from '@/components/cards/secondary/interface';
-import { IPrimaryCard } from '@/components/cards/primary/interface';
+import {
+  IPrimaryCard,
+  PRIMARY_CARD_IMAGE_DIMENSIONS,
+} from '@/components/cards/primary/interface';
 import { extractSanityLink } from '@/lib/extract-sanity-link';
 import { getRelativeURL } from '@/lib/routes';
 
@@ -49,8 +52,8 @@ export function CustomCardListSectionBuilder({
               generatedImage = generateImageUrl({
                 source: image,
                 useCdn: false,
-                height: SECONDARY_CARD_IMAGE_DIMENSIONS.height,
-                width: SECONDARY_CARD_IMAGE_DIMENSIONS.width,
+                height: PRIMARY_CARD_IMAGE_DIMENSIONS.height,
+                width: PRIMARY_CARD_IMAGE_DIMENSIONS.width,
               });
             }
 
