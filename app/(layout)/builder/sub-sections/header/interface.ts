@@ -1,6 +1,10 @@
 import { ICustomLink } from '@/components/custom-link/interface';
 
+const headerVariants = ['transparent', 'white'] as const;
+export type HeaderVariants = (typeof headerVariants)[number];
+
 export interface IHeader {
-  /** Array of objects used to render each link */
-  menuLinks: ICustomLink[];
+  menuLinks?: ICustomLink[];
+  cta?: ICustomLink;
+  variants?: HeaderVariants;
 }

@@ -1,9 +1,16 @@
 const iconTick = ['tick'] as const;
 const iconView = ['view', 'hide'] as const;
 const iconSpinner = ['spinner-circle'] as const;
-const iconChevron = ['chevron-down'] as const;
+const iconChevron = ['chevron-down', 'chevron-right'] as const;
 const iconMenu = ['menu'] as const;
 const iconArrow = ['arrow-left', 'arrow-right'] as const;
+const iconSocial = [
+  'facebook',
+  'twitter',
+  'linkedin',
+  'instagram',
+  'youtube',
+] as const;
 
 export const icons = [
   ...iconTick,
@@ -12,6 +19,7 @@ export const icons = [
   ...iconChevron,
   ...iconMenu,
   ...iconArrow,
+  ...iconSocial,
 ];
 
 export type IconName = (typeof icons)[number];

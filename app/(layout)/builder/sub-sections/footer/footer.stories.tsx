@@ -6,14 +6,10 @@ const meta: Meta<typeof Footer> = {
   title: 'Layout/Footer',
   component: Footer,
   tags: ['autodocs'],
-  args: footerProps,
-  parameters: {
-    layout: true,
-  },
 };
 
 export default meta;
 
 type Story = StoryObj<typeof Footer>;
 
-export const Primary: Story = {};
+export const Primary: Story = { args: footerProps };

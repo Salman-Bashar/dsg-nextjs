@@ -9,7 +9,7 @@ export const NewsletterForm = ({
   ctaLabel,
 }: Pick<INewsletterSection, 'ctaLabel'>) => {
   const formInitialValue: NewsletterFormState = {
-    firstName: '',
+    emailAddress: '',
   };
 
   const [formState, setFormState] =
@@ -29,7 +29,7 @@ export const NewsletterForm = ({
   const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // TODO: Handle form submission
-    alert(formState.firstName);
+    alert(formState.emailAddress);
   };
   return (
     <form
@@ -37,12 +37,12 @@ export const NewsletterForm = ({
       className="flex w-full flex-col gap-[0.5rem] lg:flex-row"
     >
       <InputControl
-        name="firstName"
-        type="text"
-        placeholder="First name"
-        value={formState.firstName}
+        name="emailAddress"
+        type="email"
+        placeholder="Email Address"
+        value={formState.emailAddress}
         onInputChange={handleFormElementChange}
-        className="rounded-32 py-[0.875rem] pl-[1.25rem]"
+        className="py-[0.875rem] pl-[1.25rem]"
         required
       />
 

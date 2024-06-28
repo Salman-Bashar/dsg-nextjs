@@ -1,7 +1,9 @@
 import { ISanityPortableText } from '@/backend/sanity/fragments/root/portable-text/interface';
-import { ISolution } from '@/components/cards/solution/interface';
+import { ICardContent } from './secondary-slider-card/interface';
+import { ICustomButton } from '@/components/button/interface';
 
 export interface ISecondarySliderSection {
   textContent?: ISanityPortableText;
-  solutions?: ISolution[];
+  items?: ICardContent[];
+  ctaLink?: ICustomButton;
 }

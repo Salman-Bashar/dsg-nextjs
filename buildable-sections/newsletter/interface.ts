@@ -8,5 +8,5 @@ export interface INewsletterSection {
 }
 
 export type NewsletterFormState = {
-  firstName: string;
+  emailAddress: string;
 };
