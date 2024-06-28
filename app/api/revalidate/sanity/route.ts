@@ -84,6 +84,13 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
 
       return true;
     }
+    case 'contactUsPage': {
+      revalidatePath(SANITY_PAGE_ROUTES.contactUsPage);
+
+      console.log('Content Revalidation: Contact Us Page');
+
+      return true;
+    }
     case 'potpourriPage': {
       revalidatePath(SANITY_PAGE_ROUTES.potpourriPage);
 
@@ -91,16 +98,15 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
 
       return true;
     }
-    case 'articlesPage': {
-      revalidatePath(SANITY_PAGE_ROUTES.articlesPage);
+    case 'featuredArticlesPage': {
+      revalidatePath(SANITY_PAGE_ROUTES.featuredArticlesPage);
 
       console.log('Content Revalidation: Home Page');
 
       return true;
     }
     case 'generalPage':
-    case 'potpourriArticle':
-    case 'externalArticle': {
+    case 'potpourriArticle': {
       if (payload.slug) {
         const path = getRelativeURL(payload._type, payload.slug);
 

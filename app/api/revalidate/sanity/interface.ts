@@ -11,10 +11,12 @@ interface ISanityRevalidatePayloadWithoutSlug {
     // Fixed Pages
     | 'homePage'
     | 'potpourriPage'
-    | 'articlesPage'
-    // Page Sections
+    | 'featuredArticlesPage'
+    | 'contactUsPage'
+    // Hero Sections
     | 'primaryHeroSection'
     | 'secondaryHeroSection'
+    // Page Sections
     | 'articlesListSection'
     | 'customListSection'
     | 'solutionsListSection'
@@ -34,6 +36,6 @@ interface ISanityRevalidatePayloadWithoutSlug {
  */
 interface ISanityRevalidatePayloadWithSlug {
   _id: string;
-  _type: 'generalPage' | 'potpourriArticle' | 'externalArticle';
+  _type: 'generalPage' | 'potpourriArticle';
   slug?: string;
 }
