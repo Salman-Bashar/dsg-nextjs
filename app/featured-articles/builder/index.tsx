@@ -8,7 +8,7 @@ interface Props {
   data: ISanityFeaturedArticlesListPageQueryResponse;
 }
 
-export default function ArticlesPageBuilder({ data }: Props) {
+export default function FeaturedArticlesPageBuilder({ data }: Props) {
   const { hero, schemaMarkupDefinitions, sections, featuredArticles } = data;
 
   return (

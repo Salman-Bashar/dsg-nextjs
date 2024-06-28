@@ -6,7 +6,7 @@ import groq from 'groq';
 export const SANITY_FEATURED_ARTICLES_LIST_PAGE_QUERY = groq`
 	*[_type == "featuredArticlesPage"][0]{
 		${SANITY_COMMON_PAGE_QUERY_FRAGMENT},
-		"featuredArticles": *[ _type == "featuredArticle" ] | order(title desc) {
+		"featuredArticles": *[ _type == "featuredArticle" ] | order(_createdAt desc) {
 			${SANITY_FEATURED_ARTICLE_CARD_QUERY_FRAGMENT}
 		}
 	}
