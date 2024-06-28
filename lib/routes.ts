@@ -2,11 +2,11 @@ import { notFound } from 'next/navigation';
 
 export const SANITY_PAGE_ROUTES = {
   homePage: '/',
+  contactUsPage: '/contact-us',
   potpourriPage: '/potpourri',
-  articlesPage: '/articles',
+  featuredArticlesPage: '/featured-articles',
   generalPage: (slug: string) => `/${slug}`,
   potpourriArticle: (slug: string) => `/potpourri/${slug}`,
-  externalArticle: (slug: string) => `/articles/${slug}`,
 };
 
 /**
@@ -21,11 +21,11 @@ export function getRelativeURL(
 ) {
   switch (route_type) {
     case 'homePage':
+    case 'contactUsPage':
     case 'potpourriPage':
-    case 'articlesPage':
+    case 'featuredArticlesPage':
       return SANITY_PAGE_ROUTES[route_type];
     case 'potpourriArticle':
-    case 'externalArticle':
     case 'generalPage':
       return SANITY_PAGE_ROUTES[route_type](slug);
     default:
