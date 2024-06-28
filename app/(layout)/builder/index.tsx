@@ -31,7 +31,7 @@ export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
       : undefined;
 
   const footerData: IFooter = {
-    mainLinks: extractSanityLinks(data.footer.menuLinks),
+    mainLinks: extractSanityLinks(data.footer.mainLinks),
     address: data.footer.address || '',
     copyrightText: data.footer.copyrightText || '',
     baseLinks: extractSanityLinks(data.footer.baseLinks),

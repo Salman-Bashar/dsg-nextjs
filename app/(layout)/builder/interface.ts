@@ -21,7 +21,7 @@ type SocialLink = {
 };
 
 interface ISanityFooterData {
-  menuLinks?: ISanityLink[];
+  mainLinks?: ISanityLink[];
   address?: string;
   copyrightText?: string;
   socialLinks?: SocialLink[];
