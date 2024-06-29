@@ -11,6 +11,7 @@ const iconSocial = [
   'instagram',
   'youtube',
 ] as const;
+const iconForm = ['email', 'location-point', 'travel-bag'] as const;
 
 export const icons = [
   ...iconTick,
@@ -20,6 +21,7 @@ export const icons = [
   ...iconMenu,
   ...iconArrow,
   ...iconSocial,
+  ...iconForm,
 ];
 
 export type IconName = (typeof icons)[number];
