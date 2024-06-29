@@ -25,7 +25,7 @@ export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
   }, [headerRef]);
 
   const navbarClasses = cn(
-    'w-full left-0 right-0 top-0 bg-transparent py-8 z-444 transition-all duration-700 sticky z-[999]',
+    'w-full left-0 right-0 top-0 bg-transparent py-8 z-444 sticky z-[999]',
     [variants == 'white' && !showMenu && 'bg-white']
   );
 
@@ -37,14 +37,17 @@ export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
             'container flex w-full items-center justify-between gap-12'
           )}
         >
-          <div className="z-[111] w-[6.4375rem] md:w-[9.375rem]">
+          <div className="z-[111] w-fit">
             <Link
               href={getRelativeURL('homePage')}
               onClick={() => setShowMenu(false)}
               target="_blank"
             >
-              <BrandLogo variant={showMenu ? 'light' : 'default'} />
-              <span className="sr-only">Digital Solution Group</span>
+              <BrandLogo
+                variant={showMenu ? 'light' : 'default'}
+                classNames="w-[6.4375rem] md:w-[9.375rem]"
+              />
+              <span className="sr-only">Digital Solution Group, LLC</span>
             </Link>
           </div>
           <div className="hidden lg:block">
