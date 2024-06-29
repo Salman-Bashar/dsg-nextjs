@@ -2,15 +2,14 @@ import { SchemaMarkupScript } from '@/components/schema-markup-script';
 import { HeroBuilder } from '@/buildable-heroes';
 import { SectionBuilder } from '@/buildable-sections';
 import { ISanityContactUsPageQueryResponse } from './interface';
-import { TextComponent } from '@/components/text-component';
-import { getRelativeURL } from '@/lib/routes';
+import { ContactFormSection } from './contact-section';
 
 interface Props {
   data: ISanityContactUsPageQueryResponse;
 }
 
 export default function ContactUsPageBuilder({ data }: Props) {
-  const { hero, schemaMarkupDefinitions, sections } = data;
+  const { hero, schemaMarkupDefinitions, sections, contactInfo } = data;
 
   return (
     <>
@@ -18,19 +17,7 @@ export default function ContactUsPageBuilder({ data }: Props) {
         <SchemaMarkupScript schemaMarkups={schemaMarkupDefinitions} />
       )}
       <HeroBuilder hero={hero} />
-      <section className="section-padding-primary max-h-[100vh]">
-        <TextComponent
-          title="Contact Us Form is under construction"
-          titleSize="h1"
-          buttons={[
-            {
-              disabled: false,
-              href: getRelativeURL('homePage'),
-              label: 'Go to Home Page',
-            },
-          ]}
-        />
-      </section>
+      <ContactFormSection contactInfo={contactInfo} />
       <SectionBuilder sections={sections} />
     </>
   );
