@@ -105,7 +105,6 @@ const CustomLinkButton = ({
   ariaLabel,
   children,
   prefetch,
-  target,
   buttonClasses,
 }: ICustomLinkButton) => {
   return (
@@ -113,7 +112,7 @@ const CustomLinkButton = ({
       href={href}
       aria-label={ariaLabel}
       prefetch={prefetch}
-      target={target}
+      target={'_blank'}
       className={buttonClasses}
       aria-disabled={disabled}
     >

@@ -1,3 +1,4 @@
+import { ChevronRight } from 'lucide-react';
 import { IIconStore } from './interface';
 import { ArrowLeft } from './sub-components/arrow-left';
 import { ArrowRight } from './sub-components/arrow-right';
@@ -8,6 +9,11 @@ import { SpinnerCircle } from './sub-components/spinner-circle';
 import { Tick } from './sub-components/tick';
 import { View } from './sub-components/view';
 import { cn } from '@/lib/shadcn/utils';
+import { Facebook } from './sub-components/facebook';
+import { Instagram } from './sub-components/instagram';
+import { Linkedin } from './sub-components/linkedin';
+import { Twitter } from './sub-components/twitter';
+import { Youtube } from './sub-components/youtube';
 
 interface IIcon {
   iconName: IIconStore['iconName'];
@@ -44,6 +50,25 @@ function Icon({ iconName }: IIcon): JSX.Element {
     case 'arrow-right': {
       return <ArrowRight />;
     }
+    case 'chevron-right': {
+      return <ChevronRight />;
+    }
+    case 'facebook': {
+      return <Facebook />;
+    }
+    case 'instagram': {
+      return <Instagram />;
+    }
+    case 'linkedin': {
+      return <Linkedin />;
+    }
+    case 'twitter': {
+      return <Twitter />;
+    }
+    case 'youtube': {
+      return <Youtube />;
+    }
+
     default:
       /**
        * If you see an error here, it means you have

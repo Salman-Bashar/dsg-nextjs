@@ -4,5 +4,8 @@ import { groq } from 'next-sanity';
 export const SANITY_HEADER_QUERY_FRAGMENT = groq`
 	menuLinks[]{
 		${SANITY_LINK_QUERY_FRAGMENT}
+	},
+	ctaButton {
+		${SANITY_LINK_QUERY_FRAGMENT}
 	}
 `;

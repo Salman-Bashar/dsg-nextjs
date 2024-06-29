@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { ISolutionItem, SOLUTION_ITEM_IMAGE_DIMENSION } from './interface';
 import { CustomButton } from '@/components/button';
 import { PortableTextComponent } from '@/components/portable-text';
-import { CustomCard } from '@/components/cards/custom';
+import { SecondaryCard } from '@/components/cards/secondary';
 
 export const SolutionItem = ({
   image,
@@ -40,7 +40,7 @@ export const SolutionItem = ({
           {cardItems.map((cardItem, index) => {
             return (
               <div key={index} className="max-w-[22.25rem]">
-                <CustomCard {...cardItem} />
+                <SecondaryCard {...cardItem} />
               </div>
             );
           })}

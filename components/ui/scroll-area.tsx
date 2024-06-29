@@ -54,7 +54,7 @@ const ScrollBar = React.forwardRef<
   >
     <ScrollAreaPrimitive.ScrollAreaThumb
       className={cn(
-        'relative rounded-full bg-black/50',
+        'relative rounded-full bg-primary-light',
         orientation === 'vertical' && 'flex-1'
       )}
     />
