@@ -38,9 +38,10 @@ export function Footer({
           )}
 
           <div className="mt-16 items-end justify-between md:mt-6 md:flex">
-            <div className="max-h-[5.75rem] max-w-[9.25rem]">
-              <BrandLogo variant="default" />
-            </div>
+            <BrandLogo
+              variant="default"
+              classNames="max-h-[4rem] max-w-[13.875rem]"
+            />
 
             <Typography size="p2" className="mt-[1.625rem] text-gray-dark">
               {address}

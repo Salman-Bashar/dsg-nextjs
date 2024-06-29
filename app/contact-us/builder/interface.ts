@@ -1,3 +1,10 @@
 import { ISanityCommonPageProps } from '@/backend/sanity/fragments/root/page/interface';
 
-export type ISanityContactUsPageQueryResponse = ISanityCommonPageProps;
+export interface ISanityContactUsPageQueryResponse
+  extends ISanityCommonPageProps {
+  contactInfo: {
+    phone: string;
+    email: string;
+    address: string;
+  };
+}

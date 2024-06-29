@@ -14,6 +14,9 @@ import { Instagram } from './sub-components/instagram';
 import { Linkedin } from './sub-components/linkedin';
 import { Twitter } from './sub-components/twitter';
 import { Youtube } from './sub-components/youtube';
+import { Email } from './sub-components/email';
+import { LocationPoint } from './sub-components/location-point';
+import { TravelBag } from './sub-components/travel-bag';
 
 interface IIcon {
   iconName: IIconStore['iconName'];
@@ -67,6 +70,15 @@ function Icon({ iconName }: IIcon): JSX.Element {
     }
     case 'youtube': {
       return <Youtube />;
+    }
+    case 'email': {
+      return <Email />;
+    }
+    case 'location-point': {
+      return <LocationPoint />;
+    }
+    case 'travel-bag': {
+      return <TravelBag />;
     }
 
     default:
