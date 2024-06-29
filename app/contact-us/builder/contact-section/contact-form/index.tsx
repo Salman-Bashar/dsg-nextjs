@@ -1,0 +1,147 @@
+'use client';
+
+import { ChangeEvent, useEffect, useState } from 'react';
+import { useFormStatus, useFormState } from 'react-dom';
+import { IFormState, IFormStatusState } from './interface';
+import { InputControl } from '@/components/inputs/input-control';
+import { Typography } from '@/components/typography';
+import { CustomButton } from '@/components/button';
+import { cn } from '@/lib/shadcn/utils';
+import { TextareaControl } from '@/components/inputs/textarea-control';
+import { handleSubmit } from './actions';
+
+const initialFormValue: IFormState = {
+  fname: '',
+  lname: '',
+  email: '',
+  comment: '',
+};
+
+const initialFormStatusState: IFormStatusState = {
+  success: true,
+  message: '',
+};
+
+export const ContactForm = () => {
+  const [state, formAction] = useFormState(
+    handleSubmit,
+    initialFormStatusState
+  );
+  const [formState, setFormState] = useState<IFormState>(initialFormValue);
+
+  const [formSubmitState, setFormSubmitState] =
+    useState<IFormStatusState | null>(state);
+  /**
+   * This useEffect hook is used to synchronize the formSubmitState with the
+   * provided state prop. It ensures that the formSubmitState is always
+   * up-to-date with the latest state changes. This is particularly important
+   * for resetting the form state, as the useFormState hook from react-dom does
+   * not provide an option to reset the state directly. When a user clicks the
+   * reset button, this hook ensures that all state values, including form
+   * success or error states, are cleared.
+   */
+  useEffect(() => {
+    setFormSubmitState(state);
+  }, [state]);
+
+  const { pending } = useFormStatus();
+
+  const handleFormElementChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const element = event.target;
+
+    setFormState((prevValue) => {
+      return {
+        ...prevValue,
+        [element.name]: element.value,
+      };
+    });
+  };
+
+  return (
+    <form className="grid gap-[1.25rem] md:gap-[2.0625rem]" action={formAction}>
+      {/* First Name  */}
+      <div className="grid grid-cols-2 gap-4 md:gap-5">
+        <InputControl
+          name="fname"
+          type="text"
+          placeholder="First name*"
+          required={true}
+          value={formState.fname}
+          error={formSubmitState?.error?.fname}
+          showErrorMsg={!!formSubmitState?.error?.fname}
+          disabled={pending}
+          autoComplete="on"
+          onInputChange={handleFormElementChange}
+          className="rounded-8 bg-gray-lighter"
+        />
+
+        {/* Last Name  */}
+        <InputControl
+          name="lname"
+          type="text"
+          placeholder="Last name*"
+          value={formState.lname}
+          error={formSubmitState?.error?.lname}
+          showErrorMsg={!!formSubmitState?.error?.lname}
+          disabled={pending}
+          autoComplete="on"
+          onInputChange={handleFormElementChange}
+          className="rounded-8 bg-gray-lighter"
+        />
+      </div>
+
+      {/* Email  */}
+      <InputControl
+        name="email"
+        type="email"
+        placeholder="Email*"
+        required={true}
+        value={formState.email}
+        error={formSubmitState?.error?.email}
+        showErrorMsg={!!formSubmitState?.error?.email}
+        disabled={pending}
+        autoComplete="on"
+        onInputChange={handleFormElementChange}
+        className="rounded-8 bg-gray-lighter"
+      />
+
+      <TextareaControl
+        name="comment"
+        placeholder="Comment / Information Request"
+        required={false}
+        value={formState.comment || ''}
+        disabled={pending}
+        onTextareaChange={handleFormElementChange}
+        className="h-[7.75rem] rounded-8 bg-gray-lighter md:h-[8.875rem]"
+      />
+
+      {/* Buttons  */}
+      <CustomButton
+        colorScheme="primary"
+        loading={false}
+        disabled={false}
+        type="submit"
+      >
+        Submit
+      </CustomButton>
+
+      {/* Render the form submit success and error message */}
+      {!pending &&
+        // Form submit success
+        (formSubmitState?.success ||
+          // Form submit failed due to internal server error
+          (!formSubmitState?.success && !formSubmitState?.error)) && (
+          <Typography
+            size="p2"
+            className={cn(
+              formSubmitState?.success ? 'text-success' : 'text-danger'
+            )}
+          >
+            {formSubmitState?.message}
+          </Typography>
+        )}
+    </form>
+  );
+};
