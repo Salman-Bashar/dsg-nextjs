@@ -30,7 +30,7 @@ export const ArticlesListSection = ({
         {type == 'potpourri' &&
           potpourriArticles &&
           potpourriArticles.length > 0 && (
-            <div className="flex flex-row flex-wrap gap-5">
+            <div className="flex flex-row flex-wrap items-center justify-center gap-5">
               {potpourriArticles.map((article, index) => {
                 return (
                   <div key={index} className="max-w-[22.9375rem]">
@@ -44,7 +44,7 @@ export const ArticlesListSection = ({
         {type == 'featured' &&
           featuredArticles &&
           featuredArticles.length > 0 && (
-            <div className="flex flex-row flex-wrap gap-5">
+            <div className="flex flex-row flex-wrap justify-center gap-5">
               {featuredArticles.map((article, index) => {
                 return (
                   <div key={index} className="max-w-[22.9375rem]">
