@@ -30,7 +30,7 @@ export const PrimaryCard = ({
         <div className="h-full p-5">
           <Typography
             size="s1"
-            className="line-clamp-3 min-h-[2.375rem] text-black transition-colors duration-300 ease-in-out group-hover:text-primary-light lg:min-h-[2.875rem]"
+            className="line-clamp-2 min-h-[2.375rem] text-black transition-colors duration-300 ease-in-out group-hover:text-primary-light lg:min-h-[2.875rem]"
           >
             {title}
           </Typography>
