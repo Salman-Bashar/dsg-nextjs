@@ -10,7 +10,7 @@ export function FileDownloadPart({
   return (
     <>
       {downloadableFile && (
-        <div className="flex flex-col gap-5">
+        <div className="mt-[1.875rem] flex flex-col gap-5 lg:mt-[3.125rem]">
           {downloadableFile.textContent && (
             <PortableTextComponent content={downloadableFile.textContent} />
           )}

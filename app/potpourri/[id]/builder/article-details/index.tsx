@@ -5,6 +5,7 @@ import { Typography } from '@/components/typography';
 import Image from 'next/image';
 import { FileDownloadPart } from './file-download';
 import { PortableTextComponent } from '@/components/portable-text';
+import { FormPart } from './form';
 
 const ARTICLE_DETAILS_SECTION_IMAGE_DIMENSIONS = {
   width: 1440,
@@ -46,11 +47,9 @@ export function ArticleDetailsSectionBuilder({
 
         <PortableTextComponent content={articleContent} />
 
-        {downloadableFile && (
-          <div className="mt-[1.875rem] lg:mt-[3.125rem]">
-            <FileDownloadPart downloadableFile={downloadableFile} />
-          </div>
-        )}
+        <FileDownloadPart downloadableFile={downloadableFile} />
+
+        <FormPart />
       </div>
     </section>
   );
