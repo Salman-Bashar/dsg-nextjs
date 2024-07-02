@@ -8,7 +8,7 @@ import {
 import groq from 'groq';
 
 export const SANITY_POTPOURRI_ARTICLE_PAGE_QUERY = groq`
-	*[_type == "article" && seo.slug.current == $slug][0]{
+	*[_type == "potpourriArticle" && seo.slug.current == $slug][0]{
 		${SANITY_COMMON_PAGE_QUERY_FRAGMENT},
 		articleContent[]{
 			${SANITY_PORTABLE_TEXT_QUERY_FRAGMENT}
@@ -16,18 +16,25 @@ export const SANITY_POTPOURRI_ARTICLE_PAGE_QUERY = groq`
 		title,
 		image {
 			${SANITY_IMAGE_QUERY_FRAGMENT}
+		},
+		downloadableFile {
+			textContent {
+				${SANITY_PORTABLE_TEXT_QUERY_FRAGMENT}
+			},
+			label,
+			"downloadLink": file.asset->url
 		}
 	}
 `;
 
 export const SANITY_POTPOURRI_ARTICLE_PAGE_SEO_QUERY = groq`
-	*[_type == "article" && seo.slug.current == $slug][0]{
+	*[_type == "potpourriArticle" && seo.slug.current == $slug][0]{
 		${SANITY_SEO_DATA_QUERY_FRAGMENT}
 	}
 `;
 
 export const SANITY_ALL_POTPOURRI_ARTICLE_PAGES_QUERY = groq`
-	*[_type == "article"]{
+	*[_type == "potpourriArticle"]{
 		${SANITY_LIMITED_SEO_DATA_QUERY_FRAGMENT}
 	}
 `;

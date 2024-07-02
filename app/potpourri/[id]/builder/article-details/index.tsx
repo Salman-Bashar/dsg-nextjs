@@ -3,7 +3,8 @@ import { ISanityPotpourriArticlePageQueryResponse } from '../interface';
 import { fallbackImage } from '@/lib/fallback-image';
 import { Typography } from '@/components/typography';
 import Image from 'next/image';
-import { RichTextSection } from '@/buildable-sections/rich-text';
+import { FileDownloadPart } from './file-download';
+import { PortableTextComponent } from '@/components/portable-text';
 
 const ARTICLE_DETAILS_SECTION_IMAGE_DIMENSIONS = {
   width: 1440,
@@ -14,9 +15,10 @@ export function ArticleDetailsSectionBuilder({
   articleContent,
   image,
   title,
+  downloadableFile,
 }: Pick<
   ISanityPotpourriArticlePageQueryResponse,
-  'title' | 'image' | 'articleContent'
+  'title' | 'image' | 'articleContent' | 'downloadableFile'
 >) {
   const generatedImage = generateImageUrl({
     source: image,
@@ -42,7 +44,13 @@ export function ArticleDetailsSectionBuilder({
           blurDataURL={generatedImage?.lqip || fallbackImage.lqip}
         />
 
-        <RichTextSection content={articleContent} />
+        <PortableTextComponent content={articleContent} />
+
+        {downloadableFile && (
+          <div className="mt-[1.875rem] lg:mt-[3.125rem]">
+            <FileDownloadPart downloadableFile={downloadableFile} />
+          </div>
+        )}
       </div>
     </section>
   );
