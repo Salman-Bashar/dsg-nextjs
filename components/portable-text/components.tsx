@@ -54,27 +54,23 @@ export const portableTextComponents: PortableTextComponents = {
       }
       return <Typography size="h3">{children}</Typography>;
     },
-    normal: ({ children }) => {
+    sub: ({ children }) => {
+      if (isEmptyBlock(children)) {
+        return <br />;
+      }
+      return <Typography size="s1">{children}</Typography>;
+    },
+    p1: ({ children }) => {
       if (isEmptyBlock(children)) {
         return <br />;
       }
       return <Typography size="p1">{children}</Typography>;
     },
-    blockquote: ({ children }) => {
+    p2: ({ children }) => {
       if (isEmptyBlock(children)) {
         return <br />;
       }
-
-      return (
-        <Typography
-          className={
-            'overflow-hidden rounded-md bg-slate-300 p-6 md:p-8 lg:p-10 xl:p-12'
-          }
-          size="p1"
-        >
-          {children}
-        </Typography>
-      );
+      return <Typography size="p2">{children}</Typography>;
     },
   },
   /**
@@ -87,7 +83,9 @@ export const portableTextComponents: PortableTextComponents = {
       if (link && children) {
         return (
           <CustomLink
-            className={'text-blue-600 underline'}
+            className={
+              'text-sm font-bold text-primary-light no-underline lg:text-base'
+            }
             {...link}
             label={children.toString()}
           />
@@ -95,18 +93,6 @@ export const portableTextComponents: PortableTextComponents = {
       } else {
         return <></>;
       }
-    },
-    'text-color-1': ({ children }) => {
-      return <span className={'text-yellow-600'}>{children}</span>;
-    },
-    'text-color-2': ({ children }) => {
-      return <span className={'text-yellow-400'}>{children}</span>;
-    },
-    'text-color-3': ({ children }) => {
-      return <span className={'text-yellow-200'}>{children}</span>;
-    },
-    'highlight-1': ({ children }) => {
-      return <span className="text-yellow-100">{children}</span>;
     },
   },
   list: {
@@ -128,13 +114,18 @@ export const portableTextComponents: PortableTextComponents = {
 
       const numberListClasses = clsx('ml-6 md:ml-7 xl:ml-8 list-outside', [
         listStyleClasses[level % listStyleClasses.length],
+        'group-[.custom-list-style]:list-none group-[.custom-list-style]:flex group-[.custom-list-style]:flex-col',
       ]);
 
       return <ol className={numberListClasses}>{children}</ol>;
     },
   },
   listItem: {
-    bullet: ({ children }) => <li>{children}</li>,
+    bullet: ({ children }) => (
+      <li className="list-item-style group-[.custom-list-style]:relative group-[.custom-list-style]:py-[0.625rem] group-[.custom-list-style]:pl-[0.375rem] group-[.custom-list-style]:before:absolute group-[.custom-list-style]:before:-left-[1rem] group-[.custom-list-style]:before:-top-[-0.875rem] group-[.custom-list-style]:before:h-[1rem] group-[.custom-list-style]:before:w-[1rem] group-[.custom-list-style]:before:rounded-full group-[.gradient-background]:before:bg-white group-[.custom-list-style]:before:bg-gradient-1 group-[.custom-list-style]:lg:pl-[1.5625rem] lg:group-[.custom-list-style]:before:-left-[1.8125rem] lg:group-[.custom-list-style]:before:-top-[-0.625rem] lg:group-[.custom-list-style]:before:h-[1.625rem] lg:group-[.custom-list-style]:before:w-[1.625rem]">
+        {children}
+      </li>
+    ),
     number: ({ children }) => <li>{children}</li>,
   },
   /**
@@ -158,6 +149,7 @@ export const portableTextComponents: PortableTextComponents = {
             placeholder="blur"
             blurDataURL={image.lqip}
             alt={image.alt || 'Image'}
+            className="mx-auto"
           />
         );
       } else {

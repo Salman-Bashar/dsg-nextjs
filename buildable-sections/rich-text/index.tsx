@@ -1,14 +1,21 @@
 import { IRichTextSection } from './interface';
-import { cn } from '@/lib/shadcn/utils';
 import { PortableTextComponent } from '@/components/portable-text';
+import { Typography } from '@/components/typography';
 
 /**
  * `RichTextSection` is a functional component that represents a rich text section.
  */
-export const RichTextSection = ({ content }: IRichTextSection) => {
+export const RichTextSection = ({ title, content }: IRichTextSection) => {
   return (
-    <section className={cn('py-10')}>
-      <div className={cn('mx-auto max-w-[62.5rem]')}>
+    <section className={'section-padding-secondary'}>
+      <div
+        className={'container flex flex-col gap-[1.875rem] lg:gap-[3.125rem]'}
+      >
+        {title && (
+          <Typography size="h2" className="text-start lg:text-center">
+            {title}
+          </Typography>
+        )}
         <PortableTextComponent content={content} />
       </div>
     </section>

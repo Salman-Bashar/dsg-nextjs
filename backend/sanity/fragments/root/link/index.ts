@@ -1,7 +1,7 @@
 import { groq } from 'next-sanity';
 
 export const SANITY_LINK_QUERY_FRAGMENT = groq`
-  addLink,
+	addLink,
 	disabled,
 	openNewTab,
 	label,

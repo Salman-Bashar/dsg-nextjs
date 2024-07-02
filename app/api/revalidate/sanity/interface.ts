@@ -10,9 +10,22 @@ interface ISanityRevalidatePayloadWithoutSlug {
     | 'footer'
     // Fixed Pages
     | 'homePage'
-    // Page Sections
+    | 'potpourriPage'
+    | 'featuredArticlesPage'
+    | 'contactUsPage'
+    // Hero Sections
     | 'primaryHeroSection'
-    | 'richTextSection';
+    | 'secondaryHeroSection'
+    // Page Sections
+    | 'articlesListSection'
+    | 'customListSection'
+    | 'solutionsListSection'
+    | 'secondarySliderSection'
+    | 'richTextSection'
+    | 'primarySliderSection'
+    | 'ctaSection'
+    | 'newsletterSection'
+    | 'bulletListSection';
 }
 
 /**
@@ -23,6 +36,6 @@ interface ISanityRevalidatePayloadWithoutSlug {
  */
 interface ISanityRevalidatePayloadWithSlug {
   _id: string;
-  _type: 'generalPage' | 'blog';
+  _type: 'generalPage' | 'potpourriArticle';
   slug?: string;
 }

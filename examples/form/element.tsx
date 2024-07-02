@@ -332,7 +332,7 @@ export const ExampleFormElements = ({ state }: { state: IFormStatusState }) => {
           // Form submit failed due to internal server error
           (!formSubmitState?.success && !formSubmitState?.error)) && (
           <Typography
-            size="c1"
+            size="p2"
             className={cn(
               formSubmitState?.success ? 'text-success' : 'text-danger'
             )}

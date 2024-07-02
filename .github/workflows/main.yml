@@ -1,10 +1,10 @@
-name: LH NextJS Sanity Starter | Main
+name: DSG NextJS | Main
 
 on:
   push:
     # Update to main branch
     branches:
-      - sanity-integration
+      - main
   workflow_dispatch:
 
 # Cancel in-progress actions when a new action is triggered
@@ -31,4 +31,4 @@ jobs:
       - name: Invoke deployment hook
         uses: distributhor/workflow-webhook@v3
         with:
-          webhook_url: ${{ vars.SANITY_INTEGRATION_DEPLOY_HOOK }}
+          webhook_url: ${{ vars.PRODUCTION_DEPLOY_HOOK  }}

@@ -19,13 +19,13 @@ export const ConditionalTextDisplay = ({
       {/*If showErrorMsg is true, there's an error, and the component is not disabled it 
       will render the error message else it will render the helperText.*/}
       {showErrorMsg && !!error && !disabled ? (
-        <Typography size="c1" className="text-danger">
+        <Typography size="p2" className="text-danger">
           {error}
         </Typography>
       ) : (
         !!helperText && (
           <Typography
-            size="c1"
+            size="p2"
             className={cn('text-gray-dark', helperTextClassName)}
           >
             {helperText}

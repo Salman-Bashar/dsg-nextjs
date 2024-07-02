@@ -1,96 +1,91 @@
 'use client';
 
-import { CustomLink } from '@/components/custom-link';
-import { IHeader } from './interface';
-import Image from 'next/image';
-import Logo from '@/public/brand/logo.png';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { IconStore } from '@/components/icon-store';
-import { CustomSheet } from '@/components/custom-sheet';
-import { useState } from 'react';
-import { CustomButton } from '@/components/button';
+import { BrandLogo } from '@/public/brand/logo';
+import { MenuItems } from './sub-components/menu-items';
+import { HamBurgerButton } from './sub-components/hamburger-button';
+import { cn } from '@/lib/shadcn/utils';
+import { IHeader } from './interface';
+import { getRelativeURL } from '@/lib/routes';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 /** This is the header section. This should render at the top of every page. */
-export function Header({ menuLinks }: IHeader) {
-  const [sheetOpen, setSheetOpen] = useState(false);
+export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
+  const [showMenu, setShowMenu] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const headerHeight = headerRef.current?.clientHeight || 157;
+    if (document) {
+      document.documentElement.style.setProperty(
+        '--header-height',
+        `${headerHeight}px`
+      );
+    }
+  }, [headerRef]);
+
+  const navbarClasses = cn(
+    'w-full left-0 right-0 top-0 bg-transparent py-8 z-444 sticky z-[999]',
+    [variants == 'white' && !showMenu && 'bg-white']
+  );
 
   return (
-    <header className="sticky top-0 z-50 bg-black py-6 text-white shadow-sm backdrop-blur-sm">
-      <div className="container">
-        <div className="grid gap-1">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-            <h1>
-              <Link href={'/'} className="block">
-                <Image
-                  className="w-48 md:w-auto"
-                  width={Logo.width}
-                  height={Logo.height}
-                  src={Logo.src}
-                  alt="Logo"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  placeholder="blur"
-                  blurDataURL={Logo.blurDataURL}
-                />
-              </Link>
-              <span className="sr-only">Lemon Hive Next.js Starter</span>
-            </h1>
-            <CustomSheet
-              sheetOpen={sheetOpen}
-              onCustomSheetChange={setSheetOpen}
-              scrollBarClassName="pb-[6.8125rem] mr-1"
-              trigger={
-                <button
-                  className="flex aspect-square items-center justify-center p-1 text-base md:hidden"
-                  onClick={() => setSheetOpen(true)}
-                  aria-label="Open Menu"
-                >
-                  <IconStore iconName="menu" className="text-white" />
-                </button>
-              }
-              content={
-                <>
-                  <ul className="flex flex-col items-center p-4 pb-[6.0625rem]">
-                    {menuLinks.map((menuLink, index) => (
-                      <li
-                        key={index}
-                        className="w-full cursor-pointer py-3 text-center transition-all duration-300 hover:bg-gray-light"
-                      >
-                        <CustomLink {...menuLink}>{menuLink.label}</CustomLink>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="absolute bottom-0 w-full border-t border-gray-light bg-white p-4">
-                    <CustomButton
-                      type="action"
-                      colorScheme="primary"
-                      onButtonClick={() => setSheetOpen(false)}
-                      className="w-full text-lg"
-                      disabled={false}
-                      ariaLabel="Close Menu"
-                    >
-                      <IconStore
-                        iconName="chevron-down"
-                        className="-rotate-90"
-                      />
-                    </CustomButton>
-                  </div>
-                </>
-              }
-            />
-
-            {menuLinks && menuLinks.length > 0 && (
-              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 max-md:hidden">
-                {menuLinks.map((menuLink, index) => (
-                  <li key={index}>
-                    <CustomLink {...menuLink}>{menuLink.label}</CustomLink>
-                  </li>
-                ))}
-              </ul>
-            )}
+    <header className={navbarClasses} ref={headerRef}>
+      <nav>
+        <div
+          className={cn(
+            'container flex w-full items-center justify-between gap-12'
+          )}
+        >
+          <div className="z-[111] w-fit">
+            <Link
+              href={getRelativeURL('homePage')}
+              onClick={() => setShowMenu(false)}
+              target="_blank"
+            >
+              <BrandLogo
+                variant={showMenu ? 'light' : 'default'}
+                classNames="w-[6.4375rem] md:w-[9.375rem]"
+              />
+              <span className="sr-only">Digital Solution Group, LLC</span>
+            </Link>
           </div>
+          <div className="hidden lg:block">
+            <MenuItems
+              menuLinks={menuLinks}
+              cta={cta}
+              variants={variants}
+              clickHandler={() => setShowMenu(false)}
+            />
+          </div>
+          <HamBurgerButton
+            showMenu={showMenu}
+            variants={variants}
+            clickHandler={() => setShowMenu((prev) => !prev)}
+          />
         </div>
-      </div>
+        {showMenu && (
+          <div
+            className={
+              'absolute left-0 top-0 block h-fit w-full bg-gradient-1 pt-[var(--header-height)] lg:hidden'
+            }
+          >
+            <div className="container">
+              <ScrollArea
+                scrollBarClassName="pt-4 pb-4 mr-1"
+                viewportClassName="relative h-[calc(100vh-var(--header-height))] w-full pb-8"
+              >
+                <MenuItems
+                  menuLinks={menuLinks}
+                  cta={cta}
+                  variants="transparent"
+                  clickHandler={() => setShowMenu(false)}
+                />
+              </ScrollArea>
+            </div>
+          </div>
+        )}
+      </nav>
     </header>
   );
 }

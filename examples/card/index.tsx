@@ -43,12 +43,12 @@ export const Card = ({ image, title, author, date, content }: ICard) => {
         />
         <div className="p-8">
           <header>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-600">
+            <h3 className="font-semibold text-sm uppercase tracking-wide text-indigo-600">
               {author}
             </h3>
             <a
               href="#"
-              className="mt-1 block text-lg font-medium leading-tight text-black hover:underline"
+              className="font-medium mt-1 block text-lg leading-tight text-black hover:underline"
             >
               {title}
             </a>

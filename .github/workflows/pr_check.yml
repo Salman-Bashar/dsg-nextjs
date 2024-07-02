@@ -1,4 +1,4 @@
-name: Check PR
+name: DSG NextJS | PR
 
 on:
   pull_request:

@@ -37,7 +37,7 @@ export function TextComponent({
   return (
     <div className={wrapperClasses}>
       {overline && (
-        <Typography size="o1" className="mb-2">
+        <Typography size="o1" className="mb-2 text-primary-light">
           {overline}
         </Typography>
       )}
@@ -47,7 +47,7 @@ export function TextComponent({
       {description && (
         <Typography
           size={descriptionSize ? descriptionSize : 'p1'}
-          className="para mt-3"
+          className="mt-4"
         >
           {description}
         </Typography>

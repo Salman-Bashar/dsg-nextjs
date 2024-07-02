@@ -2,5 +2,6 @@ import { ISanityPortableText } from '@/backend/sanity/fragments/root/portable-te
 
 export interface ISanityRichTextSection {
   _type: 'richTextSection';
+  title?: string;
   content: ISanityPortableText;
 }

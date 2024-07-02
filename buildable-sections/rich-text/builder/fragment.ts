@@ -4,6 +4,7 @@ import { groq } from 'next-sanity';
 export const SANITY_RICH_TEXT_SECTION_FRAGMENT = groq`
     _type == 'richTextSection' => @-> {
         _type,
+        title,
         content[]{
             ${SANITY_PORTABLE_TEXT_QUERY_FRAGMENT}
         }

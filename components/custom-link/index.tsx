@@ -16,12 +16,11 @@ export function CustomLink({
   prefetch = true,
   className,
   ariaLabel,
-  target,
 }: ICustomLink) {
   return (
     <Link
       href={href}
-      target={target}
+      target={'_blank'}
       className={cn(
         className,
         (disabled || href === '') && 'pointer-events-none'
