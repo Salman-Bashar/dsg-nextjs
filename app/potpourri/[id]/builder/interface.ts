@@ -7,4 +7,9 @@ export interface ISanityPotpourriArticlePageQueryResponse
   title: string;
   image: ISanityImage;
   articleContent: ISanityPortableText;
+  downloadableFile?: {
+    textContent?: ISanityPortableText;
+    label: string;
+    downloadLink: string;
+  };
 }

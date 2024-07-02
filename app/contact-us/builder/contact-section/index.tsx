@@ -1,4 +1,4 @@
-import { ContactForm } from './contact-form';
+import { ContactForm } from '@/components/forms/contact-form';
 import { ContactInfo } from './contact-info';
 import { IContactInfo } from './contact-info/interface';
 import { IContactSection } from './interface';

@@ -8,8 +8,14 @@ interface Props {
 }
 
 export default function PotpourriArticlePageBuilder({ data }: Props) {
-  const { schemaMarkupDefinitions, sections, articleContent, image, title } =
-    data;
+  const {
+    schemaMarkupDefinitions,
+    sections,
+    articleContent,
+    image,
+    title,
+    downloadableFile,
+  } = data;
 
   return (
     <>
@@ -21,6 +27,7 @@ export default function PotpourriArticlePageBuilder({ data }: Props) {
         articleContent={articleContent}
         image={image}
         title={title}
+        downloadableFile={downloadableFile}
       />
       <SectionBuilder sections={sections} />
     </>

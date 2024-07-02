@@ -17,6 +17,7 @@ import { Youtube } from './sub-components/youtube';
 import { Email } from './sub-components/email';
 import { LocationPoint } from './sub-components/location-point';
 import { TravelBag } from './sub-components/travel-bag';
+import { PDF } from './sub-components/pdf';
 
 interface IIcon {
   iconName: IIconStore['iconName'];
@@ -79,6 +80,9 @@ function Icon({ iconName }: IIcon): JSX.Element {
     }
     case 'travel-bag': {
       return <TravelBag />;
+    }
+    case 'pdf': {
+      return <PDF />;
     }
 
     default:
