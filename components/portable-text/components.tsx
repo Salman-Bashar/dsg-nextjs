@@ -13,6 +13,12 @@ import { CustomLink } from '../custom-link';
 import { Typography } from '../typography';
 import Image from 'next/image';
 import { VideoPlayer } from '../video-player';
+import InlineImage, {
+  ISanityPortableTextInlineImage,
+} from './sub-components/inline-image';
+import QuoteText, {
+  ISanityPortableTextQuoteText,
+} from './sub-components/quote-text';
 const CodeElement = dynamic(() => import('./sub-components/code'));
 
 /*
@@ -167,6 +173,29 @@ export const portableTextComponents: PortableTextComponents = {
             height={'auto'}
           />
         );
+      }
+    },
+    inlineImage: ({ value }) => {
+      const portablTextInlineImage = value as ISanityPortableTextInlineImage;
+
+      const image = generateImageUrl({
+        source: portablTextInlineImage.inlineImage,
+        useCdn: false,
+      });
+
+      if (image) {
+        return <InlineImage {...value} />;
+      } else {
+        return <></>;
+      }
+    },
+    QuoteText: ({ value }) => {
+      const portablTextQuoteText = value as ISanityPortableTextQuoteText;
+
+      if (portablTextQuoteText.textContent) {
+        return <QuoteText {...value} />;
+      } else {
+        return <></>;
       }
     },
     code: ({ value }) => {

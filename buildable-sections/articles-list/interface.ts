@@ -15,6 +15,6 @@ export interface IArticlesListSection {
   potpourriArticles?: IPrimaryCard[];
   /** The featured articles to display */
   featuredArticles?: ITertiaryCard[];
-  /** The optional CTA button of the section. */
+  /** The featured articles to display */
   ctaLink?: ICustomButton;
 }

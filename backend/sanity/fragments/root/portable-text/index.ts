@@ -18,5 +18,5 @@ export const SANITY_PORTABLE_TEXT_QUERY_FRAGMENT = groq`
 	},
 	_type == "portableTextVideo" => @{
 		${SANITY_VIDEO_QUERY_FRAGMENT}
-	}
+	},
 `;
