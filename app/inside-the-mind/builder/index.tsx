@@ -19,8 +19,8 @@ export default function InsideTheMindPageBuilder({ data }: Props) {
       <HeroBuilder hero={hero} />
       {articles && articles.length > 0 && (
         <ArticlesListSectionBuilder
-          type="potpourri"
-          potpourriArticles={articles}
+          type="inside-the-mind"
+          insideTheMindArticles={articles}
           _type={'articlesListSection'}
         />
       )}

@@ -15,6 +15,7 @@ export default function PotpourriArticlePageBuilder({ data }: Props) {
     image,
     title,
     downloadableFile,
+    downloadTextContent,
   } = data;
 
   return (
@@ -28,6 +29,7 @@ export default function PotpourriArticlePageBuilder({ data }: Props) {
         image={image}
         title={title}
         downloadableFile={downloadableFile}
+        downloadTextContent={downloadTextContent}
       />
       <SectionBuilder sections={sections} />
     </>

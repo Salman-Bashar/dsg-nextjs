@@ -6,13 +6,17 @@ import { CustomLink } from '@/components/custom-link';
 
 export function FileDownloadPart({
   downloadableFile,
-}: Pick<ISanityPotpourriArticlePageQueryResponse, 'downloadableFile'>) {
+  downloadTextContent,
+}: Pick<
+  ISanityPotpourriArticlePageQueryResponse,
+  'downloadableFile' | 'downloadTextContent'
+>) {
   return (
     <>
       {downloadableFile && (
         <div className="mt-[1.875rem] flex flex-col gap-5 lg:mt-[3.125rem]">
-          {downloadableFile.textContent && (
-            <PortableTextComponent content={downloadableFile.textContent} />
+          {downloadTextContent && (
+            <PortableTextComponent content={downloadTextContent} />
           )}
 
           <div className="flex flex-row gap-5">

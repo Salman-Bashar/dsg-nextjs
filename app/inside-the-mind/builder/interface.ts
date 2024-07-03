@@ -3,5 +3,5 @@ import { ISanityCommonPageProps } from '@/backend/sanity/fragments/root/page/int
 
 export interface ISanityInsideTheMindPageQueryResponse
   extends ISanityCommonPageProps {
-  articles?: ISanityInsideTheMindArticleCard<string>[];
+  articles?: ISanityInsideTheMindArticleCard[];
 }
