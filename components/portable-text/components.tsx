@@ -184,16 +184,23 @@ export const portableTextComponents: PortableTextComponents = {
       });
 
       if (image) {
-        return <InlineImage {...value} />;
+        return <InlineImage {...portablTextInlineImage} inlineImage={image} />;
       } else {
         return <></>;
       }
     },
-    QuoteText: ({ value }) => {
-      const portablTextQuoteText = value as ISanityPortableTextQuoteText;
+    quoteText: ({ value }) => {
+      const { textAlignment, textContent } =
+        value as ISanityPortableTextQuoteText;
 
-      if (portablTextQuoteText.textContent) {
-        return <QuoteText {...value} />;
+      if (textContent) {
+        return (
+          <QuoteText
+            _type="quoteText"
+            textAlignment={textAlignment}
+            textContent={textContent}
+          />
+        );
       } else {
         return <></>;
       }
