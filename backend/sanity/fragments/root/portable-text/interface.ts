@@ -5,6 +5,8 @@ import { ISanityCode } from '../common';
 import { ISanityPortableTextInlineImage } from '@/components/portable-text/sub-components/inline-image';
 import { ISanityPortableTextQuoteText } from '@/components/portable-text/sub-components/quote-text';
 
+export type ISanityLimitedPortableText = PortableTextBlock[];
+
 export type ISanityPortableText = (
   | PortableTextBlock
   | ISanityPortableTextImage
