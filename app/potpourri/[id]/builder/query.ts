@@ -17,10 +17,10 @@ export const SANITY_POTPOURRI_ARTICLE_PAGE_QUERY = groq`
 		image {
 			${SANITY_IMAGE_QUERY_FRAGMENT}
 		},
+		downloadTextContent {
+			${SANITY_PORTABLE_TEXT_QUERY_FRAGMENT}
+		},
 		downloadableFile {
-			textContent {
-				${SANITY_PORTABLE_TEXT_QUERY_FRAGMENT}
-			},
 			label,
 			"downloadLink": file.asset->url
 		}

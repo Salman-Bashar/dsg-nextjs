@@ -17,9 +17,14 @@ export function ArticleDetailsSectionBuilder({
   image,
   title,
   downloadableFile,
+  downloadTextContent,
 }: Pick<
   ISanityPotpourriArticlePageQueryResponse,
-  'title' | 'image' | 'articleContent' | 'downloadableFile'
+  | 'title'
+  | 'image'
+  | 'articleContent'
+  | 'downloadableFile'
+  | 'downloadTextContent'
 >) {
   const generatedImage = generateImageUrl({
     source: image,
@@ -47,7 +52,10 @@ export function ArticleDetailsSectionBuilder({
 
         <PortableTextComponent content={articleContent} />
 
-        <FileDownloadPart downloadableFile={downloadableFile} />
+        <FileDownloadPart
+          downloadableFile={downloadableFile}
+          downloadTextContent={downloadTextContent}
+        />
 
         <FormPart />
       </div>
