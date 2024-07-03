@@ -3,6 +3,7 @@ import { ISanityPotpourriArticleCard } from '@/backend/sanity/fragments/potpourr
 import { ISanityLink } from '@/backend/sanity/fragments/root/link/interface';
 import { ISanityPortableText } from '@/backend/sanity/fragments/root/portable-text/interface';
 import { ArticleListSectionType } from '../interface';
+import { ISanityInsideTheMindArticleCard } from '@/backend/sanity/fragments/inside-the-mind-article/interface';
 
 export interface ISanityArticlesListSection {
   _type: 'articlesListSection';
@@ -11,4 +12,5 @@ export interface ISanityArticlesListSection {
   type: ArticleListSectionType;
   potpourriArticles?: ISanityPotpourriArticleCard<string>[];
   featuredArticles?: ISanityFeaturedArticleCard[];
+  insideTheMindArticles?: ISanityInsideTheMindArticleCard[];
 }

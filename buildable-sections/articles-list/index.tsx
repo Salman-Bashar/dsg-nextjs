@@ -12,6 +12,7 @@ export const ArticlesListSection = ({
   textContent,
   potpourriArticles,
   featuredArticles,
+  insideTheMindArticles,
   ctaLink,
 }: IArticlesListSection) => {
   return (
@@ -49,6 +50,20 @@ export const ArticlesListSection = ({
                 return (
                   <div key={index} className="max-w-[22.9375rem]">
                     <TertiaryCard {...article} />
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+        {type == 'inside-the-mind' &&
+          insideTheMindArticles &&
+          insideTheMindArticles.length > 0 && (
+            <div className="flex flex-row flex-wrap items-center justify-center gap-5">
+              {insideTheMindArticles.map((article, index) => {
+                return (
+                  <div key={index} className="max-w-[22.9375rem]">
+                    <PrimaryCard {...article} />
                   </div>
                 );
               })}

@@ -3,7 +3,11 @@ import { ICustomButton } from '@/components/button/interface';
 import { IPrimaryCard } from '@/components/cards/primary/interface';
 import { ITertiaryCard } from '@/components/cards/tertiary/interface';
 
-const articleListSectionTypes = ['potpourri', 'featured'] as const;
+const articleListSectionTypes = [
+  'potpourri',
+  'featured',
+  'inside-the-mind',
+] as const;
 export type ArticleListSectionType = (typeof articleListSectionTypes)[number];
 
 export interface IArticlesListSection {
@@ -15,6 +19,8 @@ export interface IArticlesListSection {
   potpourriArticles?: IPrimaryCard[];
   /** The featured articles to display */
   featuredArticles?: ITertiaryCard[];
-  /** The featured articles to display */
+  /** The inside the mind articles to display */
+  insideTheMindArticles?: IPrimaryCard[];
+  /** The optional CTA to display */
   ctaLink?: ICustomButton;
 }
