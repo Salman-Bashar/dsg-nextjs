@@ -17,7 +17,7 @@ export const SANITY_INSIDE_THE_MIND_ARTICLE_PAGE_QUERY = groq`
 		image {
 			${SANITY_IMAGE_QUERY_FRAGMENT}
 		},
-		downloadTextContent {
+		downloadTextContent[] {
 			${SANITY_PORTABLE_TEXT_QUERY_FRAGMENT}
 		},
 		downloadableFile {
