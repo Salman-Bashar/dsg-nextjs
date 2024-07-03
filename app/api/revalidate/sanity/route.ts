@@ -94,19 +94,43 @@ async function handleRevalidate(payload: ISanityRevalidatePayload) {
     case 'potpourriPage': {
       revalidatePath(SANITY_PAGE_ROUTES.potpourriPage);
 
-      console.log('Content Revalidation: Home Page');
+      console.log('Content Revalidation: Potpourri Articles List Page');
 
       return true;
     }
     case 'featuredArticlesPage': {
       revalidatePath(SANITY_PAGE_ROUTES.featuredArticlesPage);
 
-      console.log('Content Revalidation: Home Page');
+      console.log('Content Revalidation: Featured Articles List Page');
+
+      return true;
+    }
+    case 'insideTheMindPage': {
+      revalidatePath(SANITY_PAGE_ROUTES.insideTheMindPage);
+
+      console.log('Content Revalidation: Inside the Mind Artiels List Page');
 
       return true;
     }
     case 'generalPage':
     case 'potpourriArticle': {
+      if (payload.slug) {
+        const path = getRelativeURL(payload._type, payload.slug);
+
+        revalidatePath(path);
+
+        console.log(`Content Revalidation: ${payload._type}. Path: ${path}`);
+
+        return true;
+      }
+
+      console.error(
+        `Content Revalidation: Failed to trigger revalidate. Payload: ${payload._type}, ${payload._id}`
+      );
+
+      return false;
+    }
+    case 'insideTheMindArticle': {
       if (payload.slug) {
         const path = getRelativeURL(payload._type, payload.slug);
 

@@ -18,6 +18,7 @@ export function ArticlesListSectionBuilder({
   type,
   potpourriArticles,
   featuredArticles,
+  insideTheMindArticles,
 }: ISanityArticlesListSection) {
   const extractedCtaLink = extractSanityLink(ctaLink);
   const sectionProps: IArticlesListSection = {
@@ -48,7 +49,12 @@ export function ArticlesListSectionBuilder({
               title,
               description,
               link: {
-                href: getRelativeURL('potpourriArticle', slug),
+                href: getRelativeURL(
+                  type == 'potpourri'
+                    ? 'potpourriArticle'
+                    : 'insideTheMindArticle',
+                  slug
+                ),
                 disabled: false,
               },
               image: generatedImage ? generatedImage : fallbackImage,
@@ -67,6 +73,32 @@ export function ArticlesListSectionBuilder({
                 href: extractedLink?.href || '/',
               },
             } satisfies ITertiaryCard;
+          })
+        : [],
+    insideTheMindArticles:
+      type == 'inside-the-mind' &&
+      insideTheMindArticles &&
+      insideTheMindArticles.length > 0
+        ? insideTheMindArticles.map(({ image, title, description, slug }) => {
+            let generatedImage: IImage | undefined = undefined;
+            if (image) {
+              generatedImage = generateImageUrl({
+                source: image,
+                useCdn: false,
+                height: PRIMARY_CARD_IMAGE_DIMENSIONS.height,
+                width: PRIMARY_CARD_IMAGE_DIMENSIONS.width,
+              });
+            }
+
+            return {
+              title,
+              description,
+              link: {
+                href: getRelativeURL('insideTheMindArticle', slug),
+                disabled: false,
+              },
+              image: generatedImage ? generatedImage : fallbackImage,
+            } satisfies IPrimaryCard;
           })
         : [],
   };

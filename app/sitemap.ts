@@ -66,6 +66,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  // Inside the Mind Page
+  const SANITY_INSIDE_THE_MIND_PAGE_QUERY = groq`
+    *[_type == "insideTheMindPage"][0]{
+      ${SANITY_LIMITED_SEO_DATA_QUERY_FRAGMENT}
+    }
+  `;
+
+  const insideTheMindPageData = await sanityFetch<ISanityLimitedSeoData>({
+    query: SANITY_INSIDE_THE_MIND_PAGE_QUERY,
+  });
+
+  if (insideTheMindPageData && insideTheMindPageData._updatedAt) {
+    sitemaps.push({
+      url: baseUrl,
+      lastModified: insideTheMindPageData._updatedAt,
+    });
+  }
+
   // General Page
   const SANITY_GENERAL_PAGES_QUERY = groq`
     *[_type == "generalPage"]{
@@ -87,7 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Potpourri Article Page
   const SANITY_POTPOURRI_ARTICLE_PAGES_QUERY = groq`
-    *[_type == "article"]{
+    *[_type == "potpourriArticle"]{
         ${SANITY_LIMITED_SEO_DATA_QUERY_FRAGMENT}
     }
   `;
@@ -99,6 +117,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     potpourriArticlePagesData.forEach((page) => {
       sitemaps.push({
         url: baseUrl + getRelativeURL('potpourriArticle', page.slug),
+        lastModified: page._updatedAt,
+      });
+    });
+  }
+
+  // Inside the Mind Article Page
+  const SANITY_INSIDE_THE_MIND_ARTICLE_PAGES_QUERY = groq`
+    *[_type == "insideTheMindArticle"]{
+        ${SANITY_LIMITED_SEO_DATA_QUERY_FRAGMENT}
+    }
+  `;
+  const insideTheMindArticlePagesData = await sanityFetch<
+    ISanityLimitedSeoData[]
+  >({
+    query: SANITY_INSIDE_THE_MIND_ARTICLE_PAGES_QUERY,
+  });
+
+  if (
+    insideTheMindArticlePagesData &&
+    insideTheMindArticlePagesData.length > 0
+  ) {
+    potpourriArticlePagesData.forEach((page) => {
+      sitemaps.push({
+        url: baseUrl + getRelativeURL('insideTheMindArticle', page.slug),
         lastModified: page._updatedAt,
       });
     });

@@ -13,6 +13,7 @@ interface ISanityRevalidatePayloadWithoutSlug {
     | 'potpourriPage'
     | 'featuredArticlesPage'
     | 'contactUsPage'
+    | 'insideTheMindPage'
     // Hero Sections
     | 'primaryHeroSection'
     | 'secondaryHeroSection'
@@ -36,6 +37,6 @@ interface ISanityRevalidatePayloadWithoutSlug {
  */
 interface ISanityRevalidatePayloadWithSlug {
   _id: string;
-  _type: 'generalPage' | 'potpourriArticle';
+  _type: 'generalPage' | 'potpourriArticle' | 'insideTheMindArticle';
   slug?: string;
 }
