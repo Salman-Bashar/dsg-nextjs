@@ -26,6 +26,7 @@ const config = {
     },
     fontWeight: {
       normal: '400',
+      medium: '500',
       bold: '700',
     },
     container: {
@@ -117,6 +118,8 @@ const config = {
       },
       backgroundImage: {
         'gradient-1': `linear-gradient(259.57deg, #3C7E94 -21.18%, #42B1D5 103.87%)`,
+        'gradient-3': `linear-gradient(180deg, #42B1D5 0%, #3C7E94 100%);
+`,
       },
       borderRadius: {
         8: '0.5rem',
