@@ -8,6 +8,6 @@ export const primary = Raleway({
   subsets: ['latin'],
   variable: '--font-primary',
   style: ['normal'],
-  weight: ['400', '700'],
+  weight: ['400', '500', '700'],
   display: 'optional',
 });
