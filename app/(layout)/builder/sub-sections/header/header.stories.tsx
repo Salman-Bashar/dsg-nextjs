@@ -25,9 +25,9 @@ export const Primary: Story = {
 
 export const Transparent: Story = {
   decorators: [
-    (Story, args) => (
+    (Story) => (
       <div className="min-h-[300vh] bg-gray-light">
-        <Story args={{ ...args.args, variants: 'transparent' }} />
+        <Story />
       </div>
     ),
   ],

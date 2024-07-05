@@ -19,5 +19,4 @@ export const headerProps: IHeader = {
     href: '/',
     disabled: false,
   },
-  variants: 'white',
 };

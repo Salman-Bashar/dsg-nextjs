@@ -66,7 +66,7 @@ export const ContactForm = () => {
         <InputControl
           name="fname"
           type="text"
-          placeholder="First name*"
+          placeholder="First Name*"
           required={true}
           value={formState.fname}
           error={formSubmitState?.error?.fname}
@@ -81,7 +81,7 @@ export const ContactForm = () => {
         <InputControl
           name="lname"
           type="text"
-          placeholder="Last name*"
+          placeholder="Last Name*"
           value={formState.lname}
           error={formSubmitState?.error?.lname}
           showErrorMsg={!!formSubmitState?.error?.lname}

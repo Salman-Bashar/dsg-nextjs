@@ -15,7 +15,7 @@ export function Footer({
   socialLinks,
 }: IFooter) {
   return (
-    <footer className="section-padding-primary">
+    <footer className="section-padding-primary border-t-[1px] border-t-gray-lighter">
       <div className="container">
         <div className="text-primary-dark">
           <Typography size="h2">{'Quick Access'}</Typography>

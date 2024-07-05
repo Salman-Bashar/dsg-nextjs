@@ -1,6 +1,5 @@
 import { ISanityLink } from '@/backend/sanity/fragments/root/link/interface';
 import { ISanitySchemaMarkup } from '@/backend/sanity/fragments/root/schema-markup/interface';
-import { HeaderVariants } from './sub-sections/header/interface';
 import { SocialPlatformsEnum } from './sub-sections/footer/interface';
 
 export interface ISanityLayoutData {
@@ -9,10 +8,15 @@ export interface ISanityLayoutData {
   footer: ISanityFooterData;
 }
 
+interface IMegaMenu {
+  _type: 'megaMenu';
+  title: string;
+  links: ISanityLink[];
+}
+
 interface ISanityHeaderData {
-  menuLinks?: ISanityLink[];
+  menuLinks?: (ISanityLink | IMegaMenu)[];
   ctaButton?: ISanityLink;
-  variant: HeaderVariants;
 }
 
 type SocialLink = {
