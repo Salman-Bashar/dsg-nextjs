@@ -11,7 +11,7 @@ import { getRelativeURL } from '@/lib/routes';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 /** This is the header section. This should render at the top of every page. */
-export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
+export function Header({ menuLinks, cta }: IHeader) {
   const [showMenu, setShowMenu] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -26,7 +26,7 @@ export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
 
   const navbarClasses = cn(
     'w-full left-0 right-0 top-0 bg-transparent py-8 z-444 sticky z-[999]',
-    [variants == 'white' && !showMenu && 'bg-white']
+    [!showMenu && 'bg-white']
   );
 
   return (
@@ -51,12 +51,7 @@ export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
             </Link>
           </div>
           <div className="hidden lg:block">
-            <MenuItems
-              menuLinks={menuLinks}
-              cta={cta}
-              variants={variants}
-              clickHandler={() => setShowMenu(false)}
-            />
+            <MenuItems menuLinks={menuLinks} cta={cta} />
           </div>
           <HamBurgerButton
             showMenu={showMenu}
@@ -77,7 +72,6 @@ export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
                 <MenuItems
                   menuLinks={menuLinks}
                   cta={cta}
-                  variants="transparent"
                   clickHandler={() => setShowMenu(false)}
                 />
               </ScrollArea>
