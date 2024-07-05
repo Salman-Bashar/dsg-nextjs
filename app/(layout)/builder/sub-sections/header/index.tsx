@@ -60,7 +60,6 @@ export function Header({ menuLinks, cta, variants = 'white' }: IHeader) {
           </div>
           <HamBurgerButton
             showMenu={showMenu}
-            variants={variants}
             clickHandler={() => setShowMenu((prev) => !prev)}
           />
         </div>
