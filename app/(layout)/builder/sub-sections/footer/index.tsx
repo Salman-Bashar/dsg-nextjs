@@ -18,9 +18,6 @@ export function Footer({
     <footer className="section-padding-primary border-t-[1px] border-t-gray-lighter">
       <div className="container">
         <div className="text-primary-dark">
-          <Typography size="h2">{'Quick Access'}</Typography>
-          <hr className="mb-7 mt-4 bg-gray-dark md:my-[30px]" />
-
           {mainLinks && mainLinks.length > 0 && (
             <ul className="grid grid-cols-1 justify-between gap-y-[1.375rem] md:grid-cols-3">
               {mainLinks.map((link, index) => (
