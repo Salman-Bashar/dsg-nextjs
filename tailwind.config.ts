@@ -17,7 +17,6 @@ const config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './buildable-sections/**/**/*.{js,ts,jsx,tsx,mdx}',
     './buildable-heroes/**/**/*.{js,ts,jsx,tsx,mdx}',
-    './examples/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   prefix: '',
   theme: {

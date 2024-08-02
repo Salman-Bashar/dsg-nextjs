@@ -17,7 +17,6 @@ const config: StorybookConfig = {
     '../app/**/*.stories.@(js|jsx|mjs|ts|tsx)',
     '../buildable-heroes/**/*.stories.@(js|jsx|mjs|ts|tsx)',
     '../buildable-sections/**/*.stories.@(js|jsx|mjs|ts|tsx)',
-    '../examples/**/*.stories.@(js|jsx|mjs|ts|tsx)',
   ],
   staticDirs: ['../public'],
   addons: [
