@@ -13,7 +13,6 @@ import {
   SOLUTION_ITEM_IMAGE_DIMENSION,
 } from '../sub-components/solution/interface';
 import { IImage } from '@/lib/types';
-import Image from 'next/image';
 
 export function SolutionsListSectionBuilder({
   textContent,
@@ -48,22 +47,6 @@ export function SolutionsListSectionBuilder({
 
               const extractedCtaLink = extractSanityLink(ctaLink);
 
-              const posterImage = generatedPosterImage ? (
-                <div>
-                  <Image
-                    src={generatedPosterImage.src}
-                    alt={
-                      generatedPosterImage.alt ||
-                      'Solution Video Fallback Image'
-                    }
-                    blurDataURL={generatedPosterImage.lqip}
-                    height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
-                    width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
-                    className="aspect-video"
-                  />
-                </div>
-              ) : undefined;
-
               return {
                 mediaType,
                 image:
@@ -74,7 +57,12 @@ export function SolutionsListSectionBuilder({
                     : undefined,
                 video:
                   mediaType == 'video' && video && video.url
-                    ? { url: video.url, posterImage: posterImage }
+                    ? {
+                        videoUrl: video.url,
+                        posterImageUrl: generatedPosterImage
+                          ? generatedPosterImage.src
+                          : undefined,
+                      }
                     : undefined,
                 textContent,
                 ctaLink: extractedCtaLink && {

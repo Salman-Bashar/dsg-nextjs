@@ -3,11 +3,10 @@ import { ICustomButton } from '@/components/button/interface';
 import { ISecondaryCard } from '@/components/cards/secondary/interface';
 import { IImage } from '@/lib/types';
 import { SolutionMediaType } from '../../builder/interface';
-import { ReactElement } from 'react';
 
 type Video = {
-  url: string;
-  posterImage?: ReactElement;
+  videoUrl: string;
+  posterImageUrl?: string;
 };
 
 export interface ISolutionItem {
