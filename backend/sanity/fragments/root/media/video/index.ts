@@ -1,4 +1,5 @@
 import { groq } from 'next-sanity';
+import { SANITY_IMAGE_QUERY_FRAGMENT } from '../image';
 
 export const SANITY_VIDEO_QUERY_FRAGMENT = groq`
 	type,
@@ -7,5 +8,8 @@ export const SANITY_VIDEO_QUERY_FRAGMENT = groq`
 	},
 	type == "embed" => {
 		"url": embed
+	},
+	posterImage {
+		${SANITY_IMAGE_QUERY_FRAGMENT}
 	}
 `;

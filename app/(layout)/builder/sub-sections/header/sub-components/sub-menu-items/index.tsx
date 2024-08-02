@@ -11,7 +11,7 @@ export const SubMenuItems = ({
     <ul
       className={cn(
         // Layout
-        'z-99 left-0 top-full w-auto min-w-[16rem] list-disc flex-col items-start justify-start gap-8 rounded-b-2xl rounded-tr-2xl px-5 pt-8 lg:absolute lg:list-none lg:gap-2 lg:p-4',
+        'z-99 left-0 top-full w-auto min-w-[16rem] list-disc flex-col items-start justify-start gap-8 rounded-b-2xl rounded-tr-2xl px-5 pt-8 lg:absolute lg:list-none lg:gap-4 lg:p-4',
         // Color
         ' bg-transparent text-white lg:bg-gradient-3',
         // Animation
@@ -21,7 +21,12 @@ export const SubMenuItems = ({
       {items?.map((subLink, j) => (
         <li key={j}>
           <Link {...subLink} onClick={clickHandler}>
-            <Typography size="p1">{subLink.label}</Typography>
+            <Typography
+              size="p1"
+              className="transition-all duration-300 ease-in-out will-change-transform hover:translate-x-2"
+            >
+              {subLink.label}
+            </Typography>
           </Link>
         </li>
       ))}

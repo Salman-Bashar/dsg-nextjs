@@ -12,7 +12,7 @@ import { Typography } from '@/components/typography';
 export const TertiaryCard = ({ link, title, description }: ITertiaryCard) => {
   return (
     <Link {...link} aria-label={link.ariaLabel || title} target="_blank">
-      <article className="group h-full overflow-hidden rounded-20 border border-gray-lighter bg-white transition-colors duration-300 ease-in-out hover:border-primary-light">
+      <article className="group h-full overflow-hidden rounded-20 border border-gray-lighter bg-white transition-all duration-300 ease-in-out will-change-transform hover:translate-y-[-0.5rem] hover:border-primary-light">
         <div className={'flex h-full flex-col px-[1.25rem] py-[2.5rem]'}>
           <Typography
             size="s1"

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import styles from './menu-items.module.css';
 import { CustomButton } from '@/components/button';
@@ -19,6 +20,7 @@ export interface IMenuItems extends IHeader {
 
 export function MenuItems({ menuLinks, cta, clickHandler }: IMenuItems) {
   const [activeId, setActiveId] = useState('');
+  const currentPath = usePathname();
   return (
     <div className="flex w-full flex-col items-start gap-10 lg:relative lg:w-auto lg:flex-row lg:items-center lg:gap-7 xl:gap-9">
       {menuLinks && !!menuLinks.length && (
@@ -101,7 +103,7 @@ export function MenuItems({ menuLinks, cta, clickHandler }: IMenuItems) {
                   <Link
                     {...link}
                     target="_blank"
-                    className="block transition-all animate-in lg:px-3 lg:pb-6 lg:pt-4"
+                    className={`block transition-all animate-in hover:text-primary-light lg:px-3 lg:pb-6 lg:pt-4 ${link.href == currentPath ? 'text-primary-light' : ''}`}
                   >
                     <Typography size="p1" className="lg:font-medium">
                       {link.label}
