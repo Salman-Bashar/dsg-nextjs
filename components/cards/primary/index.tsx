@@ -18,7 +18,7 @@ export const PrimaryCard = ({
 }: IPrimaryCard) => {
   return (
     <Link {...link} aria-label={link.ariaLabel || title} target="_blank">
-      <article className="group h-full w-fit overflow-hidden rounded-20 border border-gray-light transition-all duration-300 ease-in-out hover:border-primary-light ">
+      <article className="group h-full w-fit overflow-hidden rounded-20 border border-gray-lighter transition-all duration-300 ease-in-out will-change-transform hover:translate-y-[-0.5rem] hover:border-primary-light ">
         <Image
           src={image.src}
           alt={image.alt ? image.alt : title}
