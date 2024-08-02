@@ -3,7 +3,7 @@ import { ISolutionItem, SOLUTION_ITEM_IMAGE_DIMENSION } from './interface';
 import { CustomButton } from '@/components/button';
 import { PortableTextComponent } from '@/components/portable-text';
 import { SecondaryCard } from '@/components/cards/secondary';
-import { VideoPlayer } from '@/components/video-player';
+import { CustomVideoPlayer } from '@/components/custom-video-player';
 
 export const SolutionItem = ({
   mediaType,
@@ -28,12 +28,12 @@ export const SolutionItem = ({
         )}
 
         {mediaType == 'video' && video && (
-          <VideoPlayer
-            url={video.url}
-            height={'auto'}
-            width={'100%'}
-            fallBackImage={video.posterImage}
+          <CustomVideoPlayer
+            videoUrl={video.videoUrl}
+            posterImageUrl={video.posterImageUrl}
             autoPlay
+            height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
+            width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
           />
         )}
 
