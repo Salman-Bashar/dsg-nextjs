@@ -16,7 +16,7 @@ export const CustomCardListSection = ({
 }: ICustomCardListSection) => {
   return (
     <section className={'section-padding-secondary'}>
-      <div className={'container'}>
+      <div className={'container flex flex-col items-center gap-y-[1.875rem]'}>
         {textContent && (
           <div className="text-center">
             <PortableTextComponent content={textContent} />
@@ -24,10 +24,10 @@ export const CustomCardListSection = ({
         )}
 
         {type == 'info' && infoItems && infoItems.length > 0 && (
-          <div className="flex flex-row flex-wrap items-center justify-center gap-[1.25rem] pt-5 md:gap-[1.875rem] lg:pt-[1.875rem]">
+          <div className="flex flex-row flex-wrap items-center justify-center gap-[20px] md:gap-[30px]">
             {infoItems.map((item, index) => {
               return (
-                <div key={index} className="max-w-[22.25rem]">
+                <div key={index} className="max-w-[356px]">
                   <SecondaryCard {...item} />
                 </div>
               );
@@ -36,10 +36,10 @@ export const CustomCardListSection = ({
         )}
 
         {type == 'link' && linkItems && linkItems.length > 0 && (
-          <div className="flex flex-row flex-wrap items-center justify-center gap-[1.25rem] pt-5 md:gap-[1.875rem] lg:pt-[1.875rem]">
+          <div className="flex flex-row flex-wrap items-center justify-center gap-[20px] md:gap-[30px]">
             {linkItems.map((item, index) => {
               return (
-                <div key={index} className="max-w-[22.25rem]">
+                <div key={index} className="max-w-[356px]">
                   <PrimaryCard {...item} />
                 </div>
               );
