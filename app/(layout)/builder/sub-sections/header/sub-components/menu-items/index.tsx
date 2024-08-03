@@ -103,7 +103,7 @@ export function MenuItems({ menuLinks, cta, clickHandler }: IMenuItems) {
                   <Link
                     {...link}
                     target="_blank"
-                    className={`block transition-all animate-in hover:text-primary-light lg:px-3 lg:pb-6 lg:pt-4 ${link.href == currentPath ? 'text-primary-light' : ''}`}
+                    className={`block transition-all animate-in hover:text-primary-light lg:px-3 lg:pb-6 lg:pt-4 ${link.href == currentPath ? 'md:text-primary-light' : ''}`}
                   >
                     <Typography size="p1" className="lg:font-medium">
                       {link.label}

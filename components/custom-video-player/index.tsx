@@ -10,10 +10,9 @@ export function CustomVideoPlayer({
   return (
     <div
       style={{
-        height: height,
-        width: width,
         backgroundImage: `url("${videoUrl}")`,
       }}
+      className="width-full aspect-video"
     >
       <video
         poster={posterImageUrl}
@@ -22,6 +21,8 @@ export function CustomVideoPlayer({
         muted={autoPlay}
         playsInline
         className="pointer-events-none h-full w-full object-cover"
+        height={height}
+        width={width}
       >
         <source src={videoUrl} type="video/mp4" />
       </video>
