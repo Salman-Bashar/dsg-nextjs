@@ -1,6 +1,7 @@
 import { IRichTextSection } from './interface';
 import { PortableTextComponent } from '@/components/portable-text';
 import { Typography } from '@/components/typography';
+import { renderItalicTitle } from '@/lib/render-italic-title';
 
 /**
  * `RichTextSection` is a functional component that represents a rich text section.
@@ -13,7 +14,7 @@ export const RichTextSection = ({ title, content }: IRichTextSection) => {
       >
         {title && (
           <Typography size="h2" className="text-start lg:text-center">
-            {title}
+            {renderItalicTitle(title)}
           </Typography>
         )}
         <PortableTextComponent content={content} />
