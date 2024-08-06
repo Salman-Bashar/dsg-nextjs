@@ -1,11 +1,11 @@
 import { SchemaMarkupScript } from '@/components/schema-markup-script';
 import { HeroBuilder } from '@/buildable-heroes';
 import { SectionBuilder } from '@/buildable-sections';
-import { ISanityPotpouttinPageQueryResponse } from './interface';
+import { ISanityPotpourriPageQueryResponse } from './interface';
 import { ArticlesListSectionBuilder } from '@/buildable-sections/articles-list/builder';
 
 interface Props {
-  data: ISanityPotpouttinPageQueryResponse;
+  data: ISanityPotpourriPageQueryResponse;
 }
 
 export default function PotpourriPageBuilder({ data }: Props) {
