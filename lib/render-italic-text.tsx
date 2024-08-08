@@ -1,5 +1,5 @@
-export const renderItalicTitle = (title: string) => {
-  const parts = title.split(/(scape|Digital Fluidity)/i); // Split the title by "scape" or "Digital Fluidity" (case-insensitive)
+export const renderItalicText = (text: string) => {
+  const parts = text.split(/(scape|Digital Fluidity)/i); // Split the title by "scape" or "Digital Fluidity" (case-insensitive)
   return (
     <>
       {parts.map((part, index) =>

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { IPrimaryCard, PRIMARY_CARD_IMAGE_DIMENSIONS } from './interface';
 import { Typography } from '../../typography';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 /**
  * Primary Card component.
@@ -32,14 +33,14 @@ export const PrimaryCard = ({
             size="s1"
             className="line-clamp-2 min-h-[2.375rem] text-black transition-colors duration-300 ease-in-out group-hover:text-primary-light lg:min-h-[2.875rem]"
           >
-            {title}
+            {renderItalicText(title)}
           </Typography>
 
           <Typography
             size="p1"
             className="mt-[0.625rem] line-clamp-3 text-gray-dark"
           >
-            {description}
+            {renderItalicText(description)}
           </Typography>
         </div>
       </article>
