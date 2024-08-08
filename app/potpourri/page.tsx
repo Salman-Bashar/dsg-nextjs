@@ -10,12 +10,12 @@ import PotpourriPageBuilder from './builder';
 import { Metadata } from 'next';
 import { ISanitySeoData } from '@/backend/sanity/fragments/root/seo/interface';
 import { extractMetadata } from '@/lib/extract-metadata';
-import { ISanityPotpouttinPageQueryResponse } from './builder/interface';
+import { ISanityPotpourriPageQueryResponse } from './builder/interface';
 
 const REVALIDATION_TIME = 3600;
 
 export default async function Page() {
-  const sanityData = await sanityFetch<ISanityPotpouttinPageQueryResponse>({
+  const sanityData = await sanityFetch<ISanityPotpourriPageQueryResponse>({
     query: SANITY_POTPOURRI_PAGE_QUERY,
     revalidate: REVALIDATION_TIME,
   });
