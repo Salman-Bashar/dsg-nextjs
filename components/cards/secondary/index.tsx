@@ -1,6 +1,7 @@
 import { ISecondaryCard, SECONDARY_CARD_IMAGE_DIMENSIONS } from './interface';
 import Image from 'next/image';
 import { Typography } from '@/components/typography';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 /**
  * Secondary Card component.
@@ -34,14 +35,16 @@ export const SecondaryCard = ({
           size="s1"
           className="min-h-[2.375rem] items-center break-words pt-[1.25rem] text-center md:min-h-[4rem]"
         >
-          {title}
+          {renderItalicText(title)}
         </Typography>
-        <Typography
-          size="p1"
-          className="line-clamp-3 min-h-[3rem] self-start pt-3 text-center md:min-h-[3.625rem]"
-        >
-          {description}
-        </Typography>
+        {description && (
+          <Typography
+            size="p1"
+            className="line-clamp-3 min-h-[3rem] self-start pt-3 text-center md:min-h-[3.625rem]"
+          >
+            {renderItalicText(description)}
+          </Typography>
+        )}
       </div>
     </article>
   );

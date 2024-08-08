@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ITertiaryCard } from './interface';
 import { Typography } from '@/components/typography';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 /**
  * Secondary Card component.
@@ -18,11 +19,13 @@ export const TertiaryCard = ({ link, title, description }: ITertiaryCard) => {
             size="s1"
             className="line-clamp-3 min-h-[3.625rem] transition-colors duration-300 ease-in-out group-hover:text-primary-light md:min-h-[4.3125rem]"
           >
-            {title}
+            {renderItalicText(title)}
           </Typography>
-          <Typography size="p1" className="line-clamp-1 pt-[0.625rem]">
-            {description}
-          </Typography>
+          {description && (
+            <Typography size="p1" className="line-clamp-1 pt-[0.625rem]">
+              {renderItalicText(description)}
+            </Typography>
+          )}
         </div>
       </article>
     </Link>

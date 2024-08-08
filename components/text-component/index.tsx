@@ -4,7 +4,7 @@ import { Typography } from '../typography';
 import React from 'react';
 import { cn } from '@/lib/shadcn/utils';
 import { textComponentVariants } from './variants-style';
-import { renderItalicTitle } from '@/lib/render-italic-title';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 /**
  * This component renders a text section with `overline`, `title`,
@@ -39,18 +39,18 @@ export function TextComponent({
     <div className={wrapperClasses}>
       {overline && (
         <Typography size="o1" className="mb-2 text-primary-light">
-          {renderItalicTitle(overline)}
+          {renderItalicText(overline)}
         </Typography>
       )}
       <Typography size={titleSize} tagName={titleTagName}>
-        {renderItalicTitle(title)}
+        {renderItalicText(title)}
       </Typography>
       {description && (
         <Typography
           size={descriptionSize ? descriptionSize : 'p1'}
           className="mt-4"
         >
-          {renderItalicTitle(description)}
+          {renderItalicText(description)}
         </Typography>
       )}
 
