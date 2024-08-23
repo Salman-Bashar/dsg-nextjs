@@ -3,6 +3,7 @@ import { ISanityPotpourriArticlePageQueryResponse } from '../../interface';
 import { IconStore } from '@/components/icon-store';
 import { Typography } from '@/components/typography';
 import { CustomLink } from '@/components/custom-link';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 export function FileDownloadPart({
   downloadableFile,
@@ -23,7 +24,7 @@ export function FileDownloadPart({
             <IconStore iconName="pdf" />
             <div className="flex flex-col gap-1">
               <Typography size="p1" className="text-gray-dark">
-                {downloadableFile.label}
+                {renderItalicText(downloadableFile.label)}
               </Typography>
               <Typography size="s1" className="text-primary-light">
                 <CustomLink
