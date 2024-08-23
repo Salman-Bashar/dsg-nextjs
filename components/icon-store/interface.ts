@@ -12,6 +12,7 @@ const iconSocial = [
   'youtube',
 ] as const;
 const iconForm = ['email', 'location-point', 'travel-bag'] as const;
+const iconInput = ['search'] as const;
 
 const iconFile = ['pdf'] as const;
 
@@ -25,6 +26,7 @@ export const icons = [
   ...iconSocial,
   ...iconForm,
   ...iconFile,
+  ...iconInput,
 ];
 
 export type IconName = (typeof icons)[number];

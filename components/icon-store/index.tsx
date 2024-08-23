@@ -18,6 +18,7 @@ import { Email } from './sub-components/email';
 import { LocationPoint } from './sub-components/location-point';
 import { TravelBag } from './sub-components/travel-bag';
 import { PDF } from './sub-components/pdf';
+import { Search } from './sub-components/search';
 
 interface IIcon {
   iconName: IIconStore['iconName'];
@@ -83,6 +84,9 @@ function Icon({ iconName }: IIcon): JSX.Element {
     }
     case 'pdf': {
       return <PDF />;
+    }
+    case 'search': {
+      return <Search />;
     }
 
     default:
