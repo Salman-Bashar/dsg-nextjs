@@ -3,10 +3,7 @@ import { SolutionsListSection } from '..';
 import { ISolutionsListSection } from '../interface';
 import { ISanitySolutionsListSection } from './interface';
 import { generateImageUrl } from '@/backend/sanity/image-builder';
-import {
-  ISecondaryCard,
-  SECONDARY_CARD_IMAGE_DIMENSIONS,
-} from '@/components/cards/secondary/interface';
+import { ISecondaryCard } from '@/components/cards/secondary/interface';
 import { fallbackImage } from '@/lib/fallback-image';
 import {
   ISolutionItem,
@@ -31,8 +28,6 @@ export function SolutionsListSectionBuilder({
                 generatedImage = generateImageUrl({
                   source: image,
                   useCdn: false,
-                  height: SOLUTION_ITEM_IMAGE_DIMENSION.height,
-                  width: SOLUTION_ITEM_IMAGE_DIMENSION.width,
                 });
               }
 
@@ -78,8 +73,6 @@ export function SolutionsListSectionBuilder({
                         const generatedImage = generateImageUrl({
                           source: customItem.image,
                           useCdn: false,
-                          height: SECONDARY_CARD_IMAGE_DIMENSIONS.height,
-                          width: SECONDARY_CARD_IMAGE_DIMENSIONS.width,
                         });
                         return {
                           image: generatedImage

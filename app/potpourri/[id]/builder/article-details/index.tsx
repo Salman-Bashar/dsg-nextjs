@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { FileDownloadPart } from './file-download';
 import { PortableTextComponent } from '@/components/portable-text';
 import { FormPart } from './form';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 const ARTICLE_DETAILS_SECTION_IMAGE_DIMENSIONS = {
   width: 1440,
@@ -37,7 +38,7 @@ export function ArticleDetailsSectionBuilder({
     <section className="section-padding-primary">
       <div className="container flex flex-col gap-5 md:gap-[1.875rem]">
         <Typography size="h1" className="text-center text-primary-dark">
-          {title}
+          {renderItalicText(title)}
         </Typography>
 
         <Image
