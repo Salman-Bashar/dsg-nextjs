@@ -23,4 +23,6 @@ export interface IArticlesListSection {
   insideTheMindArticles?: IPrimaryCard[];
   /** The optional CTA to display */
   ctaLink?: ICustomButton;
+  /** Control search bar render */
+  displaySearchBar?: boolean;
 }

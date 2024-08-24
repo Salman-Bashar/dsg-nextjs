@@ -22,6 +22,7 @@ export default function PotpourriPageBuilder({ data }: Props) {
           type="potpourri"
           potpourriArticles={articles}
           _type={'articlesListSection'}
+          displaySearchBar={true}
         />
       )}
       <SectionBuilder sections={sections} />
