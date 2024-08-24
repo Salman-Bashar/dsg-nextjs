@@ -12,6 +12,10 @@ import { getRelativeURL } from '@/lib/routes';
 import { fallbackImage } from '@/lib/fallback-image';
 import { ITertiaryCard } from '@/components/cards/tertiary/interface';
 
+interface Props extends ISanityArticlesListSection {
+  displaySearchBar?: boolean;
+}
+
 export function ArticlesListSectionBuilder({
   textContent,
   ctaLink,
@@ -19,7 +23,8 @@ export function ArticlesListSectionBuilder({
   potpourriArticles,
   featuredArticles,
   insideTheMindArticles,
-}: ISanityArticlesListSection) {
+  displaySearchBar,
+}: Props) {
   const extractedCtaLink = extractSanityLink(ctaLink);
   const sectionProps: IArticlesListSection = {
     textContent,
@@ -101,6 +106,7 @@ export function ArticlesListSectionBuilder({
             } satisfies IPrimaryCard;
           })
         : [],
+    displaySearchBar,
   };
 
   return <ArticlesListSection {...sectionProps} />;

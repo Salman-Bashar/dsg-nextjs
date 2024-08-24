@@ -11,7 +11,8 @@ import { ChangeEvent, useState } from 'react';
 
 export const PotpourriArticles = ({
   potpourriArticles: initialArticles,
-}: Pick<IArticlesListSection, 'potpourriArticles'>) => {
+  displaySearchBar,
+}: Pick<IArticlesListSection, 'potpourriArticles' | 'displaySearchBar'>) => {
   const [potpourriArticles, setPotpourriArticles] = useState(initialArticles);
   const [searchText, setSearchText] = useState('');
 
@@ -28,15 +29,17 @@ export const PotpourriArticles = ({
   };
   return (
     <div className="flex flex-col gap-[1.875rem]">
-      <div className="w-full md:w-[20rem] lg:ml-auto">
-        <InputControl
-          name="search"
-          type="search"
-          value={searchText || ''}
-          onInputChange={(e) => handleSearch(e)}
-          placeholder="Search"
-        />
-      </div>
+      {displaySearchBar && (
+        <div className="w-full md:w-[20rem] lg:ml-auto">
+          <InputControl
+            name="search"
+            type="search"
+            value={searchText || ''}
+            onInputChange={(e) => handleSearch(e)}
+            placeholder="Search"
+          />
+        </div>
+      )}
 
       {potpourriArticles && potpourriArticles.length > 0 && (
         <div className="flex flex-row flex-wrap items-center justify-center gap-4">

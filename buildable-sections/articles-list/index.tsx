@@ -16,6 +16,7 @@ export const ArticlesListSection = ({
   featuredArticles,
   insideTheMindArticles,
   ctaLink,
+  displaySearchBar,
 }: IArticlesListSection) => {
   return (
     <section className={'section-padding-secondary'}>
@@ -32,7 +33,10 @@ export const ArticlesListSection = ({
           )}
 
           {type == 'potpourri' && (
-            <PotpourriArticles potpourriArticles={potpourriArticles} />
+            <PotpourriArticles
+              potpourriArticles={potpourriArticles}
+              displaySearchBar={displaySearchBar}
+            />
           )}
 
           {type == 'featured' &&
