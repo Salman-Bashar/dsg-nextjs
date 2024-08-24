@@ -3,8 +3,11 @@ import { ISolutionItem, SOLUTION_ITEM_IMAGE_DIMENSION } from './interface';
 import { CustomButton } from '@/components/button';
 import { PortableTextComponent } from '@/components/portable-text';
 import { SecondaryCard } from '@/components/cards/secondary';
+import { CustomVideoPlayer } from '@/components/custom-video-player';
 
 export const SolutionItem = ({
+  mediaType,
+  video,
   image,
   cardItems,
   ctaLink,
@@ -13,14 +16,26 @@ export const SolutionItem = ({
   return (
     <article className="flex flex-col justify-center gap-[1.25rem]">
       <div className="flex flex-col items-center justify-center gap-[1.875rem]">
-        <Image
-          src={image.src}
-          alt={image.alt || 'Solution Image'}
-          blurDataURL={image.lqip}
-          height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
-          width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
-          className="object-contain"
-        />
+        {mediaType == 'image' && image && (
+          <Image
+            src={image.src}
+            alt={image.alt || 'Solution Image'}
+            blurDataURL={image.lqip}
+            height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
+            width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
+            className="object-contain"
+          />
+        )}
+
+        {mediaType == 'video' && video && (
+          <CustomVideoPlayer
+            videoUrl={video.videoUrl}
+            posterImageUrl={video.posterImageUrl}
+            autoPlay
+            height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
+            width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
+          />
+        )}
 
         {ctaLink && (
           <CustomButton {...ctaLink} className="max-w-fit self-center">

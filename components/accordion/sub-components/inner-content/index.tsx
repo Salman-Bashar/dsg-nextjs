@@ -7,6 +7,7 @@ import { ICustomAccordion } from '../../interface';
 import { cn } from '@/lib/shadcn/utils';
 import { Typography } from '@/components/typography';
 import { IconStore } from '@/components/icon-store';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 interface IProps extends Pick<ICustomAccordion, 'accordionItems'> {}
 
@@ -34,7 +35,7 @@ export const CustomAccordionInnerContent = ({ accordionItems }: IProps) => {
                 'flex w-full items-center justify-between gap-4 text-left lg:gap-5'
               )}
             >
-              {accordionItem.title}
+              {renderItalicText(accordionItem.title)}
               <IconStore
                 iconName="chevron-down"
                 className="accordion-icon flex flex-none items-center justify-center self-baseline text-md/[1] text-[inherit] transition-transform duration-300"
@@ -48,7 +49,7 @@ export const CustomAccordionInnerContent = ({ accordionItems }: IProps) => {
                 'pt-0 text-sm text-gray-dark'
               )}
             >
-              {accordionItem.content}
+              {renderItalicText(accordionItem.content)}
             </div>
           </AccordionContent>
         </AccordionItem>

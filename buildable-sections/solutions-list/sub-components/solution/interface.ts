@@ -2,9 +2,17 @@ import { ISanityPortableText } from '@/backend/sanity/fragments/root/portable-te
 import { ICustomButton } from '@/components/button/interface';
 import { ISecondaryCard } from '@/components/cards/secondary/interface';
 import { IImage } from '@/lib/types';
+import { SolutionMediaType } from '../../builder/interface';
+
+type Video = {
+  videoUrl: string;
+  posterImageUrl?: string;
+};
 
 export interface ISolutionItem {
-  image: IImage;
+  mediaType: SolutionMediaType;
+  image?: IImage;
+  video?: Video;
   ctaLink?: ICustomButton;
   textContent?: ISanityPortableText;
   cardItems?: ISecondaryCard[];

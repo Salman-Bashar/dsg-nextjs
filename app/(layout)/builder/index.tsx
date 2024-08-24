@@ -7,7 +7,7 @@ import {
   extractSanityLinks,
 } from '@/lib/extract-sanity-link';
 import { IFooter, ISocialLink } from './sub-sections/footer/interface';
-import { IHeader } from './sub-sections/header/interface';
+import { IHeader, ISubMenu } from './sub-sections/header/interface';
 
 export interface ILayoutBuilderProps {
   data: ISanityLayoutData;
@@ -16,7 +16,29 @@ export interface ILayoutBuilderProps {
 
 export default function LayoutBuilder({ data, children }: ILayoutBuilderProps) {
   const headerData: IHeader = {
-    menuLinks: extractSanityLinks(data.header.menuLinks),
+    menuLinks:
+      data.header.menuLinks && data.header.menuLinks.length > 0
+        ? data.header.menuLinks.map((link) => {
+            if ('title' in link) {
+              const megaMenuLinks = extractSanityLinks(link.links);
+
+              return {
+                title: link.title,
+                items: megaMenuLinks,
+              } satisfies ISubMenu;
+            } else {
+              const generatedLink = extractSanityLink(link);
+              if (generatedLink) {
+                return generatedLink;
+              } else {
+                return {
+                  disabled: true,
+                  href: '/',
+                };
+              }
+            }
+          })
+        : [],
     cta: extractSanityLink(data.header.ctaButton),
   };
 

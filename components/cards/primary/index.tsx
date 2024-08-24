@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { IPrimaryCard, PRIMARY_CARD_IMAGE_DIMENSIONS } from './interface';
 import { Typography } from '../../typography';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 /**
  * Primary Card component.
@@ -18,7 +19,7 @@ export const PrimaryCard = ({
 }: IPrimaryCard) => {
   return (
     <Link {...link} aria-label={link.ariaLabel || title} target="_blank">
-      <article className="group h-full w-fit overflow-hidden rounded-20 border border-gray-light transition-all duration-300 ease-in-out hover:border-primary-light ">
+      <article className="group h-full w-fit overflow-hidden rounded-20 border border-gray-lighter transition-all duration-300 ease-in-out will-change-transform hover:translate-y-[-0.5rem] hover:border-primary-light ">
         <Image
           src={image.src}
           alt={image.alt ? image.alt : title}
@@ -32,14 +33,14 @@ export const PrimaryCard = ({
             size="s1"
             className="line-clamp-2 min-h-[2.375rem] text-black transition-colors duration-300 ease-in-out group-hover:text-primary-light lg:min-h-[2.875rem]"
           >
-            {title}
+            {renderItalicText(title)}
           </Typography>
 
           <Typography
             size="p1"
             className="mt-[0.625rem] line-clamp-3 text-gray-dark"
           >
-            {description}
+            {renderItalicText(description)}
           </Typography>
         </div>
       </article>

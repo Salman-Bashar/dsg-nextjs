@@ -3,6 +3,7 @@ import { ISecondarySliderCard } from './interface';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Typography } from '@/components/typography';
+import { renderItalicText } from '@/lib/render-italic-text';
 
 export const SecondarySliderCard = ({
   activeIndex,
@@ -47,7 +48,7 @@ export const SecondarySliderCard = ({
           )}
         >
           <Typography size={'h3'} tagName={'h3'} className="text-white">
-            {cardContent.title}
+            {renderItalicText(cardContent.title)}
           </Typography>
         </div>
       </article>

@@ -7,7 +7,7 @@ const screens: ScreensConfig = {
   md: '767px',
   lg: '1023px',
   xl: '1279px',
-  '2xl': '1399',
+  '2xl': '1399px',
 };
 
 const config = {
@@ -17,7 +17,6 @@ const config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './buildable-sections/**/**/*.{js,ts,jsx,tsx,mdx}',
     './buildable-heroes/**/**/*.{js,ts,jsx,tsx,mdx}',
-    './examples/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   prefix: '',
   theme: {
@@ -26,6 +25,7 @@ const config = {
     },
     fontWeight: {
       normal: '400',
+      medium: '500',
       bold: '700',
     },
     container: {
@@ -117,6 +117,8 @@ const config = {
       },
       backgroundImage: {
         'gradient-1': `linear-gradient(259.57deg, #3C7E94 -21.18%, #42B1D5 103.87%)`,
+        'gradient-3': `linear-gradient(180deg, #42B1D5 0%, #3C7E94 100%);
+`,
       },
       borderRadius: {
         8: '0.5rem',
