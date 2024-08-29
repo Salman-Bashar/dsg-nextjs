@@ -24,7 +24,7 @@ export const CustomCardListSection = ({
         )}
 
         {type == 'info' && infoItems && infoItems.length > 0 && (
-          <div className="flex flex-row flex-wrap items-center justify-center gap-[20px] md:gap-[30px]">
+          <div className="flex flex-row flex-wrap justify-center gap-[20px] md:gap-[30px]">
             {infoItems.map((item, index) => {
               return (
                 <div key={index} className="max-w-[356px]">

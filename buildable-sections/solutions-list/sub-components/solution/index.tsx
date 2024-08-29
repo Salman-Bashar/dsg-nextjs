@@ -51,7 +51,7 @@ export const SolutionItem = ({
       </div>
 
       {cardItems && cardItems.length > 0 && (
-        <div className="lex flex-row flex-wrap justify-center gap-[1.875rem] pt-5 lg:pt-[1.875rem]">
+        <div className="flex flex-row flex-wrap justify-center gap-[1.875rem] pt-5 lg:pt-[1.875rem]">
           {cardItems.map((cardItem, index) => {
             return (
               <div key={index} className="max-w-[22.25rem]">

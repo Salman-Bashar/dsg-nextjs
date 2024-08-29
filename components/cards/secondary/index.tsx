@@ -40,7 +40,7 @@ export const SecondaryCard = ({
         {description && (
           <Typography
             size="p1"
-            className="line-clamp-3 min-h-[3rem] self-start pt-3 text-center md:min-h-[3.625rem]"
+            className="min-h-[3rem] self-start pt-3 text-center md:min-h-[3.625rem]"
           >
             {renderItalicText(description)}
           </Typography>
