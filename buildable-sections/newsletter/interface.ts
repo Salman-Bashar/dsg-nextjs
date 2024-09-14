@@ -6,7 +6,3 @@ export interface INewsletterSection {
   /** The optional link label of the section */
   ctaLabel?: string;
 }
-
-export type NewsletterFormState = {
-  emailAddress: string;
-};

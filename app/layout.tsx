@@ -13,6 +13,11 @@ import { GOOGLE_ANALYTICS_SCRIPT } from '@/scripts/google-analytics-script';
 const PreviewProvider = dynamic(() => import('@/components/preview-provider'));
 
 export default async function RootLayout({ children }: PropsWithChildren) {
+  const reCaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+  if (!reCaptchaSiteKey) {
+    console.error('reCaptcha site key is missing');
+  }
   return (
     <html lang="en">
       <head>
@@ -40,6 +45,13 @@ export default async function RootLayout({ children }: PropsWithChildren) {
         dangerouslySetInnerHTML={{
           __html: GOOGLE_ANALYTICS_SCRIPT,
         }}
+      />
+
+      {/* reCaptcha */}
+      <Script
+        id="google-reCaptcha"
+        src={`https://www.google.com/recaptcha/api.js?render=${reCaptchaSiteKey}`}
+        strategy="afterInteractive"
       />
     </html>
   );

@@ -1,8 +1,8 @@
 'use client';
 
-import { ChangeEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { useFormStatus, useFormState } from 'react-dom';
-import { IFormState, IFormStatusState } from './interface';
+import { FormState, IFormStatusState } from './interface';
 import { InputControl } from '@/components/inputs/input-control';
 import { Typography } from '@/components/typography';
 import { CustomButton } from '@/components/button';
@@ -10,7 +10,7 @@ import { cn } from '@/lib/shadcn/utils';
 import { TextareaControl } from '@/components/inputs/textarea-control';
 import { handleSubmit } from './actions';
 
-const initialFormValue: IFormState = {
+const initialFormValue: FormState = {
   fname: '',
   lname: '',
   email: '',
@@ -27,7 +27,7 @@ export const ContactForm = () => {
     handleSubmit,
     initialFormStatusState
   );
-  const [formState, setFormState] = useState<IFormState>(initialFormValue);
+  const [formState, setFormState] = useState<FormState>(initialFormValue);
 
   const [formSubmitState, setFormSubmitState] =
     useState<IFormStatusState | null>(state);
@@ -42,6 +42,7 @@ export const ContactForm = () => {
    */
   useEffect(() => {
     setFormSubmitState(state);
+    handleReset();
   }, [state]);
 
   const { pending } = useFormStatus();
@@ -49,18 +50,29 @@ export const ContactForm = () => {
   const handleFormElementChange = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    const element = event.target;
+    const { name, value } = event.target;
 
     setFormState((prevValue) => {
       return {
         ...prevValue,
-        [element.name]: element.value,
+        [name]: value,
       };
     });
   };
 
+  const handleReset = () => {
+    setFormState(initialFormValue);
+  };
+
   return (
-    <form className="grid gap-[1.25rem] md:gap-[2.0625rem]" action={formAction}>
+    <form
+      className="grid gap-[1.25rem] md:gap-[2.0625rem]"
+      action={formAction}
+      onReset={(e: FormEvent) => {
+        e.preventDefault();
+        handleReset();
+      }}
+    >
       {/* First Name  */}
       <div className="grid grid-cols-2 gap-4 md:gap-5">
         <InputControl
@@ -121,7 +133,7 @@ export const ContactForm = () => {
       <CustomButton
         colorScheme="primary"
         loading={false}
-        disabled={false}
+        disabled={pending}
         type="submit"
       >
         Submit
