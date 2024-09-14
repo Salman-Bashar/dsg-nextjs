@@ -18,11 +18,11 @@ export function CustomVideoPlayer({
         poster={posterImageUrl}
         autoPlay={autoPlay}
         loop={autoPlay}
-        muted={autoPlay}
-        playsInline
-        className="pointer-events-none h-full w-full object-cover"
+        muted={true}
+        className="pointer-events-none h-full w-full object-contain"
         height={height}
         width={width}
+        controls={false}
       >
         <source src={videoUrl} type="video/mp4" />
       </video>
