@@ -1,6 +1,6 @@
 import { INewsletterSection } from './interface';
 import { PortableTextComponent } from '@/components/portable-text';
-import { NewsletterForm } from './sub-components/newsletter-form';
+import { NewsletterForm } from '@/components/forms/newsletter-form';
 
 /**
  * `NewsletterSection` is a functional component that represents a newsletter section.

@@ -2,7 +2,7 @@
 
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { useFormStatus, useFormState } from 'react-dom';
-import { IFormState, IFormStatusState } from './interface';
+import { FormState, IFormStatusState } from './interface';
 import { InputControl } from '@/components/inputs/input-control';
 import { Typography } from '@/components/typography';
 import { CustomButton } from '@/components/button';
@@ -10,7 +10,7 @@ import { cn } from '@/lib/shadcn/utils';
 import { TextareaControl } from '@/components/inputs/textarea-control';
 import { handleSubmit } from './actions';
 
-const initialFormValue: IFormState = {
+const initialFormValue: FormState = {
   fname: '',
   lname: '',
   email: '',
@@ -27,7 +27,7 @@ export const ContactForm = () => {
     handleSubmit,
     initialFormStatusState
   );
-  const [formState, setFormState] = useState<IFormState>(initialFormValue);
+  const [formState, setFormState] = useState<FormState>(initialFormValue);
 
   const [formSubmitState, setFormSubmitState] =
     useState<IFormStatusState | null>(state);
