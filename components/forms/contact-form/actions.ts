@@ -2,6 +2,8 @@
 
 import { createTransport, SendMailOptions } from 'nodemailer';
 import { IFormStatusState } from './interface';
+import { generateReCaptchaToken } from '@/lib/generate-recaptcha-token';
+import { validateRecaptchaToken } from '@/lib/validate-recaptcha-token';
 
 export async function handleSubmit(
   prevState: IFormStatusState,
@@ -41,44 +43,66 @@ export async function handleSubmit(
     };
   }
 
-  // If validation passes, proceed with form processing
-  try {
-    const comment = formData.get('comment');
-    const emailAddress = process.env.EMAIL_USER;
-    const emailPassword = process.env.EMAIL_PASS;
-    const transporter = createTransport({
-      service: 'smtp.office365.com',
-      secure: true,
-      port: 587,
-      auth: {
-        user: emailAddress,
-        pass: emailPassword,
-      },
-    });
+  const token = await generateReCaptchaToken('contact_form');
 
-    const mailOptions: SendMailOptions = {
-      from: emailAddress,
-      to: 'salmanbadhon@gmail.com',
-      subject: `Contact Form Submission from ${fname} ${lname}`,
-      html: `
+  const failedFormState: IFormStatusState = {
+    success: false,
+    message: 'Form submission failed. Please try again later.',
+  };
+
+  if (!token) {
+    console.error('reCaptcha token not found.');
+    return failedFormState;
+  }
+
+  const validate = await validateRecaptchaToken(token);
+
+  if (!validate) {
+    console.error('reCaptcha validate response invalid.');
+    return failedFormState;
+  }
+
+  if (validate.success == true) {
+    // If validation passes, proceed with form processing
+    try {
+      const comment = formData.get('comment');
+      const senderEmailAddress = process.env.SENDER_EMAIL_ADDRESS;
+      const senderEmailPassword = process.env.SENDER_EMAIL_PASS;
+      const receiverEmailAddress = process.env.RECEIVER_EMAIL_ADDRESS;
+      const transporter = createTransport({
+        host: 'smtp.office365.com',
+        secure: false,
+        port: 587,
+        auth: {
+          user: senderEmailAddress,
+          pass: senderEmailPassword,
+        },
+      });
+
+      const mailOptions: SendMailOptions = {
+        from: senderEmailAddress,
+        to: receiverEmailAddress,
+        subject: `Contact Form submitted by ${fname} ${lname}`,
+        html: `
         <p><strong>Comment:</strong> ${comment}</p>
         <p><strong>First Name:</strong> ${fname}</p>
         <p><strong>Last Name:</strong> ${lname}</p>
         <p><strong>Email:</strong> ${email}</p>
       `,
-    };
+      };
 
-    await transporter.sendMail(mailOptions);
+      await transporter.sendMail(mailOptions);
 
-    return {
-      success: true,
-      message: 'Form successfully submitted.',
-    };
-  } catch (error) {
-    console.log(error);
-    return {
-      success: false,
-      message: 'Form submission failed. Please try again later.',
-    };
+      return {
+        success: true,
+        message: 'Form successfully submitted.',
+      };
+    } catch (error) {
+      console.log(error);
+      return failedFormState;
+    }
+  } else {
+    console.log('reCaptcha validation failed.');
+    return failedFormState;
   }
 }
