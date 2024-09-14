@@ -7,6 +7,8 @@ import dynamic from 'next/dynamic';
 import { draftMode } from 'next/headers';
 import { token } from '@/backend/sanity/client';
 import { Layout } from './(layout)';
+import Script from 'next/script';
+import { GOOGLE_ANALYTICS_SCRIPT } from '@/scripts/google-analytics-script';
 
 const PreviewProvider = dynamic(() => import('@/components/preview-provider'));
 
@@ -27,6 +29,18 @@ export default async function RootLayout({ children }: PropsWithChildren) {
         )}
         <Toaster />
       </body>
+
+      {/* GA4 script */}
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_G_ANALYTICS_TAG}`}
+        strategy="afterInteractive"
+      />
+      <Script
+        id="ga4"
+        dangerouslySetInnerHTML={{
+          __html: GOOGLE_ANALYTICS_SCRIPT,
+        }}
+      />
     </html>
   );
 }
