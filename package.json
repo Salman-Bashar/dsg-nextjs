@@ -27,6 +27,7 @@
     "@radix-ui/react-slot": "^1.0.2",
     "@radix-ui/react-switch": "^1.0.3",
     "@sanity/image-url": "^1.0.2",
+    "@types/grecaptcha": "^3.0.9",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "keen-slider": "^6.8.6",
