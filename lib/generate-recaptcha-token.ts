@@ -1,13 +1,19 @@
-export async function generateReCaptchaToken(action: string) {
-  const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+export async function generateReCaptchaToken(
+  action: string
+): Promise<string | undefined> {
+  return new Promise((resolve) => {
+    const captchaSiteKey = process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY;
 
-  if (!RECAPTCHA_SITE_KEY) {
-    return undefined;
-  }
+    if (!captchaSiteKey) {
+      return resolve(undefined);
+    }
 
-  return grecaptcha
-    .execute(RECAPTCHA_SITE_KEY, { action })
-    .then(function (token) {
-      return token;
+    grecaptcha.ready(async () => {
+      await grecaptcha
+        .execute(captchaSiteKey, { action })
+        .then((token: string) => {
+          resolve(token);
+        });
     });
+  });
 }
