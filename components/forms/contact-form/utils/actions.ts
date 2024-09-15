@@ -70,11 +70,11 @@ export async function handleContactFormAction(
         message: 'Form successfully submitted.',
       };
     } catch (error) {
-      console.log(error);
+      console.error(error);
       return failedFormState;
     }
   } else {
-    console.log('reCaptcha validation failed.');
+    console.error('reCaptcha validation failed.');
     return failedFormState;
   }
 }

@@ -8,7 +8,8 @@ import { FormState, IFormStatusState } from './interface';
 import { useFormState, useFormStatus } from 'react-dom';
 import { Typography } from '@/components/typography';
 import { cn } from '@/lib/shadcn/utils';
-import { handleSubmit } from './actions';
+import { handleNewsletterFormAction } from './utils/actions';
+import { generateReCaptchaToken } from '@/lib/generate-recaptcha-token';
 
 const initialFormValue: FormState = {
   emailAddress: '',
@@ -22,6 +23,13 @@ const initialFormStatusState: IFormStatusState = {
 export const NewsletterForm = ({
   ctaLabel,
 }: Pick<INewsletterSection, 'ctaLabel'>) => {
+  const handleSubmit = async (
+    prevState: IFormStatusState,
+    formData: FormData
+  ) => {
+    const token = await generateReCaptchaToken('newsletter');
+    return handleNewsletterFormAction(token, formData);
+  };
   const [state, formAction] = useFormState(
     handleSubmit,
     initialFormStatusState
