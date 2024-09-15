@@ -1,11 +1,8 @@
-'use server';
+import { IFormStatusState } from '../interface';
 
-import { IFormStatusState } from './interface';
-
-export async function handleSubmit(
-  prevState: IFormStatusState,
+export const validateContactForm = (
   formData: FormData
-): Promise<IFormStatusState> {
+): IFormStatusState | undefined => {
   // Initialize an error object to collect validation errors
   const errors: IFormStatusState['error'] = {};
 
@@ -39,10 +36,4 @@ export async function handleSubmit(
       error: errors,
     };
   }
-
-  // If validation passes, proceed with form processing
-  return {
-    success: true,
-    message: 'Form successfully submitted',
-  };
-}
+};

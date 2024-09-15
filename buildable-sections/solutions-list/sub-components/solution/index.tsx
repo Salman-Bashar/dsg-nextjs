@@ -31,9 +31,7 @@ export const SolutionItem = ({
           <CustomVideoPlayer
             videoUrl={video.videoUrl}
             posterImageUrl={video.posterImageUrl}
-            autoPlay
-            height={SOLUTION_ITEM_IMAGE_DIMENSION.height}
-            width={SOLUTION_ITEM_IMAGE_DIMENSION.width}
+            autoPlay={true}
           />
         )}
 

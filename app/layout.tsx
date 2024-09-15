@@ -18,6 +18,14 @@ export default async function RootLayout({ children }: PropsWithChildren) {
       <head>
         {/* https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect */}
         <link rel="preconnect" href="https://cdn.sanity.io" />
+
+        {/* https://developers.google.com/recaptcha/docs/loading#using_resource_hints */}
+        <link rel="preconnect" href="https://www.google.com" />
+        <link
+          rel="preconnect"
+          href="https://www.gstatic.com"
+          crossOrigin={'anonymous'}
+        />
       </head>
       <body className={clsx(primary.variable, 'font-primary')}>
         {draftMode().isEnabled ? (
@@ -40,6 +48,13 @@ export default async function RootLayout({ children }: PropsWithChildren) {
         dangerouslySetInnerHTML={{
           __html: GOOGLE_ANALYTICS_SCRIPT,
         }}
+      />
+
+      {/* reCaptcha */}
+      <Script
+        id="google-reCaptcha"
+        src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY}`}
+        strategy="afterInteractive"
       />
     </html>
   );
