@@ -7,16 +7,16 @@ interface RecaptchaResponse {
 export async function validateRecaptchaToken(
   token: string
 ): Promise<RecaptchaResponse | undefined> {
-  const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY;
+  const captchaSecret = process.env.CAPTCHA_SECRET_KEY;
 
-  if (!RECAPTCHA_SECRET) {
+  if (!captchaSecret) {
     return undefined;
   }
 
   return await fetch(
     'https://www.google.com/recaptcha/api/siteverify?' +
       new URLSearchParams({
-        secret: RECAPTCHA_SECRET,
+        secret: captchaSecret,
         response: token,
       }),
     {

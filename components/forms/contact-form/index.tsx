@@ -8,7 +8,8 @@ import { Typography } from '@/components/typography';
 import { CustomButton } from '@/components/button';
 import { cn } from '@/lib/shadcn/utils';
 import { TextareaControl } from '@/components/inputs/textarea-control';
-import { handleSubmit } from './actions';
+import { handleContactFormAction } from './utils/actions';
+import { generateReCaptchaToken } from '@/lib/generate-recaptcha-token';
 
 const initialFormValue: FormState = {
   fname: '',
@@ -23,6 +24,14 @@ const initialFormStatusState: IFormStatusState = {
 };
 
 export const ContactForm = () => {
+  const handleSubmit = async (
+    prevState: IFormStatusState,
+    formData: FormData
+  ) => {
+    const token = await generateReCaptchaToken('contact');
+    return handleContactFormAction(token, formData);
+  };
+
   const [state, formAction] = useFormState(
     handleSubmit,
     initialFormStatusState
