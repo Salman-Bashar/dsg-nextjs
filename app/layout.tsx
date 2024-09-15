@@ -13,16 +13,19 @@ import { GOOGLE_ANALYTICS_SCRIPT } from '@/scripts/google-analytics-script';
 const PreviewProvider = dynamic(() => import('@/components/preview-provider'));
 
 export default async function RootLayout({ children }: PropsWithChildren) {
-  const reCaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-
-  if (!reCaptchaSiteKey) {
-    console.error('reCaptcha site key is missing');
-  }
   return (
     <html lang="en">
       <head>
         {/* https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect */}
         <link rel="preconnect" href="https://cdn.sanity.io" />
+
+        {/* https://developers.google.com/recaptcha/docs/loading#using_resource_hints */}
+        <link rel="preconnect" href="https://www.google.com" />
+        <link
+          rel="preconnect"
+          href="https://www.gstatic.com"
+          crossOrigin={'anonymous'}
+        />
       </head>
       <body className={clsx(primary.variable, 'font-primary')}>
         {draftMode().isEnabled ? (
@@ -50,7 +53,7 @@ export default async function RootLayout({ children }: PropsWithChildren) {
       {/* reCaptcha */}
       <Script
         id="google-reCaptcha"
-        src={`https://www.google.com/recaptcha/api.js?render=${reCaptchaSiteKey}`}
+        src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY}`}
         strategy="afterInteractive"
       />
     </html>
