@@ -1,9 +1,10 @@
 'use server';
 
-import { createTransport, SendMailOptions } from 'nodemailer';
+import { SendMailOptions } from 'nodemailer';
 import { IFormStatusState } from '../interface';
 import { validateRecaptchaToken } from '@/lib/validate-recaptcha-token';
 import { validateContactForm } from './validate';
+import { sendMail } from '@/lib/send-mail';
 
 const failedFormState: IFormStatusState = {
   success: false,
@@ -38,22 +39,8 @@ export async function handleContactFormAction(
       const lname = formData.get('lname');
       const email = formData.get('email');
       const comment = formData.get('comment');
-      const senderEmailAddress = process.env.SENDER_EMAIL_ADDRESS;
-      const senderEmailPassword = process.env.SENDER_EMAIL_PASS;
-      const receiverEmailAddress = process.env.RECEIVER_EMAIL_ADDRESS;
-      const transporter = createTransport({
-        host: 'smtp.office365.com',
-        secure: false,
-        port: 587,
-        auth: {
-          user: senderEmailAddress,
-          pass: senderEmailPassword,
-        },
-      });
 
       const mailOptions: SendMailOptions = {
-        from: senderEmailAddress,
-        to: receiverEmailAddress,
         subject: `Contact Form submitted by ${fname} ${lname}`,
         html: `
         <p><strong>Comment:</strong> ${comment}</p>
@@ -63,7 +50,7 @@ export async function handleContactFormAction(
       `,
       };
 
-      await transporter.sendMail(mailOptions);
+      await sendMail(mailOptions);
 
       return {
         success: true,
