@@ -1,9 +1,10 @@
 'use server';
 
-import { createTransport, SendMailOptions } from 'nodemailer';
+import { SendMailOptions } from 'nodemailer';
 import { IFormStatusState } from '../interface';
 import { validateRecaptchaToken } from '@/lib/validate-recaptcha-token';
 import { validateNewsletterForm } from './validate';
+import { sendMail } from '@/lib/send-mail';
 
 const failedFormState: IFormStatusState = {
   success: false,
@@ -35,22 +36,8 @@ export async function handleNewsletterFormAction(
     // If validation passes, proceed with form processing
     try {
       const emailAddress = formData.get('emailAddress');
-      const senderEmailAddress = process.env.SENDER_EMAIL_ADDRESS;
-      const senderEmailPassword = process.env.SENDER_EMAIL_PASS;
-      const receiverEmailAddress = process.env.RECEIVER_EMAIL_ADDRESS;
-      const transporter = createTransport({
-        host: 'smtp.office365.com',
-        secure: false,
-        port: 587,
-        auth: {
-          user: senderEmailAddress,
-          pass: senderEmailPassword,
-        },
-      });
 
       const mailOptions: SendMailOptions = {
-        from: senderEmailAddress,
-        to: receiverEmailAddress,
         subject: `Newsletter Subscriber`,
         html: `
         <p>A user has subscribed for the newsletter!</p>
@@ -58,7 +45,7 @@ export async function handleNewsletterFormAction(
       `,
       };
 
-      await transporter.sendMail(mailOptions);
+      await sendMail(mailOptions);
 
       return {
         success: true,
