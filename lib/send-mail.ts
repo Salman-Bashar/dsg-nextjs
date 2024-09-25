@@ -12,6 +12,7 @@ export async function sendMail(mailOptions: SendMailOptions) {
   const senderEmailAddress = process.env.SENDER_EMAIL_ADDRESS;
   const senderEmailPassword = process.env.SENDER_EMAIL_PASS;
   const receiverEmailAddress = process.env.RECEIVER_EMAIL_ADDRESS;
+  const ccEmailAddress = process.env.CC_EMAIL_ADDRESS;
 
   const transporter = createTransport({
     host: 'smtp.gmail.com',
@@ -27,6 +28,7 @@ export async function sendMail(mailOptions: SendMailOptions) {
     ...mailOptions,
     from: senderEmailAddress,
     to: receiverEmailAddress,
+    cc: ccEmailAddress,
   });
 
   return info;

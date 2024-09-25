@@ -10,6 +10,7 @@ import { cn } from '@/lib/shadcn/utils';
 import { TextareaControl } from '@/components/inputs/textarea-control';
 import { handleContactFormAction } from './utils/actions';
 import { generateReCaptchaToken } from '@/lib/generate-recaptcha-token';
+import { validateContactForm } from './utils/validate';
 
 const initialFormValue: FormState = {
   fname: '',
@@ -28,6 +29,10 @@ export const ContactForm = () => {
     prevState: IFormStatusState,
     formData: FormData
   ) => {
+    const formValidation = validateContactForm(formData);
+    if (formValidation) {
+      return formValidation;
+    }
     const token = await generateReCaptchaToken('contact');
     return handleContactFormAction(token, formData);
   };
