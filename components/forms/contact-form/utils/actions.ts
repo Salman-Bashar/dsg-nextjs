@@ -3,7 +3,6 @@
 import { SendMailOptions } from 'nodemailer';
 import { IFormStatusState } from '../interface';
 import { validateRecaptchaToken } from '@/lib/validate-recaptcha-token';
-import { validateContactForm } from './validate';
 import { sendMail } from '@/lib/send-mail';
 
 const failedFormState: IFormStatusState = {
@@ -15,11 +14,6 @@ export async function handleContactFormAction(
   token: string | undefined,
   formData: FormData
 ): Promise<IFormStatusState> {
-  const formValidation = validateContactForm(formData);
-  if (formValidation) {
-    return formValidation;
-  }
-
   if (!token) {
     console.error('reCaptcha token not found.');
     return failedFormState;
@@ -46,7 +40,7 @@ export async function handleContactFormAction(
         <p><strong>Comment:</strong> ${comment}</p>
         <p><strong>First Name:</strong> ${fname}</p>
         <p><strong>Last Name:</strong> ${lname}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
       `,
       };
 

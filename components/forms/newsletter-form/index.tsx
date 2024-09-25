@@ -10,6 +10,7 @@ import { Typography } from '@/components/typography';
 import { cn } from '@/lib/shadcn/utils';
 import { handleNewsletterFormAction } from './utils/actions';
 import { generateReCaptchaToken } from '@/lib/generate-recaptcha-token';
+import { validateNewsletterForm } from './utils/validate';
 
 const initialFormValue: FormState = {
   emailAddress: '',
@@ -27,6 +28,10 @@ export const NewsletterForm = ({
     prevState: IFormStatusState,
     formData: FormData
   ) => {
+    const formValidation = validateNewsletterForm(formData);
+    if (formValidation) {
+      return formValidation;
+    }
     const token = await generateReCaptchaToken('newsletter');
     return handleNewsletterFormAction(token, formData);
   };
