@@ -12,14 +12,14 @@ export function CustomVideoPlayer({
       style={{
         backgroundImage: `url("${videoUrl}")`,
       }}
-      className="width-full aspect-video"
+      className="width-fit aspect-video"
     >
       <video
         poster={posterImageUrl}
         autoPlay={autoPlay}
         loop={autoPlay}
         muted={true}
-        className="pointer-events-none h-full w-full object-contain"
+        className="pointer-events-none mx-auto h-auto w-[90%] object-contain"
         height={height}
         width={width}
         controls={false}
